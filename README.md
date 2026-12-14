@@ -15,6 +15,7 @@ Site de **Radio Gazelle** (98 FM, Marseille), radio de la communauté maghrébin
 |---|---|---|
 | [`maquette/index.html`](maquette/index.html) | Maquette interactive, en un seul fichier à ouvrir dans un navigateur | Prête |
 | [`maquette/src/`](maquette/src) et [`maquette/build.mjs`](maquette/build.mjs) | Sources de la maquette et script qui génère le fichier unique | — |
+| [`propositions/direction-artistique.html`](propositions/direction-artistique.html) | Planche de propositions pour la refonte visuelle : 3 pistes (couleurs, typographies, fonds), vocabulaire pour remplacer « bled », recommandation | En attente de choix |
 | [`prompts/01-maquette.md`](prompts/01-maquette.md) | Prompt de la maquette, à copier-coller dans l'outil IA | Prêt |
 | `prompts/02-developpement.md` | Prompt de réalisation du site | À venir |
 
