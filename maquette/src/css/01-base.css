@@ -163,6 +163,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .card-pad { padding: 22px; }
 .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
 .card-title { font: 800 18px/1.25 var(--font-display); letter-spacing: -.01em; }
+.card-title > .ic:first-child { display: inline-block; vertical-align: -4px; margin-inline-end: 6px; color: var(--vert); }
 .card-link { transition: transform .2s, box-shadow .2s; }
 .card-link:hover { transform: translateY(-3px); box-shadow: var(--shadow-2); }
 

@@ -47,7 +47,7 @@
   }
 
   /* ======================= Rendu ======================= */
-  const set = (id, h) => { const el = document.getElementById(id); if (el) el.innerHTML = h; };
+  const set = (id, h) => { const el = document.getElementById(id); if (el) el.innerHTML = G.typo(h); };
   function applyRoot() {
     html.lang = S.lang;
     html.dir = S.lang === 'ar' ? 'rtl' : 'ltr';
@@ -76,7 +76,7 @@
     opts = opts || {};
     const y = window.scrollY, fs = opts.keepScroll ? focusSignature() : null;
     const main = $('#main');
-    main.innerHTML = mainHtml();
+    main.innerHTML = G.typo(mainHtml());
     afterRender(main);
     document.title = pageTitle();
     if (opts.keepScroll) { window.scrollTo(0, y); restoreFocus(fs); }
@@ -140,7 +140,7 @@
       const make = () => BLOCKS[name](el.dataset.arg);
       const str = el.closest('[data-fr-only]') ? G.withLang('fr', make) : make();
       const tpl = document.createElement('template');
-      tpl.innerHTML = str.trim();
+      tpl.innerHTML = G.typo(str.trim());
       const nu = tpl.content.firstElementChild;
       if (!nu) return;
       const hadFocus = el.contains(document.activeElement), fs = hadFocus ? focusSignature() : null;
@@ -209,7 +209,7 @@
   }
   function renderModal() {
     const make = () => G.MODALS[M.name](M.arg);
-    $('#modal-root').innerHTML = G.MODAL_FR[M.name] && isAr() ? G.withLang('fr', make) : make();
+    $('#modal-root').innerHTML = G.typo(G.MODAL_FR[M.name] && isAr() ? G.withLang('fr', make) : make());
     afterRender($('#modal-root'));
   }
   function openModal(name, arg) {
@@ -238,7 +238,7 @@
       const body = () => G.showDetail(DR.a, DR.b);
       h = isAr() ? G.drawerShell('Émission', G.withLang('fr', body), true) : G.drawerShell(t('Émission'), body());
     }
-    $('#drawer-root').innerHTML = h;
+    $('#drawer-root').innerHTML = G.typo(h);
   }
   function openDrawer(name, a, b) {
     if (!DR.name) DR.ret = document.activeElement;
@@ -261,7 +261,7 @@
     if (p && (S.fpTab === 'chat' || S.fpTab === 'captions')) p.scrollTop = p.scrollHeight;
   }
   function renderFp() {
-    $('#fp-root').innerHTML = S.fpOpen ? G.fullPlayer() : '';
+    $('#fp-root').innerHTML = S.fpOpen ? G.typo(G.fullPlayer()) : '';
     afterRender($('#fp-root'));
     scrollChat();
   }
@@ -368,7 +368,7 @@
 
   /* ======================= Adhan ======================= */
   function renderAdhan() {
-    $('#modal-root').innerHTML = G.adhanModal(A.k, { preview: A.preview });
+    $('#modal-root').innerHTML = G.typo(G.adhanModal(A.k, { preview: A.preview }));
     if (S.ducked) $('.modal-adhan').classList.add('is-ducked');
   }
   function openAdhan(k, opts) {
@@ -502,7 +502,7 @@
   }
   function printCalendar() {
     const pr = $('#print-root');
-    pr.innerHTML = G.withLang('fr', () => G.calendarPrint());
+    pr.innerHTML = G.typo(G.withLang('fr', () => G.calendarPrint()));
     document.body.classList.add('print-mode');
     const done = () => { document.body.classList.remove('print-mode'); pr.innerHTML = ''; window.removeEventListener('afterprint', done); };
     window.addEventListener('afterprint', done);
@@ -865,7 +865,7 @@
       } else setShift(v);
     },
     'sim-time': (el) => { if (el.value) simTo(toMin(el.value) * 60); },
-    search: (el) => { const r = $('[data-search-results]'); if (r) r.innerHTML = G.searchResults(el.value); }
+    search: (el) => { const r = $('[data-search-results]'); if (r) r.innerHTML = G.typo(G.searchResults(el.value)); }
   };
 
   /* ======================= Événements ======================= */

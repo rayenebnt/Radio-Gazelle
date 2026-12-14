@@ -9,13 +9,13 @@
     const s = S.season;
     if (s === 'aid') {
       return '<div class="season-banner banner-aid"><span class="pattern"></span><div class="container">' +
-        '<p class="aid-title">' + t('Aïd Moubarak !') + '<span class="ar" lang="ar">عيد مبارك</span></p>' +
+        '<p class="aid-title">' + t('Aïd Moubarak !') + (isAr() ? '' : '<span class="ar" lang="ar">عيد مبارك</span>') + '</p>' +
         '<p>' + t('Toute l’équipe de Radio Gazelle vous souhaite une belle fête.') + '</p>' +
         '<a class="btn btn-sm btn-light" href="#/" data-anchor="carte-aid">' + ic('gift') + t('Créer ma carte') + '</a></div></div>';
     }
     if (s === 'yennayer') {
       return '<div class="season-banner banner-yennayer"><div class="container">' +
-        '<p class="yz-title">' + IC.yaz() + ' Aseggas ameggaz — <span class="tif" lang="zgh">ⴰⵙⴳⴳⴰⵙ ⴰⵎⴳⴳⴰⵣ</span> — Yennayer 2977</p>' +
+        '<p class="yz-title">' + IC.yaz() + (isAr() ? ' سنة أمازيغية سعيدة — ' : ' Aseggas ameggaz — ') + '<span class="tif" lang="zgh">ⴰⵙⴳⴳⴰⵙ ⴰⵎⴳⴳⴰⵣ</span>' + (isAr() ? ' — يناير 2977' : ' — Yennayer 2977') + '</p>' +
         '<p>' + t('Bonne année amazighe ! Fête de Yennayer le 12 janvier, salle des fêtes du 2e.') + '</p></div>' + IC.amazighBand() + '</div>';
     }
     if (s === 'match') {
@@ -29,7 +29,7 @@
       const f = D.FERRIES.slice(0, 3);
       return '<div class="season-banner banner-traversee">' + IC.waves() + '<div class="container">' +
         '<p><b>' + ic('ship') + ' ' + t('Saison des traversées') + '</b> · ' + t('Départs du port de Marseille') + '</p>' +
-        '<div class="trav-next">' + f.map((x) => '<span><time>' + x.h + '</time>' + esc(isAr() ? x.ar : x.d) + ' · ' + esc(x.s) + '</span>').join('') + '</div>' +
+        '<div class="trav-next">' + f.map((x) => '<span><time>' + x.h + '</time>' + esc(isAr() ? x.ar : x.d) + ' · ' + esc(L(x, 's')) + '</span>').join('') + '</div>' +
         '<a class="btn btn-sm btn-light" href="#/marseille-bled" data-anchor="departs">' + t('Tous les départs') + '</a></div></div>';
     }
     return '';
@@ -38,8 +38,8 @@
   /* ---------- Accueil ---------- */
   function hero() {
     const title = isAr()
-      ? 'إذاعة واحدة، <span class="voices">أصوات متعددة</span>، وشغف واحد.'
-      : 'Une radio, <span class="voices">plusieurs voix</span>, une même passion.';
+      ? 'إذاعة واحدة، <span class="nw"><span class="voices">أصوات متعددة</span>،</span> وشغف واحد.'
+      : 'Une radio, <span class="nw"><span class="voices">plusieurs voix</span>,</span> une même passion.';
     return '<section class="hero" aria-labelledby="hero-title"><span class="pattern"></span>' +
       '<div class="ramadan-deco">' + IC.lanterns() + '</div><div class="ramadan-moon">' + IC.bigCrescent() + '</div>' +
       '<div class="container"><div class="hero-top"><div><h1 id="hero-title">' + title + '</h1>' +
@@ -113,7 +113,7 @@
       IC.medMap(cities, t('Carte des auditeurs')) +
       '<div class="far-list">' + D.LISTENER_FAR.map((f) => '<span>' + ic('pin') + esc(isAr() ? f.ar : f.c) + ' <b>' + f.n + '</b></span>').join('') + '<span>' + t('et 23 autres pays') + '</span></div></div>' +
       '<div class="bled-side"><div><h3>' + ic('clock') + t('Heure et météo au bled') + '</h3><div class="city-list">' +
-      shown.map((b) => '<div class="city"><span><b>' + esc(isAr() ? b.ar : b.c) + '</b><small data-clock-hm>' + hhmm(minOfDay()) + '</small></span><span class="temp">' + ic(weatherIcon[b.w]) + b.temp + ' °C</span></div>').join('') +
+      shown.map((b) => '<div class="city"><span><b>' + esc(isAr() ? b.ar : b.c) + '</b><small data-clock-hm>' + hhmm(minOfDay()) + '</small></span><span class="temp">' + ic(weatherIcon[b.w]) + b.temp + '\u00a0°C</span></div>').join('') +
       '</div><p class="bled-note mt-8">' + t('même heure qu’à Marseille') + '</p></div>' +
       '<div><h3>' + ic('euro') + t('Taux de change officiels') + '</h3><div class="rates">' +
       D.RATES.map((r) => '<div class="rate"><span><span class="code">' + r.code + '</span>' + esc(isAr() ? r.ar : r.label) + '</span><b>' + r.v + '</b></div>').join('') +
@@ -166,10 +166,10 @@
       '<div class="ram-grid">' +
       '<div class="ram-card"><h3>' + ic('clock') + t('Aujourd’hui à Marseille') + '</h3><div class="ram-count"><div><b>' + hhmm(T.fajr - 10) + '</b><span>' + t('Imsak') + '</span></div><div><b>' + hhmm(T.maghrib) + '</b><span>' + t('Iftar') + '</span></div></div>' +
       '<p>' + t('Imsakiya de Marseille : les horaires du mois, à imprimer.') + '</p><button class="btn btn-gold btn-sm" data-action="print-cal">' + ic('printer') + t('Imprimer l’imsakiya') + '</button></div>' +
-      '<div class="ram-card"><h3>' + ic('radio') + t('Grille spéciale Ramadan') + '</h3><ul class="ram-rows">' + D.GRILLE_RAMADAN.map((g) => '<li><span>' + esc(g.t) + '</span><time>' + esc(g.h) + '</time></li>').join('') + '</ul></div>' +
+      '<div class="ram-card"><h3>' + ic('radio') + t('Grille spéciale Ramadan') + '</h3><ul class="ram-rows">' + D.GRILLE_RAMADAN.map((g) => '<li><span>' + esc(L(g, 't')) + '</span><time>' + esc(g.h) + '</time></li>').join('') + '</ul></div>' +
       '<div class="ram-card"><h3>' + ic('utensils') + t('La recette du ftour') + '</h3><p><b style="color:#fff">' + t('Chorba frik') + '</b> · ' + t('la soupe de blé vert concassé, agneau, tomate et coriandre.') + '</p>' +
       '<p class="small">' + t('Demain : bourek à la viande. Puis harira et msemen.') + '</p><button class="btn btn-gold btn-sm" data-action="toast" data-msg="' + esc(t('Recette complète : à fournir par la radio')) + '">' + t('Voir la recette') + '</button></div>' +
-      '<div class="ram-card"><h3>' + ic('handHeart') + t('Iftars solidaires') + '</h3><ul class="ram-rows">' + D.IFTARS.map((x) => '<li><span>' + esc(x.n) + ' (' + esc(x.arr) + ')</span><time>' + esc(x.h.split(' · ')[1]) + '</time></li>').join('') + '</ul>' +
+      '<div class="ram-card"><h3>' + ic('handHeart') + t('Iftars solidaires') + '</h3><ul class="ram-rows">' + D.IFTARS.map((x) => '<li><span>' + esc(L(x, 'n')) + ' (' + esc(arrLabel(x.arr)) + ')</span><time>' + esc(L(x, 'h').split(' · ')[1]) + '</time></li>').join('') + '</ul>' +
       '<a class="btn btn-gold btn-sm" href="#/marseille-bled" data-anchor="carte">' + ic('map') + t('Voir sur la carte') + '</a></div>' +
       '<div class="ram-card"><h3>' + ic('euro') + t('Zakat al-Fitr') + '</h3><p>' + t('Montant 2027 : [annoncé par les instances religieuses]') + '</p><p class="small">' + t('Associations partenaires : Solidarité Nord, Réussir Ensemble, Femmes d’ici et d’ailleurs.') + '</p>' +
       '<button class="btn btn-gold btn-sm" data-action="toast" data-msg="' + esc(t('Paiement simulé dans la maquette')) + '">' + t('Verser ma zakat') + '</button></div>' +
@@ -179,14 +179,14 @@
   const AID_F = [['Saha Aïdkoum', 'صحة عيدكم'], ['Mbarek Aouachrkoum', 'مبارك عواشركم'], ['Aïdkom Mabrouk', 'عيدكم مبروك'], ['Aïd Moubarak', 'عيد مبارك']];
   function aidCard() {
     const f = AID_F[S.aid.formula];
-    return '<div class="aid-card" data-block="aidcard">' + IC.bigCrescent() + '<div><p class="aid-formula">' + esc(f[0]) + '</p><p class="aid-ar" lang="ar">' + f[1] + '</p></div>' +
-      '<p class="aid-to">' + t('De la part de') + '<b>' + esc(S.aid.name || '…') + '</b></p><p class="aid-sign">' + IC.logoMark('', 'dark') + 'Radio Gazelle · 98 FM</p></div>';
+    return '<div class="aid-card" data-block="aidcard">' + IC.bigCrescent() + '<div>' + (isAr() ? '<p class="aid-formula" lang="ar">' + f[1] + '</p><p class="aid-ar" lang="fr" dir="ltr">' + esc(f[0]) + '</p>' : '<p class="aid-formula">' + esc(f[0]) + '</p><p class="aid-ar" lang="ar">' + f[1] + '</p>') + '</div>' +
+      '<p class="aid-to">' + t('De la part de') + '<b>' + esc(S.aid.name || '…') + '</b></p><p class="aid-sign">' + IC.logoMark('', 'dark') + (isAr() ? 'راديو غزالة · 98 إف إم' : 'Radio Gazelle · 98 FM') + '</p></div>';
   }
   function aidHome() {
     return '<section class="section" id="carte-aid" aria-labelledby="s-aid"><div class="container"><div class="split">' +
       '<div><p class="eyebrow">' + ic('gift') + t('Aïd Moubarak !') + '</p><h2 class="h2" id="s-aid">' + t('Envoyez vos vœux de l’Aïd') + '</h2><p class="lead">' + t('Créez votre carte avec votre prénom et partagez-la sur WhatsApp.') + '</p>' +
       '<div class="stack mt-24"><div class="field"><label for="aid-name">' + t('Votre prénom') + '</label><input id="aid-name" class="input" data-input="aid-name" value="' + esc(S.aid.name) + '" maxlength="24"></div>' +
-      '<div class="field"><span class="field-label">' + t('Formule') + '</span><div class="chips">' + AID_F.map((f, i) => '<button class="chip" data-action="aid-formula" data-i="' + i + '" aria-pressed="' + (S.aid.formula === i) + '">' + esc(f[0]) + '</button>').join('') + '</div></div>' +
+      '<div class="field"><span class="field-label">' + t('Formule') + '</span><div class="chips">' + AID_F.map((f, i) => '<button class="chip" data-action="aid-formula" data-i="' + i + '" aria-pressed="' + (S.aid.formula === i) + '">' + esc(isAr() ? f[1] : f[0]) + '</button>').join('') + '</div></div>' +
       '<div class="row"><button class="btn btn-wa" data-action="toast" data-msg="' + esc(t('Carte prête à partager sur WhatsApp (simulation)')) + '">' + ic('whatsapp') + t('Partager sur WhatsApp') + '</button><button class="btn btn-ghost" data-action="toast" data-msg="' + esc(t('Image téléchargée (simulation)')) + '">' + ic('download') + t('Télécharger') + '</button></div></div></div>' +
       '<div>' + aidCard() + '</div></div></div></section>';
   }
@@ -194,9 +194,9 @@
     const flaps = (s) => '<span class="flaps">' + s.split('').map((ch) => '<span class="flap' + (ch === ' ' ? ' sp' : '') + '">' + esc(ch) + '</span>').join('') + '</span>';
     const rows = compact ? D.FERRIES.slice(0, 4) : D.FERRIES;
     return '<div class="departures" id="departs"><div class="dep-head"><p class="dep-title">' + ic('ship') + t('Départs du port de Marseille') + '</p><span class="led-clock" data-clock>' + G.clock(G.secOfDay()) + '</span></div>' +
-      '<table class="dep-table"><thead><tr><th>' + t('Heure') + '</th><th>' + t('Destination') + '</th><th class="dep-q">' + t('Quai') + '</th><th>' + t('Statut') + '</th></tr></thead><tbody>' +
-      rows.map((f) => '<tr><td>' + flaps(f.h) + '</td><td><span class="dep-dest">' + flaps(f.d.toUpperCase()) + '<small lang="ar">' + f.ar + '</small></span></td><td class="dep-q">' + flaps(f.q.replace('Terminal ', 'T')) + '</td><td><span class="dep-status ' + f.k + '">' + esc(f.s) + '</span></td></tr>').join('') +
-      '</tbody></table></div>';
+      '<div class="dep-scroll"><table class="dep-table"><thead><tr><th>' + t('Heure') + '</th><th>' + t('Destination') + '</th><th class="dep-q">' + t('Quai') + '</th><th>' + t('Statut') + '</th></tr></thead><tbody>' +
+      rows.map((f) => '<tr><td>' + flaps(f.h) + '</td><td><span class="dep-dest">' + flaps(f.d.toUpperCase()) + '<small lang="ar">' + f.ar + '</small></span></td><td class="dep-q">' + flaps(f.q.replace('Terminal ', 'T')) + '</td><td><span class="dep-status ' + f.k + '">' + esc(L(f, 's')) + '</span></td></tr>').join('') +
+      '</tbody></table></div></div>';
   }
   function traverseeHome() {
     return '<section class="section" aria-labelledby="s-trav"><div class="container">' +

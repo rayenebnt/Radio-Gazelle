@@ -64,7 +64,7 @@
 .host .arch { width: 104px; }
 .host .arch-initials { font-size: 30px; }
 .host b { font: 800 16px/1.2 var(--font-display); }
-.host span { font-size: 13px; color: var(--muted); }
+.host > span { font-size: 13px; color: var(--muted); }
 .wa-cta { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; padding: 24px 28px; border-radius: 24px; background: #E7F7EC; border: 1px solid #BFE8CD; }
 .wa-cta h3 { font-size: 22px; }
 
@@ -188,8 +188,8 @@
 .pg-label b { font: 800 15px/1.2 var(--font-display); }
 .pg-scroll { overflow-x: auto; position: relative; scrollbar-width: thin; }
 .pg-canvas { position: relative; }
-.pg-hours { position: relative; height: 46px; border-bottom: 1px solid var(--line); }
-.pg-hour { position: absolute; top: 0; bottom: 0; border-inline-start: 1px solid var(--line); padding: 14px 8px; font-size: 12.5px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pg-hours { position: relative; height: 60px; border-bottom: 1px solid var(--line); }
+.pg-hour { position: absolute; top: 0; bottom: 0; border-inline-start: 1px solid var(--line); padding: 34px 8px 0; font-size: 12.5px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
 .pg-row { position: relative; height: 104px; border-bottom: 1px solid var(--line); background-image: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px var(--hour-w)); }
 .pg-row:last-child { border-bottom: 0; }
 .pg-item { position: absolute; top: 10px; bottom: 10px; padding: 9px 11px; border-radius: 13px; overflow: hidden; display: grid; align-content: start; gap: 3px; text-align: start; background: color-mix(in srgb, var(--c) 8%, var(--surface)); border: 1px solid color-mix(in srgb, var(--c) 22%, transparent); border-inline-start: 4px solid var(--c); transition: transform .15s, box-shadow .2s, opacity .25s; }
@@ -202,8 +202,10 @@
 .pg-item.is-dim { opacity: .28; }
 .pg-item.is-past:not(.is-dim) { opacity: .62; }
 .pg-item .badge-live { position: absolute; top: 8px; inset-inline-end: 8px; font-size: 9px; padding: 3px 6px 3px 5px; }
+.pg-item.is-narrow .badge-live { font-size: 0; gap: 0; padding: 4px; }
+.pg-item.is-narrow .badge-live::before { width: 8px; height: 8px; }
 .pg-item.is-live .badge-live { background: #fff; color: var(--rouge); }
-.pg-prayer { position: absolute; top: 46px; bottom: 0; width: 0; border-inline-start: 1.5px dashed color-mix(in srgb, var(--vert) 45%, transparent); z-index: 1; pointer-events: none; }
+.pg-prayer { position: absolute; top: 60px; bottom: 0; width: 0; border-inline-start: 1.5px dashed color-mix(in srgb, var(--vert) 45%, transparent); z-index: 1; pointer-events: none; }
 .pg-prayer-tag { position: absolute; top: 4px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 3px; padding: 3px 6px; border-radius: 7px; background: var(--vert-clair); color: var(--vert-fonce); font-size: 10.5px; font-weight: 800; white-space: nowrap; z-index: 3; font-variant-numeric: tabular-nums; }
 .pg-prayer-tag .ic { width: 12px; height: 12px; }
 .pg .now-line { top: 0; }
@@ -317,6 +319,7 @@
 .dep-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
 .dep-title { display: flex; align-items: center; gap: 12px; font: 800 14px/1.2 var(--font-text); letter-spacing: .16em; text-transform: uppercase; color: #F5C451; }
 .dep-title .ic { width: 22px; height: 22px; }
+.dep-scroll { overflow-x: auto; scrollbar-width: thin; }
 .dep-table { width: 100%; border-collapse: separate; border-spacing: 0 6px; font-family: var(--font-mono); font-size: 15px; }
 .dep-table th { text-align: start; font: 800 11px/1 var(--font-text); letter-spacing: .14em; text-transform: uppercase; color: #8E9C94; padding: 0 10px 4px; }
 .dep-table td { padding: 0 4px; }
@@ -498,7 +501,10 @@
   .arr-tile b { font-size: 18px; }
   .arr-tile span { font-size: 10px; }
   .arr-tile .arr-count { display: none; }
-  .dep-table { font-size: 12.5px; }
+  .dep-table { font-size: 11px; }
+  .dep-table th { padding-inline: 6px; }
+  .ds-grid { grid-template-columns: minmax(0, 1fr); }
+  .ds-grid > * { grid-column: auto !important; }
   .dep-table .dep-q { display: none; }
   .per-prayer { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .type-specimen { grid-template-columns: 1fr; gap: 6px; }

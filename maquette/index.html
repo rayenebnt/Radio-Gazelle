@@ -181,6 +181,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .card-pad { padding: 22px; }
 .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
 .card-title { font: 800 18px/1.25 var(--font-display); letter-spacing: -.01em; }
+.card-title > .ic:first-child { display: inline-block; vertical-align: -4px; margin-inline-end: 6px; color: var(--vert); }
 .card-link { transition: transform .2s, box-shadow .2s; }
 .card-link:hover { transform: translateY(-3px); box-shadow: var(--shadow-2); }
 
@@ -455,8 +456,11 @@ main:focus { outline: none; }
   .utility { display: none; }
   .header-row { min-height: 62px; gap: 8px; }
   .logo .logo-mark { width: 40px; height: 40px; }
-  .logo-word b { font-size: 17px; }
-  .logo-word small { font-size: 8.5px; letter-spacing: .16em; }
+  .logo-word b { font-size: 16px; line-height: .98; }
+  .logo-word b > span { display: block; }
+  .logo-word small { margin-top: 4px; font-size: 9px; letter-spacing: .16em; }
+  .logo-word .lw-more { display: none; }
+  .header-actions { gap: 4px; }
   .header-listen { display: none; }
   .header-compact { display: flex; align-items: center; gap: 4px; }
   .header-compact .prayer-pill { min-height: 36px; padding: 0 10px 0 8px; font-size: 13px; }
@@ -481,6 +485,10 @@ main:focus { outline: none; }
 @media (min-width: 768px) and (max-width: 1140px) {
   .mini-vol { display: none; }
 }
+@media (max-width: 374px) {
+  .header-compact .prayer-pill .ic { display: none; }
+  .header-compact .prayer-pill { padding: 0 9px; }
+}
 
 /* 03-home.css */
 /* ==========================================================================
@@ -490,7 +498,8 @@ main:focus { outline: none; }
 .hero .pattern { -webkit-mask-image: radial-gradient(ellipse at 80% 0%, #000, transparent 70%); mask-image: radial-gradient(ellipse at 80% 0%, #000, transparent 70%); }
 .hero-top { position: relative; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr); gap: 24px 40px; align-items: end; margin-bottom: 30px; }
 .hero h1 { font-size: clamp(36px, 4.7vw, 66px); font-weight: 900; line-height: 1.02; letter-spacing: -.038em; }
-.hero h1 .voices { position: relative; white-space: nowrap; }
+.hero h1 .nw { white-space: nowrap; }
+.hero h1 .voices { position: relative; display: inline-block; white-space: nowrap; }
 .hero h1 .voices::after {
   content: ''; position: absolute; inset-inline: 0; bottom: -.04em; height: .13em; border-radius: 999px;
   background: linear-gradient(90deg, #0F7A3D 0 25%, #1769AA 25% 50%, #D52B32 50% 75%, #E39B17 75% 100%);
@@ -747,7 +756,7 @@ body:not(.is-playing) .strip.is-active .vu i { animation-duration: 2.6s; }
 .city-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
 .city { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 11px; border-radius: 12px; background: rgba(255, 255, 255, .05); font-size: 14px; }
 .city b { color: #fff; font-weight: 700; }
-.city .temp { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
+.city .temp { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
 .city .temp .ic { width: 17px; height: 17px; color: #F2BC55; }
 .city small { display: block; color: #9FB0A6; font-size: 11.5px; font-variant-numeric: tabular-nums; }
 .rates { display: grid; gap: 8px; margin-top: 12px; }
@@ -911,7 +920,7 @@ body:not(.is-playing) .strip.is-active .vu i { animation-duration: 2.6s; }
 .host .arch { width: 104px; }
 .host .arch-initials { font-size: 30px; }
 .host b { font: 800 16px/1.2 var(--font-display); }
-.host span { font-size: 13px; color: var(--muted); }
+.host > span { font-size: 13px; color: var(--muted); }
 .wa-cta { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; padding: 24px 28px; border-radius: 24px; background: #E7F7EC; border: 1px solid #BFE8CD; }
 .wa-cta h3 { font-size: 22px; }
 
@@ -1035,8 +1044,8 @@ body:not(.is-playing) .strip.is-active .vu i { animation-duration: 2.6s; }
 .pg-label b { font: 800 15px/1.2 var(--font-display); }
 .pg-scroll { overflow-x: auto; position: relative; scrollbar-width: thin; }
 .pg-canvas { position: relative; }
-.pg-hours { position: relative; height: 46px; border-bottom: 1px solid var(--line); }
-.pg-hour { position: absolute; top: 0; bottom: 0; border-inline-start: 1px solid var(--line); padding: 14px 8px; font-size: 12.5px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pg-hours { position: relative; height: 60px; border-bottom: 1px solid var(--line); }
+.pg-hour { position: absolute; top: 0; bottom: 0; border-inline-start: 1px solid var(--line); padding: 34px 8px 0; font-size: 12.5px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
 .pg-row { position: relative; height: 104px; border-bottom: 1px solid var(--line); background-image: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px var(--hour-w)); }
 .pg-row:last-child { border-bottom: 0; }
 .pg-item { position: absolute; top: 10px; bottom: 10px; padding: 9px 11px; border-radius: 13px; overflow: hidden; display: grid; align-content: start; gap: 3px; text-align: start; background: color-mix(in srgb, var(--c) 8%, var(--surface)); border: 1px solid color-mix(in srgb, var(--c) 22%, transparent); border-inline-start: 4px solid var(--c); transition: transform .15s, box-shadow .2s, opacity .25s; }
@@ -1049,8 +1058,10 @@ body:not(.is-playing) .strip.is-active .vu i { animation-duration: 2.6s; }
 .pg-item.is-dim { opacity: .28; }
 .pg-item.is-past:not(.is-dim) { opacity: .62; }
 .pg-item .badge-live { position: absolute; top: 8px; inset-inline-end: 8px; font-size: 9px; padding: 3px 6px 3px 5px; }
+.pg-item.is-narrow .badge-live { font-size: 0; gap: 0; padding: 4px; }
+.pg-item.is-narrow .badge-live::before { width: 8px; height: 8px; }
 .pg-item.is-live .badge-live { background: #fff; color: var(--rouge); }
-.pg-prayer { position: absolute; top: 46px; bottom: 0; width: 0; border-inline-start: 1.5px dashed color-mix(in srgb, var(--vert) 45%, transparent); z-index: 1; pointer-events: none; }
+.pg-prayer { position: absolute; top: 60px; bottom: 0; width: 0; border-inline-start: 1.5px dashed color-mix(in srgb, var(--vert) 45%, transparent); z-index: 1; pointer-events: none; }
 .pg-prayer-tag { position: absolute; top: 4px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 3px; padding: 3px 6px; border-radius: 7px; background: var(--vert-clair); color: var(--vert-fonce); font-size: 10.5px; font-weight: 800; white-space: nowrap; z-index: 3; font-variant-numeric: tabular-nums; }
 .pg-prayer-tag .ic { width: 12px; height: 12px; }
 .pg .now-line { top: 0; }
@@ -1164,6 +1175,7 @@ body:not(.is-playing) .strip.is-active .vu i { animation-duration: 2.6s; }
 .dep-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
 .dep-title { display: flex; align-items: center; gap: 12px; font: 800 14px/1.2 var(--font-text); letter-spacing: .16em; text-transform: uppercase; color: #F5C451; }
 .dep-title .ic { width: 22px; height: 22px; }
+.dep-scroll { overflow-x: auto; scrollbar-width: thin; }
 .dep-table { width: 100%; border-collapse: separate; border-spacing: 0 6px; font-family: var(--font-mono); font-size: 15px; }
 .dep-table th { text-align: start; font: 800 11px/1 var(--font-text); letter-spacing: .14em; text-transform: uppercase; color: #8E9C94; padding: 0 10px 4px; }
 .dep-table td { padding: 0 4px; }
@@ -1345,7 +1357,10 @@ body:not(.is-playing) .strip.is-active .vu i { animation-duration: 2.6s; }
   .arr-tile b { font-size: 18px; }
   .arr-tile span { font-size: 10px; }
   .arr-tile .arr-count { display: none; }
-  .dep-table { font-size: 12.5px; }
+  .dep-table { font-size: 11px; }
+  .dep-table th { padding-inline: 6px; }
+  .ds-grid { grid-template-columns: minmax(0, 1fr); }
+  .ds-grid > * { grid-column: auto !important; }
   .dep-table .dep-q { display: none; }
   .per-prayer { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .type-specimen { grid-template-columns: 1fr; gap: 6px; }
@@ -1806,7 +1821,6 @@ body.no-motion *, body.no-motion *::before, body.no-motion *::after { animation-
   .ram-grid { grid-template-columns: 1fr; }
   .khatma-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .demo-fab span { display: none; }
-  .demo-fab { padding: 0 13px; }
   .supporters { display: none; }
   .ramadan-deco { width: 120px; inset-inline-end: 0; }
   .ramadan-moon { display: none !important; }
@@ -1868,6 +1882,58 @@ body.is-muted .mini .spectrum i { animation-play-state: paused; transform: scale
 
 @media (max-width: 640px) {
   .story-wrap { grid-template-columns: 1fr; }
+}
+
+/* Listes à icônes */
+.ic-list { display: grid; gap: 10px; }
+.ic-list li { display: flex; align-items: center; gap: 10px; }
+.ic-list li > .ic { color: var(--vert); }
+
+/* Lecteur plein écran : chaque bloc garde sa hauteur (plus de chevauchement) et l'ensemble tient dans l'écran */
+.fp-main { grid-auto-rows: max-content; gap: 14px; }
+.fp-show-meta { margin-top: 6px; }
+.fp-show-meta > span { display: inline-flex; align-items: center; gap: 6px; }
+.fp-show-meta .ic { width: 17px; height: 17px; }
+.fp-show h2 { font-size: clamp(24px, 2.4vw, 34px); }
+.fp-np { grid-template-columns: 48px minmax(0, 1fr); gap: 12px; padding: 9px 12px; border-radius: 16px; }
+.fp-np .np-cover { width: 48px; height: 48px; border-radius: 12px; }
+.fp-np .np-cover .ic { width: 22px; height: 22px; }
+.fp-controls { gap: 10px; padding: 14px 18px; }
+.fp-row .icon-btn { width: 46px; height: 46px; }
+.fp-play { width: 64px; height: 64px; }
+.fp-play .ic { width: 26px; height: 26px; }
+.fp-action { gap: 4px; padding: 9px 4px; }
+.fp-arch-wrap .arch { width: auto; height: min(78%, 270px); }
+.fp-arch-wrap .vu-l { left: calc(50% - min(31%, 108px) - 34px); }
+.fp-arch-wrap .vu-r { right: calc(50% - min(31%, 108px) - 34px); }
+@media (min-width: 1024px) {
+  .fp-visual { aspect-ratio: auto; height: clamp(140px, calc(100vh - 600px), 400px); }
+  .fp-controls { grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 12px; }
+  .fp-controls > .fp-row, .fp-controls > .timeshift { grid-column: 1 / -1; }
+  .fp-controls > .ts-status { text-align: start; }
+  .fp-controls > .ts-btns { justify-content: flex-end; }
+}
+@media (min-width: 1024px) and (max-height: 960px) {
+  .fp-prev { display: none; }
+}
+@media (min-width: 1024px) and (max-height: 740px) {
+  .fp-action small { display: none; }
+  .fp-show h2 { font-size: 24px; }
+  .fp-np { padding: 6px 10px; }
+  .fp-np .np-cover { width: 40px; height: 40px; }
+  .fp-np { grid-template-columns: 40px minmax(0, 1fr); }
+}
+
+/* Utilitaire : pas de retour à la ligne */
+.nw { white-space: nowrap; }
+
+/* Bouton « Démo » : languette discrète sur le bord gauche, qui ne masque plus le contenu */
+.demo-fab { left: 0; top: 50%; bottom: auto; transform: translateY(-50%); writing-mode: vertical-rl; min-height: 0; gap: 8px; padding: 12px 5px; font-size: 13px; border-radius: 0 14px 14px 0; box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .45); }
+.demo-fab .ic { writing-mode: horizontal-tb; width: 17px; height: 17px; }
+.demo-panel { left: 46px; top: 50%; bottom: auto; transform: translateY(-50%); max-height: calc(100vh - 32px); width: min(380px, calc(100vw - 58px)); animation: none; }
+@media (max-width: 767px) {
+  .demo-fab { padding: 11px 6px; }
+  .demo-panel { left: 40px; width: calc(100vw - 50px); }
 }
 </style>
 </head>
@@ -2445,13 +2511,58 @@ body.is-muted .mini .spectrum i { animation-play-state: paused; transform: scale
     { n: 'Librairie Ibn Khaldoun', arr: '1er', k: 'Livres en arabe et en français', o: 'Coin lecture pour enfants' }
   ];
 
+  /* Arabe des émissions (titres, descriptions, animateurs) : à faire relire par un arabophone */
+  var SCHEDULE_AR = {
+    'Douceurs du matin': { t: 'نسمات الصباح', d: 'أندلسي ومالوف وغرناطي لصباح هادئ.' },
+    'Les Matins de la Gazelle': { t: 'صباحيات غزالة', d: 'أخبار مرسيليا والبلاد، جولة في الصحافة وضيوف اليوم.', h: 'مراد بن يحيى وإيناس قاسي' },
+    'Marseille Matin': { t: 'مرسيليا صباحًا', d: 'مجلة الأحياء: تقارير وآراء الشارع ومبادرات.', h: 'فريد والي' },
+    'Saveurs & Souvenirs': { t: 'نكهات وذكريات', d: 'مطبخ البلاد، وصفات العائلة وذكريات الطفولة.', h: 'خديجة مباركي' },
+    'Midi Chaâbi': { t: 'ظهيرة الشعبي', d: 'كبار أصوات الشعبي العاصمي.' },
+    'Héritages': { h: 'نادية بن علي' },
+    'Mémoire des Chibanis': { t: 'ذاكرة الشيباني', d: 'كبارنا يحكون: الوصول، المهن، الأحياء.', h: 'الحاج رشيد بلعيد' },
+    'Les contes de Djeha': { t: 'حكايات جحا', d: 'حكايات البلاد للأطفال… وللآباء.', h: 'سميرة حدو' },
+    'Le Grand Retour': { t: 'طريق العودة', d: 'أخبار اليوم، حركة المرور ومكالماتكم.', h: 'فريد والي وإيناس قاسي' },
+    'Soirée andalouse': { t: 'سهرة أندلسية', d: 'غرناطي ومالوف وأندلسي: كبار الأصوات.' },
+    'Les Nuits du Maghreb': { t: 'ليالي المغرب الكبير', d: 'راي وشعبي وقبائلي: قائمة الليل.', h: 'دي جي أمين' },
+    'Playlist Solidarité': { t: 'قائمة تضامن', d: 'موسيقى ومعلومات عملية بلا انقطاع.' },
+    'Emploi Quartiers': { t: 'شغل الأحياء', d: 'عروض عمل وتكوين ونصائح للنجاح في المقابلة.', h: 'سفيان جلال' },
+    'Santé & Bien-être': { t: 'صحة وعافية', d: 'السكري، الضغط، الصحة النفسية: أجوبة طبيبة.', h: 'الدكتورة أمال زياني' },
+    'La Main tendue': { t: 'اليد الممدودة', d: 'المبادرات التضامنية في مرسيليا ونداءات التطوع.', h: 'رشيدة عمراني' },
+    'Parole aux chibanis': { t: 'الكلمة للشيباني', d: 'كبارنا أمام الميكروفون.', h: 'الحاج رشيد بلعيد' },
+    'Familles & Éducation': { t: 'العائلة والتربية', d: 'المدرسة، التربية والدعم المدرسي.', h: 'نورة بن خليفة' },
+    'L’Info solidaire': { t: 'أخبار التضامن', d: 'نشرة الجمعيات وحملات التبرع.', h: 'رشيدة عمراني' },
+    'Rediffusions': { t: 'إعادات', d: 'أفضل برامج اليوم.', h: 'برمجة' },
+    'Wake Up Massilia': { t: 'صباح ماسيليا', d: 'صحوة موسيقية: راي وراب وأفرو.', h: 'كنزة' },
+    'Hits du Bled': { t: 'أغاني البلاد', d: 'أشهر أغاني الجزائر والدار البيضاء وتونس.' },
+    'Massilia Vibes': { t: 'ماسيليا فايبز' },
+    'Afterschool': { t: 'بعد المدرسة', d: 'برنامج حواري لمن بين 15 و25 سنة: الدراسة، الخرجات، الشبكات.', h: 'لينا وبلال' },
+    'Top Gazelle': { t: 'توب غزالة', d: 'الترتيب الذي يصوّت عليه المستمعون.', h: 'يانيس' },
+    'Talents des quartiers': { t: 'مواهب الأحياء', d: 'فنانو مرسيليا الشباب في الاستوديو.', h: 'كنزة' },
+    'Raï Night': { t: 'ليلة الراي', d: 'أفضل الراي، بالأمس واليوم.', h: 'دي جي نسيم' },
+    'Rediffusion : L’Agora': { t: 'إعادة: المنتدى', d: 'نقاش الأمس لمن فاته.', h: 'ليلى منصوري' },
+    'La Revue des assos': { t: 'جولة الجمعيات', d: 'أخبار الجمعيات هذا الأسبوع.', h: 'حكيم سعيدي' },
+    'Citoyens de Marseille': { t: 'مواطنو مرسيليا', d: 'السكن والنقل والمدارس: المنتخبون أمام السكان.', h: 'حكيم سعيدي' },
+    'La Tribune des assos': { t: 'منبر الجمعيات', d: 'كل يوم جمعية تقدّم عملها.', h: 'مليكة فرحات' },
+    'Femmes en mouvement': { t: 'نساء في حركة', d: 'أصوات نساء ملتزمات في الأحياء.', h: 'مليكة فرحات' },
+    'Jeunesse & Avenir': { t: 'الشباب والمستقبل', d: 'الشباب يناقشون مستقبلهم.', h: 'سامي خليل' },
+    'Le Grand Débat du soir': { t: 'النقاش الكبير', d: 'موضوع وضيوف وأسئلتكم.', h: 'ليلى منصوري وحكيم سعيدي' },
+    'Rediffusions des débats': { t: 'إعادة النقاشات', d: 'نقاشات اليوم.', h: 'برمجة' }
+  };
+  Object.keys(SCHEDULE).forEach(function (id) {
+    SCHEDULE[id].forEach(function (e) {
+      var a = SCHEDULE_AR[e.t]; if (!a) return;
+      e.ar = e.ar || {};
+      Object.keys(a).forEach(function (k) { if (e.ar[k] == null) e.ar[k] = a[k]; });
+    });
+  });
+
   var FERRIES = [
-    { h: '12:00', d: 'Alger', ar: 'الجزائر', q: 'Terminal A', s: 'Embarquement', k: 'board' },
-    { h: '13:30', d: 'Tunis', ar: 'تونس', q: 'Terminal B', s: 'À l’heure', k: 'ok' },
-    { h: '15:00', d: 'Oran', ar: 'وهران', q: 'Terminal A', s: 'Retard 30 min', k: 'late' },
-    { h: '17:00', d: 'Béjaïa', ar: 'بجاية', q: 'Terminal A', s: 'À l’heure', k: 'ok' },
-    { h: '19:00', d: 'Skikda', ar: 'سكيكدة', q: 'Terminal B', s: 'À l’heure', k: 'ok' },
-    { h: '20:30', d: 'Tanger Med', ar: 'طنجة المتوسط', q: 'Terminal C', s: 'À l’heure', k: 'ok' }
+    { h: '12:00', d: 'Alger', ar: 'الجزائر', q: 'Terminal A', s: 'Embarquement', s_ar: 'الصعود جارٍ', k: 'board' },
+    { h: '13:30', d: 'Tunis', ar: 'تونس', q: 'Terminal B', s: 'À l’heure', s_ar: 'في الموعد', k: 'ok' },
+    { h: '15:00', d: 'Oran', ar: 'وهران', q: 'Terminal A', s: 'Retard 30 min', s_ar: 'تأخير 30 دقيقة', k: 'late' },
+    { h: '17:00', d: 'Béjaïa', ar: 'بجاية', q: 'Terminal A', s: 'À l’heure', s_ar: 'في الموعد', k: 'ok' },
+    { h: '19:00', d: 'Skikda', ar: 'سكيكدة', q: 'Terminal B', s: 'À l’heure', s_ar: 'في الموعد', k: 'ok' },
+    { h: '20:30', d: 'Tanger Med', ar: 'طنجة المتوسط', q: 'Terminal C', s: 'À l’heure', s_ar: 'في الموعد', k: 'ok' }
   ];
 
   /* Tuiles des 16 arrondissements : [numéro, quartier repère, colonne, ligne] */
@@ -2463,17 +2574,17 @@ body.is-muted .mini .spectrum i { animation-play-state: paused; transform: scale
   ];
 
   var IFTARS = [
-    { n: 'Iftar solidaire de la Belle de Mai', arr: '3e', h: 'Tous les soirs · 200 repas' },
-    { n: 'Ftour partagé des Quartiers Nord', arr: '15e', h: 'Vendredi et samedi · 150 repas' },
-    { n: 'La table de Noailles', arr: '1er', h: 'Tous les soirs · 120 repas' },
-    { n: 'Iftar des étudiants', arr: '13e', h: 'Lundi au jeudi · 80 repas' }
+    { n: 'Iftar solidaire de la Belle de Mai', arr: '3e', h: 'Tous les soirs · 200 repas', ar: { n: 'إفطار تضامني في بيل دو ماي', h: 'كل مساء · 200 وجبة' } },
+    { n: 'Ftour partagé des Quartiers Nord', arr: '15e', h: 'Vendredi et samedi · 150 repas', ar: { n: 'فطور جماعي في الأحياء الشمالية', h: 'الجمعة والسبت · 150 وجبة' } },
+    { n: 'La table de Noailles', arr: '1er', h: 'Tous les soirs · 120 repas', ar: { n: 'مائدة نواي', h: 'كل مساء · 120 وجبة' } },
+    { n: 'Iftar des étudiants', arr: '13e', h: 'Lundi au jeudi · 80 repas', ar: { n: 'إفطار الطلبة', h: 'من الاثنين إلى الخميس · 80 وجبة' } }
   ];
 
   var GRILLE_RAMADAN = [
-    { h: '16:00 – 17:04', t: 'Spécial ftour : recettes en direct', c: '98fm' },
-    { h: '17:04', t: 'Adhan du Maghrib et rupture du jeûne', c: '98fm' },
-    { h: '17:30 – 19:00', t: 'Contes et chants du Ramadan', c: 'musique' },
-    { h: '21:30 – 01:00', t: 'Les veillées de la Gazelle', c: 'debats' }
+    { h: '16:00 – 17:04', t: 'Spécial ftour : recettes en direct', c: '98fm', ar: { t: 'خاص بالفطور: وصفات على الهواء' } },
+    { h: '17:04', t: 'Adhan du Maghrib et rupture du jeûne', c: '98fm', ar: { t: 'أذان المغرب والإفطار' } },
+    { h: '17:30 – 19:00', t: 'Contes et chants du Ramadan', c: 'musique', ar: { t: 'حكايات وأناشيد رمضان' } },
+    { h: '21:30 – 01:00', t: 'Les veillées de la Gazelle', c: 'debats', ar: { t: 'سهرات غزالة' } }
   ];
 
   root.GZData = {
@@ -2577,7 +2688,116 @@ body.is-muted .mini .spectrum i { animation-play-state: paused; transform: scale
 
     /* Divers */
     'Ramadan Moubarak': 'رمضان مبارك', 'Iftar': 'الإفطار', 'Imsak': 'الإمساك', 'Aïd Moubarak !': 'عيد مبارك!',
-    'Créer ma carte': 'أنشئ بطاقتي', 'Fermer': 'إغلاق'
+    'Créer ma carte': 'أنشئ بطاقتي', 'Fermer': 'إغلاق',
+
+    /* Interface commune, modules saisonniers, fenêtres et messages (à faire relire par un arabophone) */
+    'Titre en cours': 'الأغنية الحالية', 'Au micro': 'على الميكروفون', 'Mettre en pause': 'إيقاف مؤقت', 'Au total': 'المجموع',
+    'changer d’antenne': 'تغيير القناة', 'Espace': 'زر المسافة', 'lecture / pause': 'تشغيل / إيقاف مؤقت', 'Toute la grille': 'البرامج كاملة',
+    'Maintenant': 'الآن', 'Méthode': 'طريقة الحساب', 'il y a': 'منذ', 'à l’instant': 'قبل لحظات', 'Bientôt à l’antenne': 'قريبًا على الهواء',
+    'C’est l’heure !': 'حان الوقت!', 'Navigation principale': 'القائمة الرئيسية', 'Navigation mobile': 'قائمة الهاتف', 'Lecteur': 'المشغّل', 'Adhan': 'الأذان',
+    'WhatsApp du studio': 'واتساب الاستوديو', 'Informations légales': 'معلومات قانونية',
+    'Toute l’équipe de Radio Gazelle vous souhaite une belle fête.': 'فريق راديو غزالة يتمنى لكم عيدًا سعيدًا.',
+    'Bonne année amazighe ! Fête de Yennayer le 12 janvier, salle des fêtes du 2e.': 'سنة أمازيغية سعيدة! احتفال يناير يوم 12 يناير في قاعة الحفلات بالدائرة الثانية.',
+    'Soir de match': 'ليلة المباراة', 'Spéciale Virage Gazelle sur Gazelle Musique': 'حلقة خاصة «فيراج غزالة» على غزالة موسيقى',
+    'Mur des supporters': 'جدار المشجعين', 'Saison des traversées': 'موسم العبور', 'Départs du port de Marseille': 'المغادرون من ميناء مرسيليا',
+    'Tous les départs': 'كل الرحلات', '4 directs': '4 قنوات مباشرة', 'Salam Marseille !': 'سلام مرسيليا!', 'Reportage': 'تقرير', 'Participez': 'شاركوا',
+    'Dédicaces, messages vocaux, votes : la radio, c’est vous.': 'إهداءات ورسائل صوتية وتصويت: الإذاعة هي أنتم.', 'Relancer le défilement': 'استئناف التمرير',
+    'Mettre le défilement en pause': 'إيقاف التمرير مؤقتًا', 'Enregistrer': 'سجّل', 'Réécouter': 'إعادة الاستماع', 'Précédent': 'السابق', 'Suivant': 'التالي',
+    'Filtrer par antenne': 'تصفية حسب القناة', 'Tous les podcasts': 'كل البودكاست', 'Sortir': 'أنشطة وخرجات', 'Filtrer par quartier': 'تصفية حسب الحي',
+    'Tous les quartiers': 'كل الأحياء', 'Aucun événement dans ce quartier cette semaine.': 'لا توجد فعاليات في هذا الحي هذا الأسبوع.',
+    'Une radio, deux rives': 'إذاعة واحدة وضفتان', 'La Méditerranée nous sépare, la radio nous relie.': 'يفرّقنا البحر الأبيض المتوسط وتجمعنا الإذاعة.',
+    'Auditeurs connectés en ce moment (simulation)': 'المستمعون المتصلون الآن (محاكاة)', 'Carte des auditeurs': 'خريطة المستمعين',
+    'et 23 autres pays': 'و23 بلدًا آخر', 'Sur la FM, en ligne et dans votre poche': 'على FM وعلى الإنترنت وفي جيبكم',
+    'Lien simulé dans la maquette': 'رابط تجريبي في النموذج', 'Fréquence du don': 'وتيرة التبرع', 'Khatma collective': 'ختمة جماعية',
+    'Chacun réserve un hizb : ensemble, on termine la lecture du Coran.': 'كل واحد يحجز حزبًا، ومعًا نختم القرآن الكريم.', 'ahzab réservés': 'أحزاب محجوزة',
+    'Votre hizb': 'حزبكم', 'réservé': 'محجوز', 'Le Ramadan avec Radio Gazelle': 'رمضان مع راديو غزالة',
+    'Horaires, programmes spéciaux, recettes et solidarité.': 'المواقيت والبرامج الخاصة والوصفات والتضامن.', 'Aujourd’hui à Marseille': 'اليوم في مرسيليا',
+    'Imsakiya de Marseille : les horaires du mois, à imprimer.': 'إمساكية مرسيليا: مواقيت الشهر جاهزة للطباعة.', 'Imprimer l’imsakiya': 'اطبع الإمساكية',
+    'Grille spéciale Ramadan': 'برامج رمضان الخاصة', 'La recette du ftour': 'وصفة الفطور', 'Chorba frik': 'شوربة فريك',
+    'la soupe de blé vert concassé, agneau, tomate et coriandre.': 'حساء القمح الأخضر المجروش باللحم والطماطم والكزبرة.',
+    'Demain : bourek à la viande. Puis harira et msemen.': 'غدًا: بوراك باللحم، ثم الحريرة والمسمن.',
+    'Recette complète : à fournir par la radio': 'الوصفة الكاملة: تقدّمها الإذاعة', 'Voir la recette': 'شاهد الوصفة', 'Iftars solidaires': 'إفطارات تضامنية',
+    'Voir sur la carte': 'على الخريطة', 'Zakat al-Fitr': 'زكاة الفطر',
+    'Montant 2027 : [annoncé par les instances religieuses]': 'مبلغ 2027: [تعلنه الهيئات الدينية]',
+    'Associations partenaires : Solidarité Nord, Réussir Ensemble, Femmes d’ici et d’ailleurs.': 'الجمعيات الشريكة: Solidarité Nord وRéussir Ensemble وFemmes d’ici et d’ailleurs.',
+    'Paiement simulé dans la maquette': 'دفع تجريبي في النموذج', 'Verser ma zakat': 'أُخرج زكاتي', 'De la part de': 'من طرف',
+    'Envoyez vos vœux de l’Aïd': 'أرسلوا تهانيكم بالعيد',
+    'Créez votre carte avec votre prénom et partagez-la sur WhatsApp.': 'أنشئوا بطاقتكم باسمكم وشاركوها على واتساب.', 'Votre prénom': 'اسمكم',
+    'Formule': 'العبارة', 'Carte prête à partager sur WhatsApp (simulation)': 'البطاقة جاهزة للمشاركة على واتساب (محاكاة)',
+    'Partager sur WhatsApp': 'شارك على واتساب', 'Image téléchargée (simulation)': 'تم تنزيل الصورة (محاكاة)', 'Télécharger': 'تنزيل', 'Heure': 'الساعة',
+    'Destination': 'الوجهة', 'Quai': 'الرصيف', 'Statut': 'الحالة', 'Bon voyage à tous !': 'رحلة سعيدة للجميع!',
+    'Les départs du jour, nos conseils et vos dédicaces « Bon voyage ».': 'رحلات اليوم ونصائحنا وإهداءاتكم «رحلة سعيدة».',
+    'Tout sur la traversée': 'كل شيء عن العبور', 'Nos 4 antennes en direct': 'قنواتنا الأربع على الهواء',
+    'Choisissez votre antenne : vous pouvez zapper à tout moment sans couper la navigation.': 'اختاروا قناتكم: يمكنكم التنقل بينها في أي وقت دون أن ينقطع التصفح.',
+    'À suivre': 'بعد قليل', 'Prochainement sur nos antennes': 'قريبًا على قنواتنا', 'Voir la chaîne': 'صفحة القناة',
+    'Du lundi au vendredi': 'من الاثنين إلى الجمعة', 'Rappel activé': 'تم تفعيل التذكير', 'Me rappeler': 'ذكّرني',
+    'Une question, une dédicace, un témoignage ?': 'سؤال، إهداء، شهادة؟', 'Écrivez directement au studio': 'اكتبوا مباشرة إلى الاستوديو',
+    'sur WhatsApp, en français, en arabe ou en tamazight.': 'على واتساب، بالفرنسية أو العربية أو الأمازيغية.', 'Module signature': 'ركن مميّز',
+    'Les anciens racontent leur Marseille, des années 1950 à aujourd’hui : le port de la Joliette, Belsunce, la Porte d’Aix…': 'كبارنا يحكون مرسيليا التي عاشوها، من الخمسينيات إلى اليوم: ميناء لاجولييت، بلزونس، بورت داكس…',
+    'Aujourd’hui': 'اليوم', 'Aujourd’hui sur': 'اليوم على', 'À ne pas manquer': 'لا تفوّتوا', 'Émissions phares': 'أبرز البرامج', 'L’équipe': 'الفريق',
+    'Les voix de': 'أصوات', 'Derniers podcasts': 'آخر البودكاست', 'Vous êtes en direct': 'أنتم على البث المباشر', 'Différé de': 'تأخير',
+    'vous écoutez ce qui passait à': 'تستمعون إلى ما بُثّ على الساعة', 'Reculer de 30 secondes': 'الرجوع 30 ثانية', 'Avancer de 30 secondes': 'التقدم 30 ثانية',
+    'Revenir en arrière dans le direct, jusqu’à 2 heures': 'الرجوع في البث المباشر حتى ساعتين', 'Arrêter la radio dans…': 'إيقاف الإذاعة بعد…',
+    'Fin de l’émission': 'نهاية البرنامج', 'Désactivé': 'معطّل', 'Arrêt dans': 'الإيقاف بعد',
+    'Idéal pour s’endormir avec Les Nuits du Maghreb.': 'مثالي للنوم على أنغام «ليالي المغرب الكبير».', 'Qualité du son': 'جودة الصوت',
+    'Économie : moins de données, idéal en 4G ou depuis le bled.': 'اقتصادي: بيانات أقل، مثالي على 4G أو من البلاد.',
+    'Lien prêt à partager sur WhatsApp (simulation)': 'الرابط جاهز للمشاركة على واتساب (محاكاة)', 'Copier le lien': 'نسخ الرابط',
+    'Carte story prête (simulation)': 'بطاقة الستوري جاهزة (محاكاة)', 'Story': 'ستوري', 'Écouter sur un autre appareil': 'الاستماع على جهاز آخر',
+    'Enceinte du salon': 'مكبّر صوت الصالون', 'Télévision': 'التلفاز', 'Voiture (Bluetooth)': 'السيارة (بلوتوث)', 'Connexion simulée': 'اتصال تجريبي',
+    'Sur une enceinte connectée, dites : « Écoute Radio Gazelle ».': 'على مكبّر صوت ذكي، قولوا: «Écoute Radio Gazelle».', 'Options': 'خيارات',
+    'Transcription et traduction automatiques': 'نسخ وترجمة تلقائيان', 'Langue des sous-titres': 'لغة الترجمة',
+    'Bêta : la traduction peut contenir des erreurs.': 'نسخة تجريبية: قد تحتوي الترجمة على أخطاء.', 'BÊTA': 'تجريبي', 'Programme': 'البرنامج',
+    'Autour du direct': 'حول البث', 'Votre message': 'رسالتكم', 'Écrivez au studio…': 'اكتبوا إلى الاستوديو…', 'Réduire le lecteur': 'تصغير المشغّل',
+    'Hors Marseille': 'خارج مرسيليا', 'Aperçu': 'معاينة', 'Le direct baisse en fondu': 'يخفت صوت البث تدريجيًا', 'Le direct est en pause': 'البث متوقف مؤقتًا',
+    'reprend juste après l’adhan.': 'يُستأنف مباشرة بعد الأذان.', 'Adhan en cours…': 'الأذان جارٍ…', 'Voix': 'الصوت',
+    'enregistrement fourni par la radio': 'تسجيل تقدّمه الإذاعة', 'réglages dans la page Prière': 'الإعدادات في صفحة الصلاة', 'Page': 'صفحة',
+    'Les 4 antennes en direct': 'القنوات الأربع على الهواء', 'La grille des 4 antennes': 'برامج القنوات الأربع', 'Le carnet': 'مناسبات الجالية',
+    'Carte des 16 arrondissements': 'خريطة الدوائر الـ16', 'Dons, adhésion, bénévolat': 'تبرعات، انخراط، تطوع',
+    'Kit média et contact': 'الملف الإعلامي والتواصل', 'La radio, l’équipe, nous contacter': 'الإذاعة، الفريق، اتصلوا بنا', 'Émission': 'برنامج',
+    'Podcast': 'بودكاست', 'Actualité': 'خبر', 'Agenda': 'الأجندة',
+    'Aucun résultat. Essayez « chaâbi », « retraite » ou « Belsunce ».': 'لا توجد نتائج. جرّبوا «chaâbi» أو «retraite» أو «Belsunce».',
+    'Suggestions': 'اقتراحات', 'Elle sera lue à l’antenne et affichée sur le mur des dédicaces.': 'سيُقرأ على الهواء ويُعرض على جدار الإهداءات.',
+    'Une dédicace, un témoignage, une question pour l’invité ? 60 secondes maximum.': 'إهداء، شهادة، سؤال للضيف؟ 60 ثانية كحد أقصى.',
+    '[Article complet rédigé par la rédaction]': '[المقال الكامل تكتبه هيئة التحرير]', 'Lien de l’article copié (simulation)': 'تم نسخ رابط المقال (محاكاة)',
+    'Concert, permanence, collecte, match… Publication après validation par la radio.': 'حفل، مداومة، حملة تبرعات، مباراة… يُنشر بعد موافقة الإذاعة.',
+    'Nom de l’événement': 'اسم الفعالية', 'Date': 'التاريخ', 'Arrondissement': 'الدائرة', 'Type': 'النوع',
+    'Contact (e-mail ou téléphone)': 'للتواصل (بريد إلكتروني أو هاتف)', 'Entrée gratuite': 'الدخول مجاني', 'Envoyer pour validation': 'أرسل للمراجعة',
+    'Une émission, un podcast, un événement…': 'برنامج، بودكاست، فعالية…', 'Installer l’application': 'ثبّت التطبيق',
+    'Radio Gazelle sur l’écran d’accueil de votre téléphone, sans passer par un store.': 'راديو غزالة على الشاشة الرئيسية لهاتفكم، دون المرور بمتجر التطبيقات.',
+    'Ouvrez le site sur votre téléphone': 'افتحوا الموقع على هاتفكم',
+    'Touchez « Partager » puis « Sur l’écran d’accueil »': 'اضغطوا «مشاركة» ثم «إضافة إلى الشاشة الرئيسية»',
+    'C’est prêt : les 4 antennes en un geste': 'جاهز: القنوات الأربع بلمسة واحدة', 'Compris': 'فهمت', 'Choisissez votre radio': 'اختاروا إذاعتكم',
+    'En ce moment sur': 'الآن على', 'Appel du standard : 04 XX XX XX XX (simulation)': 'الاتصال بالاستقبال: 04 XX XX XX XX (محاكاة)',
+    'Aller au contenu': 'انتقل إلى المحتوى', 'Le direct reprend.': 'يُستأنف البث.', 'Rappel supprimé': 'تم حذف التذكير',
+    'Ajouté à votre agenda': 'أُضيف إلى مفكرتكم', 'Calendrier prêt : imprimez-le ou enregistrez-le en PDF.': 'الرزنامة جاهزة: اطبعوها أو احفظوها بصيغة PDF.',
+    'Son coupé': 'الصوت مكتوم', 'Son rétabli': 'عاد الصوت', 'Caméra du studio affichée': 'كاميرا الاستوديو ظاهرة',
+    'Caméra du studio masquée': 'كاميرا الاستوديو مخفية', 'Ajoutée à vos antennes favorites': 'أُضيفت إلى قنواتكم المفضلة',
+    'Retirée de vos favoris': 'حُذفت من المفضلة', 'Minuteur désactivé': 'تم إيقاف المؤقّت', 'La radio s’arrêtera dans': 'ستتوقف الإذاعة بعد',
+    'Lien copié': 'تم نسخ الرابط', 'Le différé est limité à 2 heures.': 'الرجوع في البث محدود بساعتين.', 'Nouvelle dédicace': 'إهداء جديد',
+    'Flash info ajouté au fil Gazelle': 'أُضيف موجز إخباري إلى شريط غزالة',
+    'Adhan activé : à l’heure de la prière, le direct baisse en fondu.': 'تم تفعيل الأذان: عند وقت الصلاة يخفت صوت البث تدريجيًا.',
+    'Adhan désactivé': 'تم إيقاف الأذان', 'Fin de l’adhan, le direct reprend.': 'انتهى الأذان، يُستأنف البث.', 'Hizb': 'الحزب',
+    'réservé pour vous. Merci pour votre participation !': 'محجوز لكم. شكرًا على مشاركتكم!', 'Réservation annulée': 'تم إلغاء الحجز',
+    'Enregistrement en cours': 'التسجيل جارٍ', 'Enregistrement terminé': 'انتهى التسجيل',
+    'Message vocal envoyé au studio': 'أُرسلت الرسالة الصوتية إلى الاستوديو', 'Merci': 'شكرًا',
+    'Votre dédicace est sur le mur. Elle passera bientôt sur': 'إهداؤكم على الجدار، وسيُبث قريبًا على', 'Vous': 'أنتم',
+    'Merci pour votre message ! On le lit à l’antenne dans quelques minutes.': 'شكرًا على رسالتكم! سنقرؤها على الهواء بعد دقائق.',
+    'Merci ! Vous recevrez le programme chaque lundi (simulation).': 'شكرًا! ستصلكم البرامج كل يوم اثنين (محاكاة).',
+    'Merci ! Votre événement sera publié après validation.': 'شكرًا! ستُنشر فعاليتكم بعد المراجعة.',
+    'Minuteur : la radio est en pause. Bonne nuit !': 'المؤقّت: الإذاعة متوقفة. تصبحون على خير!', 'Dans 10 minutes': 'بعد 10 دقائق',
+    'C’est l’heure de l’iftar ! Saha ftourkoum': 'حان وقت الإفطار! صحّة فطوركم', 'C’est parti': 'هيا بنا', 'Antennes': 'القنوات', 'Prénom': 'الاسم',
+    'Quartier ou ville': 'الحي أو المدينة', '13015, Oran, Bruxelles…': '13015، وهران، بروكسل…', 'Pour qui ?': 'لمن؟', 'pour ma mère à Oran': 'لأمي في وهران',
+    '200 caractères maximum': '200 حرف كحد أقصى', 'Sur quelle antenne ?': 'على أي قناة؟', 'Titre souhaité': 'الأغنية المطلوبة', 'facultatif': 'اختياري',
+    'J’accepte que ma dédicace soit lue à l’antenne et publiée sur le site.': 'أوافق على قراءة إهدائي على الهواء ونشره على الموقع.',
+    'Envoyer ma dédicace': 'أرسل إهدائي', 'Appuyez sur le micro pour enregistrer (60 s maximum).': 'اضغطوا على الميكروفون للتسجيل (60 ثانية كحد أقصى).',
+    'Arrêter l’enregistrement': 'إيقاف التسجيل', 'Recommencer': 'إعادة',
+    'J’accepte que mon message soit diffusé à l’antenne et sur le site de Radio Gazelle.': 'أوافق على بث رسالتي على الهواء وعلى موقع راديو غزالة.',
+    'Envoyer à la radio': 'أرسل إلى الإذاعة', 'Merci ! Votre message est bien arrivé au studio.': 'شكرًا! وصلت رسالتكم إلى الاستوديو.',
+    'Enregistrer un autre message': 'سجّل رسالة أخرى', 'Commencer l’enregistrement': 'ابدأ التسجيل',
+
+    /* Interface commune, modules saisonniers, fenêtres et messages (à faire relire par un arabophone) */
+    'En pause': 'متوقف', 'Concert': 'حفل', 'Emploi': 'شغل', 'Solidarité': 'تضامن', 'Débat': 'نقاش', 'Permanence': 'مداومة', 'Jeunesse': 'شباب',
+    'Culture': 'ثقافة', 'Musique': 'موسيقى', 'Info': 'أخبار', 'Pratique': 'خدمات', 'Rediffusion': 'إعادة'
   };
 
   /* Tamazight : quelques libellés seulement (tifinagh). */
@@ -2919,6 +3139,8 @@ body.is-muted .mini .spectrum i { animation-play-state: paused; transform: scale
   /* ---------- Utilitaires ---------- */
   const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ESC[c]);
+  /* Typographie française : espace insécable avant ! ? ; : » et après « (texte uniquement, jamais les attributs). */
+  const typo = (html) => String(html).replace(/>([^<]+)</g, (m, txt) => '>' + txt.replace(/ ([!?;:»])/g, '\u00a0$1').replace(/« /g, '«\u00a0') + '<');
   const $ = (sel, el) => (el || document).querySelector(sel);
   const $$ = (sel, el) => Array.from((el || document).querySelectorAll(sel));
   const pad = (n) => (n < 10 ? '0' : '') + n;
@@ -2991,6 +3213,9 @@ body.is-muted .mini .spectrum i { animation-play-state: paused; transform: scale
   const MO = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
   const MO_S = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
   const MO_AR = ['جانفي', 'فيفري', 'مارس', 'أفريل', 'ماي', 'جوان', 'جويلية', 'أوت', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+  const MO_ABBR = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+  /* « 10 déc. » → « 10 ديسمبر » en arabe */
+  const dateTag = (s) => { const m = String(s).match(/^(\d+)\s+(\S+)$/), i = m ? MO_ABBR.indexOf(m[2]) : -1; return isAr() && i >= 0 ? m[1] + ' ' + MO_AR[i] : s; };
   function dateLong(off) {
     const d = simDate(off);
     if (isAr()) return WD_AR[d.wd] + ' ' + d.d + ' ' + MO_AR[d.m - 1] + ' ' + d.y;
@@ -3088,8 +3313,8 @@ body.is-muted .mini .spectrum i { animation-play-state: paused; transform: scale
   ];
 
   root.GZ = {
-    D, I, P, t, L, esc, $, $$, pad, nf, isAr, isZgh, toMin, hhmm, hms, clock, dur, initials, arrLabel,
-    S, SIM, nowAbs, secOfDay, minOfDay, setSimTime, simDate, dateLong, dateShort, hijri, WD, MO, WD_AR, MO_AR,
+    D, I, P, t, L, esc, typo, $, $$, pad, nf, isAr, isZgh, toMin, hhmm, hms, clock, dur, initials, arrLabel,
+    S, SIM, nowAbs, secOfDay, minOfDay, setSimTime, simDate, dateLong, dateShort, dateTag, hijri, WD, MO, WD_AR, MO_AR,
     PRAYERS, PR, SALAT, pName, times, nextPrayer, currentPrayer, QIBLA,
     CH, chById, chStyle, chName, chShort, chTheme, showAt, liveShow, heardShow, progress, nextShow,
     showTitle, showHost, showDesc, isMusicHost, hostLine, nowPlaying, totalListeners, TICKER
@@ -3115,7 +3340,7 @@ body.is-muted .mini .spectrum i { animation-play-state: paused; transform: scale
   function logo(variant) {
     return '<a class="logo" href="#/" aria-label="Radio Gazelle 98 FM Marseille — ' + esc(t('Accueil')) + '">' + IC.logoMark('', variant) +
       '<span class="logo-word" lang="fr" dir="ltr"><b><span class="lw-r">RADIO</span> <span class="lw-g">GAZELLE</span></b>' +
-      (isAr() ? '<small class="ar" lang="ar" dir="rtl">راديو غزالة · 98 إف إم</small>' : '<small>98 FM – MARSEILLE</small>') + '</span></a>';
+      (isAr() ? '<small class="ar" lang="ar" dir="rtl"><span class="lw-more">راديو غزالة · </span>98 إف إم</small>' : '<small>98 FM<span class="lw-more"> – MARSEILLE</span></small>') + '</span></a>';
   }
   function plate(c) {
     return '<div class="plate" style="' + chStyle(c) + '"><b>' + esc(t('Studio')) + ' ' + c.studio + ' · ' + esc(chShort(c)) + '</b><span>' + esc(chTheme(c)) + '</span></div>';
@@ -3228,7 +3453,7 @@ body.is-muted .mini .spectrum i { animation-play-state: paused; transform: scale
       '<div class="ph pod-cover">' + ic(CH_ICON[c.id], 'ph-ic') + '<span class="pod-dur">' + p.dur + ' ' + t('min') + '</span>' +
       '<button class="play-btn" data-action="ep-play-card" data-id="' + p.id + '" aria-label="' + esc(t('Écouter') + ' : ' + podTitle(p)) + '">' + ic('play', 'ic-play') + '</button></div>' +
       '<div class="pod-body"><span class="pod-show ct">' + esc(isAr() ? chName(c) : p.show) + '</span><h3><a href="#/podcasts/' + p.id + '">' + esc(podTitle(p)) + '</a></h3>' +
-      '<p class="pod-meta"><span>' + p.dur + ' ' + t('min') + '</span><span aria-hidden="true">·</span><span>' + p.chap.length + ' ' + t('chapitres') + '</span><span aria-hidden="true">·</span><span>' + esc(p.date) + '</span></p></div></article>';
+      '<p class="pod-meta"><span>' + p.dur + ' ' + t('min') + '</span><span aria-hidden="true">·</span><span>' + p.chap.length + ' ' + t('chapitres') + '</span><span aria-hidden="true">·</span><span>' + esc(G.dateTag(p.date)) + '</span></p></div></article>';
   }
   function eventCard(e) {
     return '<article class="card event"><div class="event-top"><div class="date-block"><b>' + esc(e.day) + '</b><span>' + esc(L(e, 'mon')) + '</span></div>' +
@@ -3279,7 +3504,7 @@ body.is-muted .mini .spectrum i { animation-play-state: paused; transform: scale
     return '<div class="utility"><div class="container"><div class="utility-group">' +
       (S.season === 'ramadan' ? ramadanCounters() : prayerPill()) +
       '<span class="utility-sep util-hide-md"></span><span class="util-item util-hide-md">' + ic('calendar') + '<span data-date-short>' + esc(G.dateShort()) + '</span> · ' + esc(hijri()) + '</span>' +
-      '<span class="util-item util-hide-md">' + ic('wind') + '12 °C · ' + t('Mistral') + '</span></div>' +
+      '<span class="util-item util-hide-md">' + ic('wind') + '12\u00a0°C · ' + t('Mistral') + '</span></div>' +
       '<div class="utility-group"><button class="util-btn" data-action="search-open">' + ic('search') + '<span>' + t('Rechercher') + '</span></button>' + langSwitch() +
       '<button class="util-btn" data-action="facile-on"><span class="aa">Aa+</span><span>' + t('Mode facile') + '</span></button></div></div></div>';
   }
@@ -3342,12 +3567,12 @@ body.is-muted .mini .spectrum i { animation-play-state: paused; transform: scale
       '<li><a href="#/podcasts">' + t('Podcasts') + '</a></li></ul></div>' +
       '<div class="footer-col"><h3>' + t('La radio') + '</h3><ul><li><a href="#/a-propos">' + t('À propos') + '</a></li><li><a href="#/programmes">' + t('Programmes') + '</a></li>' +
       '<li><a href="#/a-propos" data-anchor="antenne">' + t('Passer à l’antenne') + '</a></li><li><a href="#/annonceurs">' + t('Annonceurs') + '</a></li><li><a href="#/soutenir">' + t('Soutenir') + '</a></li><li><a href="#/design-system">' + t('Design system') + '</a></li></ul></div>' +
-      '<div class="footer-col"><h3>' + t('Contact') + '</h3><ul><li><a href="#/a-propos" data-anchor="contact">' + ic('pin') + '[' + (r ? 'عنوان الاستوديو' : 'Adresse du studio') + '], Marseille</a></li>' +
+      '<div class="footer-col"><h3>' + t('Contact') + '</h3><ul><li><a href="#/a-propos" data-anchor="contact">' + ic('pin') + (r ? '[عنوان الاستوديو]، مرسيليا' : '[Adresse du studio], Marseille') + '</a></li>' +
       '<li><a href="#/a-propos" data-anchor="contact">' + ic('phone') + '04 XX XX XX XX</a></li><li><a href="#" data-action="toast" data-msg="WhatsApp : lien simulé dans la maquette">' + ic('whatsapp') + t('WhatsApp du studio') + '</a></li></ul>' +
       '<h3 style="margin-top:22px">' + t('Réseaux') + '</h3><div class="socials">' + ['instagram', 'tiktok', 'facebook', 'youtube', 'whatsapp'].map((s) => '<a href="#" data-action="toast" data-msg="Réseau social : lien simulé dans la maquette" aria-label="' + s + '">' + ic(s) + '</a>').join('') + '</div>' +
       '<h3 style="margin-top:22px">' + t('Newsletter') + '</h3><p class="xs" style="color:#95A39B">' + t('Le programme de la semaine, les nouveaux podcasts et les événements.') + '</p>' +
       '<form class="newsletter" data-form="newsletter"><label class="visually-hidden" for="nl-mail">' + t('Votre e-mail') + '</label><input id="nl-mail" class="input" type="email" placeholder="' + t('Votre e-mail') + '" required><button class="btn btn-primary">' + t('S’inscrire') + '</button></form></div></div>' +
-      '<div class="footer-bottom"><div class="container"><span>© 2026 Radio Gazelle · 98 FM Marseille</span><nav aria-label="' + t('Informations légales') + '">' +
+      '<div class="footer-bottom"><div class="container"><span>' + (r ? '© 2026 راديو غزالة · 98 إف إم مرسيليا' : '© 2026 Radio Gazelle · 98 FM Marseille') + '</span><nav aria-label="' + t('Informations légales') + '">' +
       ['Mentions légales', 'Données personnelles', 'Cookies'].map((x) => '<a href="#" data-action="toast" data-msg="Page légale : à rédiger avec la radio">' + t(x) + '</a>').join('') +
       '<span>' + t('Maquette — contenus fictifs') + '</span></nav></div></div></footer>';
   }
@@ -3371,13 +3596,13 @@ body.is-muted .mini .spectrum i { animation-play-state: paused; transform: scale
     const s = S.season;
     if (s === 'aid') {
       return '<div class="season-banner banner-aid"><span class="pattern"></span><div class="container">' +
-        '<p class="aid-title">' + t('Aïd Moubarak !') + '<span class="ar" lang="ar">عيد مبارك</span></p>' +
+        '<p class="aid-title">' + t('Aïd Moubarak !') + (isAr() ? '' : '<span class="ar" lang="ar">عيد مبارك</span>') + '</p>' +
         '<p>' + t('Toute l’équipe de Radio Gazelle vous souhaite une belle fête.') + '</p>' +
         '<a class="btn btn-sm btn-light" href="#/" data-anchor="carte-aid">' + ic('gift') + t('Créer ma carte') + '</a></div></div>';
     }
     if (s === 'yennayer') {
       return '<div class="season-banner banner-yennayer"><div class="container">' +
-        '<p class="yz-title">' + IC.yaz() + ' Aseggas ameggaz — <span class="tif" lang="zgh">ⴰⵙⴳⴳⴰⵙ ⴰⵎⴳⴳⴰⵣ</span> — Yennayer 2977</p>' +
+        '<p class="yz-title">' + IC.yaz() + (isAr() ? ' سنة أمازيغية سعيدة — ' : ' Aseggas ameggaz — ') + '<span class="tif" lang="zgh">ⴰⵙⴳⴳⴰⵙ ⴰⵎⴳⴳⴰⵣ</span>' + (isAr() ? ' — يناير 2977' : ' — Yennayer 2977') + '</p>' +
         '<p>' + t('Bonne année amazighe ! Fête de Yennayer le 12 janvier, salle des fêtes du 2e.') + '</p></div>' + IC.amazighBand() + '</div>';
     }
     if (s === 'match') {
@@ -3391,7 +3616,7 @@ body.is-muted .mini .spectrum i { animation-play-state: paused; transform: scale
       const f = D.FERRIES.slice(0, 3);
       return '<div class="season-banner banner-traversee">' + IC.waves() + '<div class="container">' +
         '<p><b>' + ic('ship') + ' ' + t('Saison des traversées') + '</b> · ' + t('Départs du port de Marseille') + '</p>' +
-        '<div class="trav-next">' + f.map((x) => '<span><time>' + x.h + '</time>' + esc(isAr() ? x.ar : x.d) + ' · ' + esc(x.s) + '</span>').join('') + '</div>' +
+        '<div class="trav-next">' + f.map((x) => '<span><time>' + x.h + '</time>' + esc(isAr() ? x.ar : x.d) + ' · ' + esc(L(x, 's')) + '</span>').join('') + '</div>' +
         '<a class="btn btn-sm btn-light" href="#/marseille-bled" data-anchor="departs">' + t('Tous les départs') + '</a></div></div>';
     }
     return '';
@@ -3400,8 +3625,8 @@ body.is-muted .mini .spectrum i { animation-play-state: paused; transform: scale
   /* ---------- Accueil ---------- */
   function hero() {
     const title = isAr()
-      ? 'إذاعة واحدة، <span class="voices">أصوات متعددة</span>، وشغف واحد.'
-      : 'Une radio, <span class="voices">plusieurs voix</span>, une même passion.';
+      ? 'إذاعة واحدة، <span class="nw"><span class="voices">أصوات متعددة</span>،</span> وشغف واحد.'
+      : 'Une radio, <span class="nw"><span class="voices">plusieurs voix</span>,</span> une même passion.';
     return '<section class="hero" aria-labelledby="hero-title"><span class="pattern"></span>' +
       '<div class="ramadan-deco">' + IC.lanterns() + '</div><div class="ramadan-moon">' + IC.bigCrescent() + '</div>' +
       '<div class="container"><div class="hero-top"><div><h1 id="hero-title">' + title + '</h1>' +
@@ -3475,7 +3700,7 @@ body.is-muted .mini .spectrum i { animation-play-state: paused; transform: scale
       IC.medMap(cities, t('Carte des auditeurs')) +
       '<div class="far-list">' + D.LISTENER_FAR.map((f) => '<span>' + ic('pin') + esc(isAr() ? f.ar : f.c) + ' <b>' + f.n + '</b></span>').join('') + '<span>' + t('et 23 autres pays') + '</span></div></div>' +
       '<div class="bled-side"><div><h3>' + ic('clock') + t('Heure et météo au bled') + '</h3><div class="city-list">' +
-      shown.map((b) => '<div class="city"><span><b>' + esc(isAr() ? b.ar : b.c) + '</b><small data-clock-hm>' + hhmm(minOfDay()) + '</small></span><span class="temp">' + ic(weatherIcon[b.w]) + b.temp + ' °C</span></div>').join('') +
+      shown.map((b) => '<div class="city"><span><b>' + esc(isAr() ? b.ar : b.c) + '</b><small data-clock-hm>' + hhmm(minOfDay()) + '</small></span><span class="temp">' + ic(weatherIcon[b.w]) + b.temp + '\u00a0°C</span></div>').join('') +
       '</div><p class="bled-note mt-8">' + t('même heure qu’à Marseille') + '</p></div>' +
       '<div><h3>' + ic('euro') + t('Taux de change officiels') + '</h3><div class="rates">' +
       D.RATES.map((r) => '<div class="rate"><span><span class="code">' + r.code + '</span>' + esc(isAr() ? r.ar : r.label) + '</span><b>' + r.v + '</b></div>').join('') +
@@ -3528,10 +3753,10 @@ body.is-muted .mini .spectrum i { animation-play-state: paused; transform: scale
       '<div class="ram-grid">' +
       '<div class="ram-card"><h3>' + ic('clock') + t('Aujourd’hui à Marseille') + '</h3><div class="ram-count"><div><b>' + hhmm(T.fajr - 10) + '</b><span>' + t('Imsak') + '</span></div><div><b>' + hhmm(T.maghrib) + '</b><span>' + t('Iftar') + '</span></div></div>' +
       '<p>' + t('Imsakiya de Marseille : les horaires du mois, à imprimer.') + '</p><button class="btn btn-gold btn-sm" data-action="print-cal">' + ic('printer') + t('Imprimer l’imsakiya') + '</button></div>' +
-      '<div class="ram-card"><h3>' + ic('radio') + t('Grille spéciale Ramadan') + '</h3><ul class="ram-rows">' + D.GRILLE_RAMADAN.map((g) => '<li><span>' + esc(g.t) + '</span><time>' + esc(g.h) + '</time></li>').join('') + '</ul></div>' +
+      '<div class="ram-card"><h3>' + ic('radio') + t('Grille spéciale Ramadan') + '</h3><ul class="ram-rows">' + D.GRILLE_RAMADAN.map((g) => '<li><span>' + esc(L(g, 't')) + '</span><time>' + esc(g.h) + '</time></li>').join('') + '</ul></div>' +
       '<div class="ram-card"><h3>' + ic('utensils') + t('La recette du ftour') + '</h3><p><b style="color:#fff">' + t('Chorba frik') + '</b> · ' + t('la soupe de blé vert concassé, agneau, tomate et coriandre.') + '</p>' +
       '<p class="small">' + t('Demain : bourek à la viande. Puis harira et msemen.') + '</p><button class="btn btn-gold btn-sm" data-action="toast" data-msg="' + esc(t('Recette complète : à fournir par la radio')) + '">' + t('Voir la recette') + '</button></div>' +
-      '<div class="ram-card"><h3>' + ic('handHeart') + t('Iftars solidaires') + '</h3><ul class="ram-rows">' + D.IFTARS.map((x) => '<li><span>' + esc(x.n) + ' (' + esc(x.arr) + ')</span><time>' + esc(x.h.split(' · ')[1]) + '</time></li>').join('') + '</ul>' +
+      '<div class="ram-card"><h3>' + ic('handHeart') + t('Iftars solidaires') + '</h3><ul class="ram-rows">' + D.IFTARS.map((x) => '<li><span>' + esc(L(x, 'n')) + ' (' + esc(arrLabel(x.arr)) + ')</span><time>' + esc(L(x, 'h').split(' · ')[1]) + '</time></li>').join('') + '</ul>' +
       '<a class="btn btn-gold btn-sm" href="#/marseille-bled" data-anchor="carte">' + ic('map') + t('Voir sur la carte') + '</a></div>' +
       '<div class="ram-card"><h3>' + ic('euro') + t('Zakat al-Fitr') + '</h3><p>' + t('Montant 2027 : [annoncé par les instances religieuses]') + '</p><p class="small">' + t('Associations partenaires : Solidarité Nord, Réussir Ensemble, Femmes d’ici et d’ailleurs.') + '</p>' +
       '<button class="btn btn-gold btn-sm" data-action="toast" data-msg="' + esc(t('Paiement simulé dans la maquette')) + '">' + t('Verser ma zakat') + '</button></div>' +
@@ -3541,14 +3766,14 @@ body.is-muted .mini .spectrum i { animation-play-state: paused; transform: scale
   const AID_F = [['Saha Aïdkoum', 'صحة عيدكم'], ['Mbarek Aouachrkoum', 'مبارك عواشركم'], ['Aïdkom Mabrouk', 'عيدكم مبروك'], ['Aïd Moubarak', 'عيد مبارك']];
   function aidCard() {
     const f = AID_F[S.aid.formula];
-    return '<div class="aid-card" data-block="aidcard">' + IC.bigCrescent() + '<div><p class="aid-formula">' + esc(f[0]) + '</p><p class="aid-ar" lang="ar">' + f[1] + '</p></div>' +
-      '<p class="aid-to">' + t('De la part de') + '<b>' + esc(S.aid.name || '…') + '</b></p><p class="aid-sign">' + IC.logoMark('', 'dark') + 'Radio Gazelle · 98 FM</p></div>';
+    return '<div class="aid-card" data-block="aidcard">' + IC.bigCrescent() + '<div>' + (isAr() ? '<p class="aid-formula" lang="ar">' + f[1] + '</p><p class="aid-ar" lang="fr" dir="ltr">' + esc(f[0]) + '</p>' : '<p class="aid-formula">' + esc(f[0]) + '</p><p class="aid-ar" lang="ar">' + f[1] + '</p>') + '</div>' +
+      '<p class="aid-to">' + t('De la part de') + '<b>' + esc(S.aid.name || '…') + '</b></p><p class="aid-sign">' + IC.logoMark('', 'dark') + (isAr() ? 'راديو غزالة · 98 إف إم' : 'Radio Gazelle · 98 FM') + '</p></div>';
   }
   function aidHome() {
     return '<section class="section" id="carte-aid" aria-labelledby="s-aid"><div class="container"><div class="split">' +
       '<div><p class="eyebrow">' + ic('gift') + t('Aïd Moubarak !') + '</p><h2 class="h2" id="s-aid">' + t('Envoyez vos vœux de l’Aïd') + '</h2><p class="lead">' + t('Créez votre carte avec votre prénom et partagez-la sur WhatsApp.') + '</p>' +
       '<div class="stack mt-24"><div class="field"><label for="aid-name">' + t('Votre prénom') + '</label><input id="aid-name" class="input" data-input="aid-name" value="' + esc(S.aid.name) + '" maxlength="24"></div>' +
-      '<div class="field"><span class="field-label">' + t('Formule') + '</span><div class="chips">' + AID_F.map((f, i) => '<button class="chip" data-action="aid-formula" data-i="' + i + '" aria-pressed="' + (S.aid.formula === i) + '">' + esc(f[0]) + '</button>').join('') + '</div></div>' +
+      '<div class="field"><span class="field-label">' + t('Formule') + '</span><div class="chips">' + AID_F.map((f, i) => '<button class="chip" data-action="aid-formula" data-i="' + i + '" aria-pressed="' + (S.aid.formula === i) + '">' + esc(isAr() ? f[1] : f[0]) + '</button>').join('') + '</div></div>' +
       '<div class="row"><button class="btn btn-wa" data-action="toast" data-msg="' + esc(t('Carte prête à partager sur WhatsApp (simulation)')) + '">' + ic('whatsapp') + t('Partager sur WhatsApp') + '</button><button class="btn btn-ghost" data-action="toast" data-msg="' + esc(t('Image téléchargée (simulation)')) + '">' + ic('download') + t('Télécharger') + '</button></div></div></div>' +
       '<div>' + aidCard() + '</div></div></div></section>';
   }
@@ -3556,9 +3781,9 @@ body.is-muted .mini .spectrum i { animation-play-state: paused; transform: scale
     const flaps = (s) => '<span class="flaps">' + s.split('').map((ch) => '<span class="flap' + (ch === ' ' ? ' sp' : '') + '">' + esc(ch) + '</span>').join('') + '</span>';
     const rows = compact ? D.FERRIES.slice(0, 4) : D.FERRIES;
     return '<div class="departures" id="departs"><div class="dep-head"><p class="dep-title">' + ic('ship') + t('Départs du port de Marseille') + '</p><span class="led-clock" data-clock>' + G.clock(G.secOfDay()) + '</span></div>' +
-      '<table class="dep-table"><thead><tr><th>' + t('Heure') + '</th><th>' + t('Destination') + '</th><th class="dep-q">' + t('Quai') + '</th><th>' + t('Statut') + '</th></tr></thead><tbody>' +
-      rows.map((f) => '<tr><td>' + flaps(f.h) + '</td><td><span class="dep-dest">' + flaps(f.d.toUpperCase()) + '<small lang="ar">' + f.ar + '</small></span></td><td class="dep-q">' + flaps(f.q.replace('Terminal ', 'T')) + '</td><td><span class="dep-status ' + f.k + '">' + esc(f.s) + '</span></td></tr>').join('') +
-      '</tbody></table></div>';
+      '<div class="dep-scroll"><table class="dep-table"><thead><tr><th>' + t('Heure') + '</th><th>' + t('Destination') + '</th><th class="dep-q">' + t('Quai') + '</th><th>' + t('Statut') + '</th></tr></thead><tbody>' +
+      rows.map((f) => '<tr><td>' + flaps(f.h) + '</td><td><span class="dep-dest">' + flaps(f.d.toUpperCase()) + '<small lang="ar">' + f.ar + '</small></span></td><td class="dep-q">' + flaps(f.q.replace('Terminal ', 'T')) + '</td><td><span class="dep-status ' + f.k + '">' + esc(L(f, 's')) + '</span></td></tr>').join('') +
+      '</tbody></table></div></div>';
   }
   function traverseeHome() {
     return '<section class="section" aria-labelledby="s-trav"><div class="container">' +
@@ -3777,7 +4002,7 @@ body.is-muted .mini .spectrum i { animation-play-state: paused; transform: scale
     const rows = CH.map((c) => '<div class="pg-row" style="' + chStyle(c) + ';--hour-w:' + HW + 'px">' + D.SCHEDULE[c.id].map((e, i) => {
       const s = toMin(e.s), en = toMin(e.e), live = today && m >= s && m < en, past = today && m >= en;
       const dim = S.pg.type !== 'all' && e.type !== S.pg.type;
-      return '<button class="pg-item' + (live ? ' is-live' : '') + (past ? ' is-past' : '') + (dim ? ' is-dim' : '') + '" style="left:' + (px(s) + 3) + 'px;width:' + (px(en) - px(s) - 6) + 'px" data-action="pg-open" data-ch="' + c.id + '" data-i="' + i + '">' +
+      return '<button class="pg-item' + (live ? ' is-live' : '') + (past ? ' is-past' : '') + (dim ? ' is-dim' : '') + (en - s <= 75 ? ' is-narrow' : '') + '" style="left:' + (px(s) + 3) + 'px;width:' + (px(en) - px(s) - 6) + 'px" data-action="pg-open" data-ch="' + c.id + '" data-i="' + i + '">' +
         (live ? G.badgeLive() : '') + '<time>' + e.s + ' – ' + e.e + '</time><b>' + esc(e.t) + '</b><span>' + esc(hostLine(e)) + '</span></button>';
     }).join('') + '</div>').join('');
     const now = today && m >= START ? '<span class="now-line" data-now-line data-scale="' + HW + '" style="left:' + px(m) + 'px" data-label="' + hhmm(m) + '"></span>' : '';
@@ -3961,7 +4186,7 @@ body.is-muted .mini .spectrum i { animation-play-state: paused; transform: scale
       '<section class="section-tight" id="dedicaces" style="padding-top:0"><div class="container"><div class="split"><div class="card card-pad"><h2 class="card-title" style="font-size:22px">' + ic('heart') + ' Envoyer une dédicace</h2><p class="muted small mt-8" style="margin-bottom:18px">Elle sera lue à l’antenne et affichée sur le mur.</p>' + dediForm(false) + '</div>' +
       '<div class="card card-pad wall-card"><div class="card-head"><h2 class="card-title">Le mur des dédicaces</h2><div class="row" style="gap:6px">' + G.badgeLive() + '<button class="icon-btn" data-action="wall-pause" aria-pressed="' + S.wallPaused + '" aria-label="Mettre le défilement en pause">' + ic(S.wallPaused ? 'play' : 'pause') + '</button></div></div>' + G.wall(S.dedicaces) + '</div></div></div></section>' +
       '<section class="section" id="vocal"><div class="container"><div class="card">' + '<div class="split" style="align-items:center"><div class="card-pad"><p class="eyebrow">' + ic('mic') + 'Message vocal</p><h2 class="h2">Laissez un vocal à l’antenne</h2>' +
-      '<p class="lead">Une dédicace, un témoignage, une question pour l’invité ? Parlez, on vous écoute. Les meilleurs messages passent à l’antenne.</p><ul class="stack mt-16 small"><li>' + ic('clock') + ' 60 secondes maximum</li><li>' + ic('refresh') + ' Réécoutez avant d’envoyer</li><li>' + ic('lock') + ' Diffusé seulement avec votre accord</li></ul></div>' + vocalStudio() + '</div></div></div></section>' +
+      '<p class="lead">Une dédicace, un témoignage, une question pour l’invité ? Parlez, on vous écoute. Les meilleurs messages passent à l’antenne.</p><ul class="ic-list mt-16 small"><li>' + ic('clock') + ' 60 secondes maximum</li><li>' + ic('refresh') + ' Réécoutez avant d’envoyer</li><li>' + ic('lock') + ' Diffusé seulement avec votre accord</li></ul></div>' + vocalStudio() + '</div></div></div></section>' +
       '<section class="section section-alt" id="carnet"><div class="container">' + G.sectionHead('book', 'Le carnet', 'Les nouvelles de la communauté', 'Publication après validation par la radio.', '<button class="btn btn-ghost btn-sm" data-action="toast" data-msg="Formulaire d’annonce : simulé dans la maquette">' + ic('plus') + 'Publier une annonce</button>') +
       '<div class="carnet"><div><h3 class="h3" style="margin-bottom:14px">Mabrouk !</h3>' + D.CARNET.mabrouk.map((x) => '<article class="mabrouk"><span class="m-ic">' + ic({ Naissance: 'heart', Mariage: 'sparkles', Diplôme: 'graduation', 'Retour du Hajj': 'star' }[x.k] || 'gift') + '</span><div><span class="k">' + esc(x.k) + '</span><p>' + esc(x.t) + '</p></div></article>').join('') + '</div>' +
       '<div><h3 class="h3" style="margin-bottom:14px">Avis de décès</h3>' + D.CARNET.deces.map((x, i) => '<article class="avis"><p class="avis-formula" lang="ar" dir="rtl">إنا لله وإنا إليه راجعون</p><p class="avis-name">' + esc(x.n) + '</p>' +
@@ -4066,7 +4291,7 @@ body.is-muted .mini .spectrum i { animation-play-state: paused; transform: scale
       '<p class="muted mt-8">' + esc(p.show) + ' · ' + esc(p.date) + ' · ' + p.dur + ' min · ' + esc(p.lang) + '</p><p class="mt-16" style="font-size:17px">' + esc(p.sum) + '</p>' +
       '<h2 class="card-title mt-24">Chapitres</h2><div class="chapters" data-block="chapters" data-arg="' + p.id + '">' + chaptersHtml(p) + '</div>' +
       '<h2 class="card-title mt-24" style="margin-bottom:10px">Transcription</h2>' + transcriptHtml(p) + '</div></div></div></section>' +
-      '<section class="section"><div class="container">' + G.sectionHead('podcast', 'À écouter aussi', 'Sur ' + esc(c.name), '', '') + '<div class="grid-3">' + D.PODCASTS.filter((x) => x.id !== p.id).slice(0, 3).map(G.podCard).join('') + '</div></div></section>';
+      '<section class="section"><div class="container">' + G.sectionHead('podcast', 'À écouter aussi', 'Dans la même veine', '', '') + '<div class="grid-3">' + D.PODCASTS.filter((x) => x.id !== p.id).sort((a, b) => (b.ch === p.ch) - (a.ch === p.ch)).slice(0, 3).map(G.podCard).join('') + '</div></div></section>';
   }
   function chaptersHtml(p) {
     const pos = S.ep.id === p.id ? S.ep.pos : 0;
@@ -4083,7 +4308,7 @@ body.is-muted .mini .spectrum i { animation-play-state: paused; transform: scale
       '<div class="arr-wrap">' + arrMap() + arrPanel() + '</div></div></section>' +
       '<section class="section section-alt"><div class="container">' + G.sectionHead('sun', 'Le bled en direct', 'Heure et météo de là-bas', 'Même heure qu’à Marseille en hiver.', '') +
       '<div class="grid-3">' + D.BLED.map((b) => '<div class="card card-pad row" style="justify-content:space-between"><span><b style="font:800 18px/1.2 var(--font-display)">' + esc(b.c) + '</b> <span class="ar muted" lang="ar">' + b.ar + '</span><br><span class="muted small tnum" data-clock-hm>' + hhmm(minOfDay()) + '</span></span>' +
-        '<span class="row" style="gap:8px;font:800 24px/1 var(--font-display)">' + ic(weatherIcon[b.w]) + b.temp + ' °C</span></div>').join('') + '</div>' +
+        '<span class="row" style="gap:8px;font:800 24px/1 var(--font-display)">' + ic(weatherIcon[b.w]) + b.temp + '\u00a0°C</span></div>').join('') + '</div>' +
       '<div class="grid-3 mt-24">' + D.RATES.map((r) => '<div class="card card-pad"><p class="muted small">1 € =</p><p style="font:900 34px/1.1 var(--font-display)">' + r.v + ' <span style="font-size:18px">' + r.code + '</span></p><p class="muted small">' + esc(r.label) + ' · taux officiel</p></div>').join('') + '</div>' +
       '<p class="muted xs mt-8">Taux fictifs pour la maquette. En production : source officielle, mise à jour quotidienne.</p></div></section>' +
       '<section class="section"><div class="container">' + G.sectionHead('ship', 'Traversée (l’été)', 'Départs du port de Marseille', 'Affiché en page d’accueil pendant la saison des traversées (mode Traversée).', '') + G.departuresBoard(false) +
@@ -4125,7 +4350,7 @@ body.is-muted .mini .spectrum i { animation-play-state: paused; transform: scale
       '<section class="section"><div class="container"><div class="grid-2"><div class="card card-pad"><p class="eyebrow">' + ic('users') + 'Bénévolat</p><h2 class="h3">Devenir bénévole</h2><p class="muted mt-8">Technique, animation, accueil, réseaux sociaux, événements : il y a une place pour vous.</p>' +
       '<div class="chips mt-16">' + ['Technique', 'Animation', 'Accueil', 'Réseaux sociaux', 'Événements'].map((x) => '<button class="chip" data-action="chip-toggle" aria-pressed="false">' + x + '</button>').join('') + '</div><button class="btn btn-primary mt-24" data-action="toast" data-msg="Candidature envoyée (simulation) : on vous rappelle vite !">Je me propose</button></div>' +
       '<div class="card card-pad" style="background:linear-gradient(150deg,#FDECEC,var(--surface) 60%)"><p class="eyebrow" style="color:var(--rouge)">' + ic('graduation') + 'Académie Gazelle</p><h2 class="h3">Des ateliers radio pour les 12-25 ans</h2>' +
-      '<ul class="stack mt-16 small"><li>' + ic('mic') + ' Initiation au micro et à l’interview</li><li>' + ic('audio') + ' Montage et création de podcasts</li><li>' + ic('news') + ' Reportage dans son quartier</li></ul><p class="muted small mt-16">Le mercredi après-midi et pendant les vacances, au studio 3.</p>' +
+      '<ul class="ic-list mt-16 small"><li>' + ic('mic') + ' Initiation au micro et à l’interview</li><li>' + ic('audio') + ' Montage et création de podcasts</li><li>' + ic('news') + ' Reportage dans son quartier</li></ul><p class="muted small mt-16">Le mercredi après-midi et pendant les vacances, au studio 3.</p>' +
       '<button class="btn btn-live mt-16" data-action="toast" data-msg="Pré-inscription envoyée (simulation)">S’inscrire à l’Académie</button></div></div></div></section>';
   }
   function annonceurs() {
@@ -4189,7 +4414,7 @@ body.is-muted .mini .spectrum i { animation-play-state: paused; transform: scale
       sec('composants', 'Composants', 'Chaque composant et ses états.',
         '<div class="ds-grid">' +
         '<div class="ds-item"><h3>Boutons</h3><div class="ds-row"><button class="btn btn-primary">Principal</button><button class="btn btn-live"><span class="live-dot"></span>Écouter le direct</button></div><div class="ds-row"><button class="btn btn-ghost">Secondaire</button><button class="btn btn-dark">Sombre</button><button class="btn btn-primary" disabled>Désactivé</button></div><div class="ds-row"><button class="btn btn-wa btn-sm">' + ic('whatsapp') + 'WhatsApp</button><button class="btn btn-ghost btn-sm">Petit</button></div></div>' +
-        '<div class="ds-item"><h3>Bouton play</h3><div class="ds-row"><span class="ds-label">Lecture</span><button class="play-btn">' + ic('play', 'ic-play') + '</button><span class="ds-label">Pause</span><button class="play-btn" style="' + chStyle(chById('musique')) + '">' + ic('pause') + '</button><span class="ds-label">Safran</span><button class="play-btn" style="' + chStyle(chById('debats')) + '">' + ic('play', 'ic-play') + '</button></div></div>' +
+        '<div class="ds-item"><h3>Bouton play</h3><div class="ds-row"><span class="ds-label">Lecture</span><button class="play-btn" aria-label="Exemple : lecture">' + ic('play', 'ic-play') + '</button><span class="ds-label">Pause</span><button class="play-btn" aria-label="Exemple : pause" style="' + chStyle(chById('musique')) + '">' + ic('pause') + '</button><span class="ds-label">Safran</span><button class="play-btn" aria-label="Exemple : lecture sur fond safran" style="' + chStyle(chById('debats')) + '">' + ic('play', 'ic-play') + '</button></div></div>' +
         '<div class="ds-item"><h3>Badge EN DIRECT</h3><div class="ds-row">' + G.badgeLive() + '<span class="badge-shift">Différé −12 min</span></div><div class="ds-red">' + G.badgeLive(true) + ' <span class="xs" style="color:#fff">sur fond rouge : inversé</span></div></div>' +
         '<div class="ds-item"><h3>Vumètre</h3><div class="ds-dark ds-row" style="height:110px;align-items:stretch">' + G.vu('l') + G.vu('r') + '<span class="ds-label" style="align-self:center;color:#A8B5AD">Animé (direct)</span></div><div class="ds-dark ds-row is-paused-anim" style="height:80px;align-items:stretch">' + G.vu('l') + G.vu('r') + '<span class="ds-label" style="align-self:center;color:#A8B5AD">Figé (mouvement réduit)</span></div></div>' +
         '<div class="ds-item" style="grid-column:span 2"><h3>Tranche de régie : active / au repos</h3><div class="ds-dark" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">' + stripActive + stripIdle + '</div></div>' +
@@ -4366,7 +4591,7 @@ body.is-muted .mini .spectrum i { animation-play-state: paused; transform: scale
 
   function adhanModal(k, opts) {
     const p = PR[k], T = times(), c = chById(S.ch);
-    const fr = 'C’est l’heure de la prière ' + p.al, ar = 'حان وقت صلاة ' + p.ar;
+    const fr = 'C’est l’heure de la prière <span class="nw">' + p.al + '</span>', ar = 'حان وقت صلاة ' + p.ar;
     return '<div class="modal-backdrop" data-backdrop="adhan"><div class="modal modal-adhan' + (A.playing ? ' is-adhan-playing' : '') + '" role="alertdialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="adhan-desc">' +
       '<button class="icon-btn modal-close" data-action="adhan-skip" aria-label="' + t('Fermer') + '" style="color:#F6EFD9">' + ic('x') + '</button>' +
       '<div class="adhan-crescent">' + IC.bigCrescent() + '</div>' +
@@ -4400,7 +4625,7 @@ body.is-muted .mini .spectrum i { animation-play-state: paused; transform: scale
     page('a-propos', t('À propos'), 'info', t('La radio, l’équipe, nous contacter'));
     CH.forEach((c) => items.push({ href: '#/chaine/' + c.id, title: chName(c), sub: t('Studio') + ' ' + c.studio + ' · ' + chTheme(c), icon: G.CH_ICON[c.id], c }));
     CH.forEach((c) => D.SCHEDULE[c.id].forEach((e, i) => items.push({ action: 'pg-open', ch: c.id, i, title: showTitle(e), sub: t('Émission') + ' · ' + chShort(c) + ' · ' + e.s + ' – ' + e.e + ' · ' + showHost(e), icon: 'mic', c, extra: e.d })));
-    D.PODCASTS.forEach((p) => items.push({ href: '#/podcasts/' + p.id, title: G.podTitle(p), sub: t('Podcast') + ' · ' + p.show + ' · ' + p.dur + ' min', icon: 'podcast', c: chById(p.ch), extra: p.sum + ' ' + p.chap.map((x) => x[1]).join(' ') }));
+    D.PODCASTS.forEach((p) => items.push({ href: '#/podcasts/' + p.id, title: G.podTitle(p), sub: t('Podcast') + ' · ' + (isAr() ? chName(chById(p.ch)) : p.show) + ' · ' + p.dur + ' ' + t('min'), icon: 'podcast', c: chById(p.ch), extra: p.sum + ' ' + p.chap.map((x) => x[1]).join(' ') }));
     D.NEWS.forEach((n) => items.push({ action: 'news', id: n.id, title: L(n, 't'), sub: t('Actualité') + ' · ' + L(n, 'ago'), icon: 'news', c: chById(n.ch) }));
     D.EVENTS.forEach((e) => items.push({ href: '#/communaute', anchor: 'agenda', title: L(e, 't'), sub: t('Agenda') + ' · ' + L(e, 'wd') + ' ' + e.day + ' ' + L(e, 'mon') + ' · ' + L(e, 'place'), icon: 'calendar' }));
     return items;
@@ -4555,7 +4780,7 @@ body.is-muted .mini .spectrum i { animation-play-state: paused; transform: scale
     if (!root || !msg) return;
     const el = document.createElement('div');
     el.className = 'toast';
-    el.innerHTML = ic(icon || 'checkCircle') + '<span>' + esc(msg) + '</span>';
+    el.innerHTML = G.typo(ic(icon || 'checkCircle') + '<span>' + esc(msg) + '</span>');
     root.appendChild(el);
     while (root.children.length > 3) root.removeChild(root.firstChild);
     setTimeout(() => { el.classList.add('is-leaving'); setTimeout(() => el.remove(), 320); }, 3800);
@@ -4620,7 +4845,7 @@ body.is-muted .mini .spectrum i { animation-play-state: paused; transform: scale
   }
 
   /* ======================= Rendu ======================= */
-  const set = (id, h) => { const el = document.getElementById(id); if (el) el.innerHTML = h; };
+  const set = (id, h) => { const el = document.getElementById(id); if (el) el.innerHTML = G.typo(h); };
   function applyRoot() {
     html.lang = S.lang;
     html.dir = S.lang === 'ar' ? 'rtl' : 'ltr';
@@ -4649,7 +4874,7 @@ body.is-muted .mini .spectrum i { animation-play-state: paused; transform: scale
     opts = opts || {};
     const y = window.scrollY, fs = opts.keepScroll ? focusSignature() : null;
     const main = $('#main');
-    main.innerHTML = mainHtml();
+    main.innerHTML = G.typo(mainHtml());
     afterRender(main);
     document.title = pageTitle();
     if (opts.keepScroll) { window.scrollTo(0, y); restoreFocus(fs); }
@@ -4713,7 +4938,7 @@ body.is-muted .mini .spectrum i { animation-play-state: paused; transform: scale
       const make = () => BLOCKS[name](el.dataset.arg);
       const str = el.closest('[data-fr-only]') ? G.withLang('fr', make) : make();
       const tpl = document.createElement('template');
-      tpl.innerHTML = str.trim();
+      tpl.innerHTML = G.typo(str.trim());
       const nu = tpl.content.firstElementChild;
       if (!nu) return;
       const hadFocus = el.contains(document.activeElement), fs = hadFocus ? focusSignature() : null;
@@ -4782,7 +5007,7 @@ body.is-muted .mini .spectrum i { animation-play-state: paused; transform: scale
   }
   function renderModal() {
     const make = () => G.MODALS[M.name](M.arg);
-    $('#modal-root').innerHTML = G.MODAL_FR[M.name] && isAr() ? G.withLang('fr', make) : make();
+    $('#modal-root').innerHTML = G.typo(G.MODAL_FR[M.name] && isAr() ? G.withLang('fr', make) : make());
     afterRender($('#modal-root'));
   }
   function openModal(name, arg) {
@@ -4811,7 +5036,7 @@ body.is-muted .mini .spectrum i { animation-play-state: paused; transform: scale
       const body = () => G.showDetail(DR.a, DR.b);
       h = isAr() ? G.drawerShell('Émission', G.withLang('fr', body), true) : G.drawerShell(t('Émission'), body());
     }
-    $('#drawer-root').innerHTML = h;
+    $('#drawer-root').innerHTML = G.typo(h);
   }
   function openDrawer(name, a, b) {
     if (!DR.name) DR.ret = document.activeElement;
@@ -4834,7 +5059,7 @@ body.is-muted .mini .spectrum i { animation-play-state: paused; transform: scale
     if (p && (S.fpTab === 'chat' || S.fpTab === 'captions')) p.scrollTop = p.scrollHeight;
   }
   function renderFp() {
-    $('#fp-root').innerHTML = S.fpOpen ? G.fullPlayer() : '';
+    $('#fp-root').innerHTML = S.fpOpen ? G.typo(G.fullPlayer()) : '';
     afterRender($('#fp-root'));
     scrollChat();
   }
@@ -4941,7 +5166,7 @@ body.is-muted .mini .spectrum i { animation-play-state: paused; transform: scale
 
   /* ======================= Adhan ======================= */
   function renderAdhan() {
-    $('#modal-root').innerHTML = G.adhanModal(A.k, { preview: A.preview });
+    $('#modal-root').innerHTML = G.typo(G.adhanModal(A.k, { preview: A.preview }));
     if (S.ducked) $('.modal-adhan').classList.add('is-ducked');
   }
   function openAdhan(k, opts) {
@@ -5075,7 +5300,7 @@ body.is-muted .mini .spectrum i { animation-play-state: paused; transform: scale
   }
   function printCalendar() {
     const pr = $('#print-root');
-    pr.innerHTML = G.withLang('fr', () => G.calendarPrint());
+    pr.innerHTML = G.typo(G.withLang('fr', () => G.calendarPrint()));
     document.body.classList.add('print-mode');
     const done = () => { document.body.classList.remove('print-mode'); pr.innerHTML = ''; window.removeEventListener('afterprint', done); };
     window.addEventListener('afterprint', done);
@@ -5438,7 +5663,7 @@ body.is-muted .mini .spectrum i { animation-play-state: paused; transform: scale
       } else setShift(v);
     },
     'sim-time': (el) => { if (el.value) simTo(toMin(el.value) * 60); },
-    search: (el) => { const r = $('[data-search-results]'); if (r) r.innerHTML = G.searchResults(el.value); }
+    search: (el) => { const r = $('[data-search-results]'); if (r) r.innerHTML = G.typo(G.searchResults(el.value)); }
   };
 
   /* ======================= Événements ======================= */

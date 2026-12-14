@@ -175,8 +175,11 @@ main:focus { outline: none; }
   .utility { display: none; }
   .header-row { min-height: 62px; gap: 8px; }
   .logo .logo-mark { width: 40px; height: 40px; }
-  .logo-word b { font-size: 17px; }
-  .logo-word small { font-size: 8.5px; letter-spacing: .16em; }
+  .logo-word b { font-size: 16px; line-height: .98; }
+  .logo-word b > span { display: block; }
+  .logo-word small { margin-top: 4px; font-size: 9px; letter-spacing: .16em; }
+  .logo-word .lw-more { display: none; }
+  .header-actions { gap: 4px; }
   .header-listen { display: none; }
   .header-compact { display: flex; align-items: center; gap: 4px; }
   .header-compact .prayer-pill { min-height: 36px; padding: 0 10px 0 8px; font-size: 13px; }
@@ -200,4 +203,8 @@ main:focus { outline: none; }
 }
 @media (min-width: 768px) and (max-width: 1140px) {
   .mini-vol { display: none; }
+}
+@media (max-width: 374px) {
+  .header-compact .prayer-pill .ic { display: none; }
+  .header-compact .prayer-pill { padding: 0 9px; }
 }

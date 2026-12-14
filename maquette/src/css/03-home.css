@@ -5,7 +5,8 @@
 .hero .pattern { -webkit-mask-image: radial-gradient(ellipse at 80% 0%, #000, transparent 70%); mask-image: radial-gradient(ellipse at 80% 0%, #000, transparent 70%); }
 .hero-top { position: relative; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr); gap: 24px 40px; align-items: end; margin-bottom: 30px; }
 .hero h1 { font-size: clamp(36px, 4.7vw, 66px); font-weight: 900; line-height: 1.02; letter-spacing: -.038em; }
-.hero h1 .voices { position: relative; white-space: nowrap; }
+.hero h1 .nw { white-space: nowrap; }
+.hero h1 .voices { position: relative; display: inline-block; white-space: nowrap; }
 .hero h1 .voices::after {
   content: ''; position: absolute; inset-inline: 0; bottom: -.04em; height: .13em; border-radius: 999px;
   background: linear-gradient(90deg, #0F7A3D 0 25%, #1769AA 25% 50%, #D52B32 50% 75%, #E39B17 75% 100%);
@@ -262,7 +263,7 @@ body:not(.is-playing) .strip.is-active .vu i { animation-duration: 2.6s; }
 .city-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
 .city { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 11px; border-radius: 12px; background: rgba(255, 255, 255, .05); font-size: 14px; }
 .city b { color: #fff; font-weight: 700; }
-.city .temp { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
+.city .temp { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
 .city .temp .ic { width: 17px; height: 17px; color: #F2BC55; }
 .city small { display: block; color: #9FB0A6; font-size: 11.5px; font-variant-numeric: tabular-nums; }
 .rates { display: grid; gap: 8px; margin-top: 12px; }

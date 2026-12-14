@@ -153,7 +153,7 @@
 
   function adhanModal(k, opts) {
     const p = PR[k], T = times(), c = chById(S.ch);
-    const fr = 'C’est l’heure de la prière ' + p.al, ar = 'حان وقت صلاة ' + p.ar;
+    const fr = 'C’est l’heure de la prière <span class="nw">' + p.al + '</span>', ar = 'حان وقت صلاة ' + p.ar;
     return '<div class="modal-backdrop" data-backdrop="adhan"><div class="modal modal-adhan' + (A.playing ? ' is-adhan-playing' : '') + '" role="alertdialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="adhan-desc">' +
       '<button class="icon-btn modal-close" data-action="adhan-skip" aria-label="' + t('Fermer') + '" style="color:#F6EFD9">' + ic('x') + '</button>' +
       '<div class="adhan-crescent">' + IC.bigCrescent() + '</div>' +
@@ -187,7 +187,7 @@
     page('a-propos', t('À propos'), 'info', t('La radio, l’équipe, nous contacter'));
     CH.forEach((c) => items.push({ href: '#/chaine/' + c.id, title: chName(c), sub: t('Studio') + ' ' + c.studio + ' · ' + chTheme(c), icon: G.CH_ICON[c.id], c }));
     CH.forEach((c) => D.SCHEDULE[c.id].forEach((e, i) => items.push({ action: 'pg-open', ch: c.id, i, title: showTitle(e), sub: t('Émission') + ' · ' + chShort(c) + ' · ' + e.s + ' – ' + e.e + ' · ' + showHost(e), icon: 'mic', c, extra: e.d })));
-    D.PODCASTS.forEach((p) => items.push({ href: '#/podcasts/' + p.id, title: G.podTitle(p), sub: t('Podcast') + ' · ' + p.show + ' · ' + p.dur + ' min', icon: 'podcast', c: chById(p.ch), extra: p.sum + ' ' + p.chap.map((x) => x[1]).join(' ') }));
+    D.PODCASTS.forEach((p) => items.push({ href: '#/podcasts/' + p.id, title: G.podTitle(p), sub: t('Podcast') + ' · ' + (isAr() ? chName(chById(p.ch)) : p.show) + ' · ' + p.dur + ' ' + t('min'), icon: 'podcast', c: chById(p.ch), extra: p.sum + ' ' + p.chap.map((x) => x[1]).join(' ') }));
     D.NEWS.forEach((n) => items.push({ action: 'news', id: n.id, title: L(n, 't'), sub: t('Actualité') + ' · ' + L(n, 'ago'), icon: 'news', c: chById(n.ch) }));
     D.EVENTS.forEach((e) => items.push({ href: '#/communaute', anchor: 'agenda', title: L(e, 't'), sub: t('Agenda') + ' · ' + L(e, 'wd') + ' ' + e.day + ' ' + L(e, 'mon') + ' · ' + L(e, 'place'), icon: 'calendar' }));
     return items;
@@ -342,7 +342,7 @@
     if (!root || !msg) return;
     const el = document.createElement('div');
     el.className = 'toast';
-    el.innerHTML = ic(icon || 'checkCircle') + '<span>' + esc(msg) + '</span>';
+    el.innerHTML = G.typo(ic(icon || 'checkCircle') + '<span>' + esc(msg) + '</span>');
     root.appendChild(el);
     while (root.children.length > 3) root.removeChild(root.firstChild);
     setTimeout(() => { el.classList.add('is-leaving'); setTimeout(() => el.remove(), 320); }, 3800);

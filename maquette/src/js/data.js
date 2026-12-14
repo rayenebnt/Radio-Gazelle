@@ -433,13 +433,58 @@
     { n: 'Librairie Ibn Khaldoun', arr: '1er', k: 'Livres en arabe et en français', o: 'Coin lecture pour enfants' }
   ];
 
+  /* Arabe des émissions (titres, descriptions, animateurs) : à faire relire par un arabophone */
+  var SCHEDULE_AR = {
+    'Douceurs du matin': { t: 'نسمات الصباح', d: 'أندلسي ومالوف وغرناطي لصباح هادئ.' },
+    'Les Matins de la Gazelle': { t: 'صباحيات غزالة', d: 'أخبار مرسيليا والبلاد، جولة في الصحافة وضيوف اليوم.', h: 'مراد بن يحيى وإيناس قاسي' },
+    'Marseille Matin': { t: 'مرسيليا صباحًا', d: 'مجلة الأحياء: تقارير وآراء الشارع ومبادرات.', h: 'فريد والي' },
+    'Saveurs & Souvenirs': { t: 'نكهات وذكريات', d: 'مطبخ البلاد، وصفات العائلة وذكريات الطفولة.', h: 'خديجة مباركي' },
+    'Midi Chaâbi': { t: 'ظهيرة الشعبي', d: 'كبار أصوات الشعبي العاصمي.' },
+    'Héritages': { h: 'نادية بن علي' },
+    'Mémoire des Chibanis': { t: 'ذاكرة الشيباني', d: 'كبارنا يحكون: الوصول، المهن، الأحياء.', h: 'الحاج رشيد بلعيد' },
+    'Les contes de Djeha': { t: 'حكايات جحا', d: 'حكايات البلاد للأطفال… وللآباء.', h: 'سميرة حدو' },
+    'Le Grand Retour': { t: 'طريق العودة', d: 'أخبار اليوم، حركة المرور ومكالماتكم.', h: 'فريد والي وإيناس قاسي' },
+    'Soirée andalouse': { t: 'سهرة أندلسية', d: 'غرناطي ومالوف وأندلسي: كبار الأصوات.' },
+    'Les Nuits du Maghreb': { t: 'ليالي المغرب الكبير', d: 'راي وشعبي وقبائلي: قائمة الليل.', h: 'دي جي أمين' },
+    'Playlist Solidarité': { t: 'قائمة تضامن', d: 'موسيقى ومعلومات عملية بلا انقطاع.' },
+    'Emploi Quartiers': { t: 'شغل الأحياء', d: 'عروض عمل وتكوين ونصائح للنجاح في المقابلة.', h: 'سفيان جلال' },
+    'Santé & Bien-être': { t: 'صحة وعافية', d: 'السكري، الضغط، الصحة النفسية: أجوبة طبيبة.', h: 'الدكتورة أمال زياني' },
+    'La Main tendue': { t: 'اليد الممدودة', d: 'المبادرات التضامنية في مرسيليا ونداءات التطوع.', h: 'رشيدة عمراني' },
+    'Parole aux chibanis': { t: 'الكلمة للشيباني', d: 'كبارنا أمام الميكروفون.', h: 'الحاج رشيد بلعيد' },
+    'Familles & Éducation': { t: 'العائلة والتربية', d: 'المدرسة، التربية والدعم المدرسي.', h: 'نورة بن خليفة' },
+    'L’Info solidaire': { t: 'أخبار التضامن', d: 'نشرة الجمعيات وحملات التبرع.', h: 'رشيدة عمراني' },
+    'Rediffusions': { t: 'إعادات', d: 'أفضل برامج اليوم.', h: 'برمجة' },
+    'Wake Up Massilia': { t: 'صباح ماسيليا', d: 'صحوة موسيقية: راي وراب وأفرو.', h: 'كنزة' },
+    'Hits du Bled': { t: 'أغاني البلاد', d: 'أشهر أغاني الجزائر والدار البيضاء وتونس.' },
+    'Massilia Vibes': { t: 'ماسيليا فايبز' },
+    'Afterschool': { t: 'بعد المدرسة', d: 'برنامج حواري لمن بين 15 و25 سنة: الدراسة، الخرجات، الشبكات.', h: 'لينا وبلال' },
+    'Top Gazelle': { t: 'توب غزالة', d: 'الترتيب الذي يصوّت عليه المستمعون.', h: 'يانيس' },
+    'Talents des quartiers': { t: 'مواهب الأحياء', d: 'فنانو مرسيليا الشباب في الاستوديو.', h: 'كنزة' },
+    'Raï Night': { t: 'ليلة الراي', d: 'أفضل الراي، بالأمس واليوم.', h: 'دي جي نسيم' },
+    'Rediffusion : L’Agora': { t: 'إعادة: المنتدى', d: 'نقاش الأمس لمن فاته.', h: 'ليلى منصوري' },
+    'La Revue des assos': { t: 'جولة الجمعيات', d: 'أخبار الجمعيات هذا الأسبوع.', h: 'حكيم سعيدي' },
+    'Citoyens de Marseille': { t: 'مواطنو مرسيليا', d: 'السكن والنقل والمدارس: المنتخبون أمام السكان.', h: 'حكيم سعيدي' },
+    'La Tribune des assos': { t: 'منبر الجمعيات', d: 'كل يوم جمعية تقدّم عملها.', h: 'مليكة فرحات' },
+    'Femmes en mouvement': { t: 'نساء في حركة', d: 'أصوات نساء ملتزمات في الأحياء.', h: 'مليكة فرحات' },
+    'Jeunesse & Avenir': { t: 'الشباب والمستقبل', d: 'الشباب يناقشون مستقبلهم.', h: 'سامي خليل' },
+    'Le Grand Débat du soir': { t: 'النقاش الكبير', d: 'موضوع وضيوف وأسئلتكم.', h: 'ليلى منصوري وحكيم سعيدي' },
+    'Rediffusions des débats': { t: 'إعادة النقاشات', d: 'نقاشات اليوم.', h: 'برمجة' }
+  };
+  Object.keys(SCHEDULE).forEach(function (id) {
+    SCHEDULE[id].forEach(function (e) {
+      var a = SCHEDULE_AR[e.t]; if (!a) return;
+      e.ar = e.ar || {};
+      Object.keys(a).forEach(function (k) { if (e.ar[k] == null) e.ar[k] = a[k]; });
+    });
+  });
+
   var FERRIES = [
-    { h: '12:00', d: 'Alger', ar: 'الجزائر', q: 'Terminal A', s: 'Embarquement', k: 'board' },
-    { h: '13:30', d: 'Tunis', ar: 'تونس', q: 'Terminal B', s: 'À l’heure', k: 'ok' },
-    { h: '15:00', d: 'Oran', ar: 'وهران', q: 'Terminal A', s: 'Retard 30 min', k: 'late' },
-    { h: '17:00', d: 'Béjaïa', ar: 'بجاية', q: 'Terminal A', s: 'À l’heure', k: 'ok' },
-    { h: '19:00', d: 'Skikda', ar: 'سكيكدة', q: 'Terminal B', s: 'À l’heure', k: 'ok' },
-    { h: '20:30', d: 'Tanger Med', ar: 'طنجة المتوسط', q: 'Terminal C', s: 'À l’heure', k: 'ok' }
+    { h: '12:00', d: 'Alger', ar: 'الجزائر', q: 'Terminal A', s: 'Embarquement', s_ar: 'الصعود جارٍ', k: 'board' },
+    { h: '13:30', d: 'Tunis', ar: 'تونس', q: 'Terminal B', s: 'À l’heure', s_ar: 'في الموعد', k: 'ok' },
+    { h: '15:00', d: 'Oran', ar: 'وهران', q: 'Terminal A', s: 'Retard 30 min', s_ar: 'تأخير 30 دقيقة', k: 'late' },
+    { h: '17:00', d: 'Béjaïa', ar: 'بجاية', q: 'Terminal A', s: 'À l’heure', s_ar: 'في الموعد', k: 'ok' },
+    { h: '19:00', d: 'Skikda', ar: 'سكيكدة', q: 'Terminal B', s: 'À l’heure', s_ar: 'في الموعد', k: 'ok' },
+    { h: '20:30', d: 'Tanger Med', ar: 'طنجة المتوسط', q: 'Terminal C', s: 'À l’heure', s_ar: 'في الموعد', k: 'ok' }
   ];
 
   /* Tuiles des 16 arrondissements : [numéro, quartier repère, colonne, ligne] */
@@ -451,17 +496,17 @@
   ];
 
   var IFTARS = [
-    { n: 'Iftar solidaire de la Belle de Mai', arr: '3e', h: 'Tous les soirs · 200 repas' },
-    { n: 'Ftour partagé des Quartiers Nord', arr: '15e', h: 'Vendredi et samedi · 150 repas' },
-    { n: 'La table de Noailles', arr: '1er', h: 'Tous les soirs · 120 repas' },
-    { n: 'Iftar des étudiants', arr: '13e', h: 'Lundi au jeudi · 80 repas' }
+    { n: 'Iftar solidaire de la Belle de Mai', arr: '3e', h: 'Tous les soirs · 200 repas', ar: { n: 'إفطار تضامني في بيل دو ماي', h: 'كل مساء · 200 وجبة' } },
+    { n: 'Ftour partagé des Quartiers Nord', arr: '15e', h: 'Vendredi et samedi · 150 repas', ar: { n: 'فطور جماعي في الأحياء الشمالية', h: 'الجمعة والسبت · 150 وجبة' } },
+    { n: 'La table de Noailles', arr: '1er', h: 'Tous les soirs · 120 repas', ar: { n: 'مائدة نواي', h: 'كل مساء · 120 وجبة' } },
+    { n: 'Iftar des étudiants', arr: '13e', h: 'Lundi au jeudi · 80 repas', ar: { n: 'إفطار الطلبة', h: 'من الاثنين إلى الخميس · 80 وجبة' } }
   ];
 
   var GRILLE_RAMADAN = [
-    { h: '16:00 – 17:04', t: 'Spécial ftour : recettes en direct', c: '98fm' },
-    { h: '17:04', t: 'Adhan du Maghrib et rupture du jeûne', c: '98fm' },
-    { h: '17:30 – 19:00', t: 'Contes et chants du Ramadan', c: 'musique' },
-    { h: '21:30 – 01:00', t: 'Les veillées de la Gazelle', c: 'debats' }
+    { h: '16:00 – 17:04', t: 'Spécial ftour : recettes en direct', c: '98fm', ar: { t: 'خاص بالفطور: وصفات على الهواء' } },
+    { h: '17:04', t: 'Adhan du Maghrib et rupture du jeûne', c: '98fm', ar: { t: 'أذان المغرب والإفطار' } },
+    { h: '17:30 – 19:00', t: 'Contes et chants du Ramadan', c: 'musique', ar: { t: 'حكايات وأناشيد رمضان' } },
+    { h: '21:30 – 01:00', t: 'Les veillées de la Gazelle', c: 'debats', ar: { t: 'سهرات غزالة' } }
   ];
 
   root.GZData = {

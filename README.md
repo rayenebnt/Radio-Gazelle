@@ -13,10 +13,61 @@ Site de **Radio Gazelle** (98 FM, Marseille), radio de la communauté maghrébin
 
 | Fichier | Rôle | État |
 |---|---|---|
+| [`maquette/index.html`](maquette/index.html) | Maquette interactive, en un seul fichier à ouvrir dans un navigateur | Prête |
+| [`maquette/src/`](maquette/src) et [`maquette/build.mjs`](maquette/build.mjs) | Sources de la maquette et script qui génère le fichier unique | — |
 | [`prompts/01-maquette.md`](prompts/01-maquette.md) | Prompt de la maquette, à copier-coller dans l'outil IA | Prêt |
 | `prompts/02-developpement.md` | Prompt de réalisation du site | À venir |
 
-## Utiliser le prompt de maquette
+## Ouvrir et présenter la maquette
+
+1. Télécharger `maquette/index.html` (sur GitHub : bouton « Download raw file ») et l'ouvrir dans Chrome, Edge, Firefox ou Safari. Il fonctionne hors ligne et sans installation : polices, icônes et illustrations sont incluses dans le fichier.
+2. La languette **Démo**, sur le bord gauche de l'écran, ouvre le panneau de démonstration : langue (français, arabe, tamazight), saisons (Ramadan, Aïd, Yennayer, soir de match, traversée), Mode Facile, thème sombre, adhan, animations réduites, simulations (heure de la prière, dédicace entrante, flash info) et heure simulée.
+3. Déroulé conseillé en rendez-vous client :
+   - **Accueil** : la régie des 4 directs. Cliquer sur « Écouter », puis zapper avec les touches 1 à 4 (Espace : lecture / pause).
+   - **Lecteur plein écran** (flèche du mini-lecteur) : dédicaces et chat, sous-titres en direct (bêta), retour en arrière dans le direct, minuteur.
+   - **Démo → « Simuler l'heure de la prière »** : 4 secondes plus tard, le direct baisse en fondu et la fenêtre de l'adhan s'ouvre.
+   - **Démo → Ramadan, puis العربية** : le site passe aux couleurs du Ramadan, puis en arabe, de droite à gauche.
+   - **Démo → Mode Facile** : la version pour les anciens.
+4. Liens directs : ajouter ces paramètres après `index.html`.
+
+| Paramètre | Effet |
+|---|---|
+| `?lang=ar` ou `?lang=zgh` | Arabe (de droite à gauche) ou tamazight |
+| `?season=ramadan` (ou `aid`, `yennayer`, `match`, `traversee`) | Saison ou événement |
+| `?theme=dark` | Thème sombre |
+| `?facile=1` | Mode Facile |
+| `?demo=1` | Panneau de démonstration ouvert |
+| `?play=1&ch=musique` | Lecture lancée sur une antenne : `98fm`, `solidarite`, `musique` ou `debats` |
+| `?time=17:02` | Heure simulée (ici, deux minutes avant le Maghrib) |
+
+Les paramètres se combinent (`index.html?season=ramadan&lang=ar&time=17:02`). Pour ouvrir une page précise, ajouter son adresse à la fin : `#/priere`, `#/programmes`, `#/communaute`, `#/podcasts`, `#/marseille-bled`, `#/soutenir`, `#/design-system`…
+
+### Ce qui est simulé
+
+- **Le son** : aucun flux réel. La lecture est représentée par les vumètres et le spectre.
+- **L'heure** : la maquette démarre le lundi 14 décembre 2026 à 13:34 (5 Rajab 1448), heure de Marseille, et l'horloge avance normalement.
+- **Les horaires de prière** sont calculés (méthode UOIF 12°, modifiable sur la page Prière). À comparer avec ceux de la mosquée de référence.
+- **Les contenus** (émissions, animateurs, actualités, dédicaces, audiences, météo, taux de change) sont fictifs.
+- **Les formulaires, dons, partages et téléchargements** affichent une confirmation sans rien envoyer. Deux exceptions : « Ajouter à mon agenda » télécharge un vrai fichier `.ics`, et le calendrier du mois s'imprime (ou s'enregistre en PDF).
+
+### À faire valider avant de diffuser la maquette
+
+- **Arabe** : l'interface commune, l'accueil, la page Direct et la plupart des fenêtres sont traduits ; les autres pages restent en français, avec une mention. Relecture par un arabophone indispensable.
+- **Textes religieux** : aucun verset ni douaa n'a été inventé. Les emplacements portent « [Texte fourni par la radio] ».
+- **Visuels** : logo provisoire (gazelle vectorielle) et illustrations à la place des photos des studios et des animateurs.
+- **Le proverbe du jour** est marqué « à valider », le montant de la Zakat al-Fitr est à annoncer.
+
+### Modifier la maquette
+
+Les sources sont dans `maquette/src/` : données dans `js/data.js`, traductions dans `js/i18n.js`, styles dans `css/`. Après une modification, régénérer le fichier unique (Node.js 18 ou plus récent) :
+
+```bash
+node maquette/build.mjs
+```
+
+Polices incluses : Montserrat, Inter, Cairo, IBM Plex Sans Arabic, Noto Sans Tifinagh et Caveat Brush, sous licence SIL Open Font License (voir `maquette/fonts/LICENSES.txt`).
+
+## Utiliser le prompt de maquette dans un autre outil
 
 1. Copier **tout** le fichier `prompts/01-maquette.md` (sur GitHub : bouton « Copy raw file »).
 2. Joindre le visuel du client (l'image des studios) et son logo s'il est disponible. Ils ne sont pas versionnés ici, car le dépôt est public.

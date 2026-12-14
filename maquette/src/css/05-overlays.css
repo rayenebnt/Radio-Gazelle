@@ -446,7 +446,6 @@ body.no-motion *, body.no-motion *::before, body.no-motion *::after { animation-
   .ram-grid { grid-template-columns: 1fr; }
   .khatma-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .demo-fab span { display: none; }
-  .demo-fab { padding: 0 13px; }
   .supporters { display: none; }
   .ramadan-deco { width: 120px; inset-inline-end: 0; }
   .ramadan-moon { display: none !important; }

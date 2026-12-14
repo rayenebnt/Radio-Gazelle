@@ -7,6 +7,8 @@
   /* ---------- Utilitaires ---------- */
   const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ESC[c]);
+  /* Typographie française : espace insécable avant ! ? ; : » et après « (texte uniquement, jamais les attributs). */
+  const typo = (html) => String(html).replace(/>([^<]+)</g, (m, txt) => '>' + txt.replace(/ ([!?;:»])/g, '\u00a0$1').replace(/« /g, '«\u00a0') + '<');
   const $ = (sel, el) => (el || document).querySelector(sel);
   const $$ = (sel, el) => Array.from((el || document).querySelectorAll(sel));
   const pad = (n) => (n < 10 ? '0' : '') + n;
@@ -79,6 +81,9 @@
   const MO = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
   const MO_S = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
   const MO_AR = ['جانفي', 'فيفري', 'مارس', 'أفريل', 'ماي', 'جوان', 'جويلية', 'أوت', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+  const MO_ABBR = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+  /* « 10 déc. » → « 10 ديسمبر » en arabe */
+  const dateTag = (s) => { const m = String(s).match(/^(\d+)\s+(\S+)$/), i = m ? MO_ABBR.indexOf(m[2]) : -1; return isAr() && i >= 0 ? m[1] + ' ' + MO_AR[i] : s; };
   function dateLong(off) {
     const d = simDate(off);
     if (isAr()) return WD_AR[d.wd] + ' ' + d.d + ' ' + MO_AR[d.m - 1] + ' ' + d.y;
@@ -176,8 +181,8 @@
   ];
 
   root.GZ = {
-    D, I, P, t, L, esc, $, $$, pad, nf, isAr, isZgh, toMin, hhmm, hms, clock, dur, initials, arrLabel,
-    S, SIM, nowAbs, secOfDay, minOfDay, setSimTime, simDate, dateLong, dateShort, hijri, WD, MO, WD_AR, MO_AR,
+    D, I, P, t, L, esc, typo, $, $$, pad, nf, isAr, isZgh, toMin, hhmm, hms, clock, dur, initials, arrLabel,
+    S, SIM, nowAbs, secOfDay, minOfDay, setSimTime, simDate, dateLong, dateShort, dateTag, hijri, WD, MO, WD_AR, MO_AR,
     PRAYERS, PR, SALAT, pName, times, nextPrayer, currentPrayer, QIBLA,
     CH, chById, chStyle, chName, chShort, chTheme, showAt, liveShow, heardShow, progress, nextShow,
     showTitle, showHost, showDesc, isMusicHost, hostLine, nowPlaying, totalListeners, TICKER

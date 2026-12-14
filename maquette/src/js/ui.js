@@ -16,7 +16,7 @@
   function logo(variant) {
     return '<a class="logo" href="#/" aria-label="Radio Gazelle 98 FM Marseille — ' + esc(t('Accueil')) + '">' + IC.logoMark('', variant) +
       '<span class="logo-word" lang="fr" dir="ltr"><b><span class="lw-r">RADIO</span> <span class="lw-g">GAZELLE</span></b>' +
-      (isAr() ? '<small class="ar" lang="ar" dir="rtl">راديو غزالة · 98 إف إم</small>' : '<small>98 FM – MARSEILLE</small>') + '</span></a>';
+      (isAr() ? '<small class="ar" lang="ar" dir="rtl"><span class="lw-more">راديو غزالة · </span>98 إف إم</small>' : '<small>98 FM<span class="lw-more"> – MARSEILLE</span></small>') + '</span></a>';
   }
   function plate(c) {
     return '<div class="plate" style="' + chStyle(c) + '"><b>' + esc(t('Studio')) + ' ' + c.studio + ' · ' + esc(chShort(c)) + '</b><span>' + esc(chTheme(c)) + '</span></div>';
@@ -129,7 +129,7 @@
       '<div class="ph pod-cover">' + ic(CH_ICON[c.id], 'ph-ic') + '<span class="pod-dur">' + p.dur + ' ' + t('min') + '</span>' +
       '<button class="play-btn" data-action="ep-play-card" data-id="' + p.id + '" aria-label="' + esc(t('Écouter') + ' : ' + podTitle(p)) + '">' + ic('play', 'ic-play') + '</button></div>' +
       '<div class="pod-body"><span class="pod-show ct">' + esc(isAr() ? chName(c) : p.show) + '</span><h3><a href="#/podcasts/' + p.id + '">' + esc(podTitle(p)) + '</a></h3>' +
-      '<p class="pod-meta"><span>' + p.dur + ' ' + t('min') + '</span><span aria-hidden="true">·</span><span>' + p.chap.length + ' ' + t('chapitres') + '</span><span aria-hidden="true">·</span><span>' + esc(p.date) + '</span></p></div></article>';
+      '<p class="pod-meta"><span>' + p.dur + ' ' + t('min') + '</span><span aria-hidden="true">·</span><span>' + p.chap.length + ' ' + t('chapitres') + '</span><span aria-hidden="true">·</span><span>' + esc(G.dateTag(p.date)) + '</span></p></div></article>';
   }
   function eventCard(e) {
     return '<article class="card event"><div class="event-top"><div class="date-block"><b>' + esc(e.day) + '</b><span>' + esc(L(e, 'mon')) + '</span></div>' +
@@ -180,7 +180,7 @@
     return '<div class="utility"><div class="container"><div class="utility-group">' +
       (S.season === 'ramadan' ? ramadanCounters() : prayerPill()) +
       '<span class="utility-sep util-hide-md"></span><span class="util-item util-hide-md">' + ic('calendar') + '<span data-date-short>' + esc(G.dateShort()) + '</span> · ' + esc(hijri()) + '</span>' +
-      '<span class="util-item util-hide-md">' + ic('wind') + '12 °C · ' + t('Mistral') + '</span></div>' +
+      '<span class="util-item util-hide-md">' + ic('wind') + '12\u00a0°C · ' + t('Mistral') + '</span></div>' +
       '<div class="utility-group"><button class="util-btn" data-action="search-open">' + ic('search') + '<span>' + t('Rechercher') + '</span></button>' + langSwitch() +
       '<button class="util-btn" data-action="facile-on"><span class="aa">Aa+</span><span>' + t('Mode facile') + '</span></button></div></div></div>';
   }
@@ -243,12 +243,12 @@
       '<li><a href="#/podcasts">' + t('Podcasts') + '</a></li></ul></div>' +
       '<div class="footer-col"><h3>' + t('La radio') + '</h3><ul><li><a href="#/a-propos">' + t('À propos') + '</a></li><li><a href="#/programmes">' + t('Programmes') + '</a></li>' +
       '<li><a href="#/a-propos" data-anchor="antenne">' + t('Passer à l’antenne') + '</a></li><li><a href="#/annonceurs">' + t('Annonceurs') + '</a></li><li><a href="#/soutenir">' + t('Soutenir') + '</a></li><li><a href="#/design-system">' + t('Design system') + '</a></li></ul></div>' +
-      '<div class="footer-col"><h3>' + t('Contact') + '</h3><ul><li><a href="#/a-propos" data-anchor="contact">' + ic('pin') + '[' + (r ? 'عنوان الاستوديو' : 'Adresse du studio') + '], Marseille</a></li>' +
+      '<div class="footer-col"><h3>' + t('Contact') + '</h3><ul><li><a href="#/a-propos" data-anchor="contact">' + ic('pin') + (r ? '[عنوان الاستوديو]، مرسيليا' : '[Adresse du studio], Marseille') + '</a></li>' +
       '<li><a href="#/a-propos" data-anchor="contact">' + ic('phone') + '04 XX XX XX XX</a></li><li><a href="#" data-action="toast" data-msg="WhatsApp : lien simulé dans la maquette">' + ic('whatsapp') + t('WhatsApp du studio') + '</a></li></ul>' +
       '<h3 style="margin-top:22px">' + t('Réseaux') + '</h3><div class="socials">' + ['instagram', 'tiktok', 'facebook', 'youtube', 'whatsapp'].map((s) => '<a href="#" data-action="toast" data-msg="Réseau social : lien simulé dans la maquette" aria-label="' + s + '">' + ic(s) + '</a>').join('') + '</div>' +
       '<h3 style="margin-top:22px">' + t('Newsletter') + '</h3><p class="xs" style="color:#95A39B">' + t('Le programme de la semaine, les nouveaux podcasts et les événements.') + '</p>' +
       '<form class="newsletter" data-form="newsletter"><label class="visually-hidden" for="nl-mail">' + t('Votre e-mail') + '</label><input id="nl-mail" class="input" type="email" placeholder="' + t('Votre e-mail') + '" required><button class="btn btn-primary">' + t('S’inscrire') + '</button></form></div></div>' +
-      '<div class="footer-bottom"><div class="container"><span>© 2026 Radio Gazelle · 98 FM Marseille</span><nav aria-label="' + t('Informations légales') + '">' +
+      '<div class="footer-bottom"><div class="container"><span>' + (r ? '© 2026 راديو غزالة · 98 إف إم مرسيليا' : '© 2026 Radio Gazelle · 98 FM Marseille') + '</span><nav aria-label="' + t('Informations légales') + '">' +
       ['Mentions légales', 'Données personnelles', 'Cookies'].map((x) => '<a href="#" data-action="toast" data-msg="Page légale : à rédiger avec la radio">' + t(x) + '</a>').join('') +
       '<span>' + t('Maquette — contenus fictifs') + '</span></nav></div></div></footer>';
   }
