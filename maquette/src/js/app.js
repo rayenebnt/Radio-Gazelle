@@ -17,7 +17,7 @@
     priere: () => G.priere(),
     communaute: () => G.communaute(),
     podcasts: (a) => (a ? G.episode(a) : G.podcasts()),
-    'marseille-bled': () => G.bled(),
+    'marseille-maghreb': () => G.maghreb(),
     soutenir: () => G.soutenir(),
     annonceurs: () => G.annonceurs(),
     'a-propos': () => G.apropos(),
@@ -25,7 +25,7 @@
   };
   const TRANSLATED = { '': 1, direct: 1 };
   const TITLES = { direct: 'Direct', programmes: 'Programmes', priere: 'Horaires de prière', communaute: 'Communauté', podcasts: 'Podcasts',
-    'marseille-bled': 'Marseille & Bled', soutenir: 'Soutenir', annonceurs: 'Annonceurs', 'a-propos': 'À propos', 'design-system': 'Design system' };
+    'marseille-maghreb': 'Marseille & Maghreb', soutenir: 'Soutenir', annonceurs: 'Annonceurs', 'a-propos': 'À propos', 'design-system': 'Design system' };
   function parseHash() {
     const parts = location.hash.replace(/^#\/?/, '').split('/');
     const r = ROUTES[parts[0]] ? parts[0] : '';
@@ -59,7 +59,6 @@
     b.classList.toggle('is-ducked', S.ducked);
     b.classList.toggle('is-muted', S.muted);
     b.classList.toggle('no-motion', !!S.noMotion);
-    html.style.setProperty('--accent', chById(S.ch).color);
     const skip = $('.skip-link');
     if (skip) skip.textContent = t('Aller au contenu');
   }
@@ -118,6 +117,7 @@
   const VOTES = { home: () => S.homePoll, debate: () => S.debate, next: () => S.nextTopics };
   const BLOCKS = {
     regie: () => G.regie(), prayerband: () => G.prayerBand(), ramcounters: () => G.ramadanCounters(),
+    herolive: (a) => (a === 'cta' ? G.heroCta() : G.nowCard()),
     poll: (k) => POLLS[k](), wall: () => G.wall(S.dedicaces),
     chlive: (id) => G.chLive(chById(id)), frise: (id) => G.frise(chById(id)),
     memoire: () => G.memoire(), questions: () => G.debateQuestions(), aidcard: () => G.aidCard(), khatma: () => G.khatmaCard(),
@@ -306,6 +306,7 @@
     set('s-header', G.header());
     refresh('regie');
     refresh('chlive');
+    refresh('herolive');
     if (S.fpOpen) {
       const fp = $('.fp');
       if (chChanged && fp) {
@@ -475,7 +476,7 @@
     S.chat.unshift({ n: d.n, p: d.p, m: (d.to ? d.to + ' : ' : '') + d.m, ago: 'now', dedi: true });
     if (S.fpOpen && S.fpTab === 'chat') { refresh('fppanel'); scrollChat(); }
     const ar = d.ar || d;
-    S.tickerExtra.unshift({ c: 'Dédicace', ar: 'إهداء', tc: '#5DCB8A', fr: d.n + ' (' + d.p + ')' + (d.to ? ' ' + d.to : '') + ' : « ' + d.m + ' »', a: ar.n + ' (' + ar.p + ')' + (ar.to ? ' ' + ar.to : '') + ' : « ' + ar.m + ' »' });
+    S.tickerExtra.unshift({ c: 'Dédicace', ar: 'إهداء', fr: d.n + ' (' + d.p + ')' + (d.to ? ' ' + d.to : '') + ' : « ' + d.m + ' »', a: ar.n + ' (' + ar.p + ')' + (ar.to ? ' ' + ar.to : '') + ' : « ' + ar.m + ' »' });
     if (S.tickerExtra.length > 3) S.tickerExtra.length = 3;
     set('s-ticker', G.ticker());
     return { n, p, to, m, ch: chById(chId || S.ch) };
@@ -636,7 +637,7 @@
       toast(t('Nouvelle dédicace') + ' : ' + r.n + ' (' + r.p + ')', 'heart');
     },
     'sim-flash': () => {
-      S.tickerExtra.unshift({ c: 'Flash', ar: 'عاجل', tc: '#F27A7F', fr: 'Mistral à 90 km/h : les navettes pour le Frioul sont suspendues cet après-midi', a: 'رياح الميسترال بسرعة 90 كم/س: تعليق رحلات جزر فريول بعد الظهر' });
+      S.tickerExtra.unshift({ c: 'Flash', ar: 'عاجل', fr: 'Mistral à 90 km/h : les navettes pour le Frioul sont suspendues cet après-midi', a: 'رياح الميسترال بسرعة 90 كم/س: تعليق رحلات جزر فريول بعد الظهر' });
       if (S.tickerExtra.length > 3) S.tickerExtra.length = 3;
       set('s-ticker', G.ticker());
       window.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' });
@@ -1017,6 +1018,10 @@
       if (el.innerHTML !== v) el.innerHTML = v;
     });
     $$('[data-progress]').forEach((el) => { el.style.width = progress(liveShow(el.dataset.progress), m).toFixed(2) + '%'; });
+    $$('[data-wave]').forEach((el) => {
+      const id = el.dataset.wave, on = Math.round(progress(heardShow(id), m - (id === S.ch ? S.shift / 60 : 0)) / 100 * el.children.length);
+      Array.prototype.forEach.call(el.children, (b, i) => { if (b.classList.contains('on') !== i < on) b.classList.toggle('on', i < on); });
+    });
     $$('[data-now-line]').forEach((el) => { el.style.left = ((m - 360) / 60 * (+el.dataset.scale || 150)) + 'px'; el.dataset.label = hm; });
     if (tickN % 3 === 0) {
       CH.forEach((c) => { S.listeners[c.id] = Math.max(80, S.listeners[c.id] + Math.round((Math.random() - 0.42) * 9)); });
@@ -1083,7 +1088,7 @@
     if (k !== lastShowKey) {
       lastShowKey = k;
       const fs = focusSignature();
-      refresh('regie'); refresh('chlive'); refresh('frise'); refresh('pg'); refresh('pgm');
+      refresh('regie'); refresh('chlive'); refresh('herolive'); refresh('frise'); refresh('pg'); refresh('pgm');
       set('s-mini', G.mini());
       if (S.fpOpen) { refresh('fpmain'); refresh('fppanel'); }
       if (S.facile) renderFacile();

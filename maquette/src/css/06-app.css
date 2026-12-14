@@ -1,8 +1,6 @@
 /* ==========================================================================
    Coque de l'application et compléments d'interaction
    ========================================================================== */
-@property --accent { syntax: '<color>'; inherits: true; initial-value: #0F7A3D; }
-:root { transition: --accent .6s ease; }
 .slot { display: contents; }
 html.is-locked { overflow: hidden; }
 [tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
@@ -10,7 +8,7 @@ html.is-locked { overflow: hidden; }
 
 /* Titres d'actualité : bouton présenté comme un lien, toute la carte est cliquable */
 .link-reset { display: inline; padding: 0; margin: 0; border: 0; background: none; font: inherit; color: inherit; text-align: inherit; letter-spacing: inherit; cursor: pointer; }
-.link-reset:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.link-reset:hover { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 .news-item, .news-feature { position: relative; }
 .news-item .link-reset::after, .news-feature h3 .link-reset::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
 .news-feature .link-more { position: relative; z-index: 2; }
@@ -18,91 +16,19 @@ html.is-locked { overflow: hidden; }
 .stretch h3 a::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
 .stretch .play-btn { z-index: 2; }
 
-/* Arche : note de musique pour la programmation musicale */
-.arch .arch-note { position: relative; width: 36%; height: auto; aspect-ratio: 1; color: rgba(255, 255, 255, .95); }
 .flip-x { display: inline-flex; transform: scaleX(-1); }
 
-/* Lecteur plein écran */
-.fp-action[aria-expanded=true] { background: rgba(255, 255, 255, .18); color: #fff; }
-.fp-action.is-on { background: rgba(255, 255, 255, .92); color: var(--encre); }
-.fp-np b { overflow-wrap: anywhere; }
-.pop .segmented { flex-wrap: wrap; }
-.pop-title { display: flex; align-items: center; gap: 8px; }
-.pop-title .ic { width: 18px; height: 18px; }
-.badge-mini { display: inline-flex; align-items: center; gap: 4px; margin-inline-start: 6px; padding: 2px 7px; border-radius: 999px; background: var(--c); color: var(--c-ink); font-size: 10.5px; font-weight: 800; vertical-align: 1px; }
-.badge-mini .ic { width: 11px; height: 11px; }
-.chat-from { color: #8E9C94; font-size: 12px; }
-.caption-tools .segmented button { min-width: 42px; }
-
-/* Fenêtres */
-.adhan-crescent svg { width: 100%; height: 100%; }
-.news-modal-ph { aspect-ratio: 16 / 6; border-radius: 18px; }
-.story-wrap { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 24px; align-items: center; }
-.install-steps { display: grid; gap: 10px; }
-.install-steps li { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; background: var(--surface-2); font-weight: 600; }
-.install-steps .ic { color: var(--vert); flex: none; }
-.range-dark { --track-fill: var(--vert); --track-bg: var(--line); }
-.range-dark::-webkit-slider-thumb { background: var(--vert) !important; }
-
-/* Mode Facile, adhan, son coupé */
-body.is-facile .mini, body.is-facile .tabbar, body.is-facile .fp { display: none; }
-body.is-facile { --player-h: 0px; --tabbar-h: 0px; }
-body.is-ducked .mini .spectrum { opacity: .4; }
-body.is-muted .mini .spectrum i { animation-play-state: paused; transform: scaleY(.15); }
-.facile .logo { pointer-events: none; }
-
-@media (max-width: 640px) {
-  .story-wrap { grid-template-columns: 1fr; }
-}
+/* Son coupé ou baissé pendant l'adhan : l'égaliseur du lecteur se fige */
+body.is-ducked .mini .eq { opacity: .4; }
 
 /* Listes à icônes */
 .ic-list { display: grid; gap: 10px; }
 .ic-list li { display: flex; align-items: center; gap: 10px; }
-.ic-list li > .ic { color: var(--vert); }
-
-/* Lecteur plein écran : chaque bloc garde sa hauteur (plus de chevauchement) et l'ensemble tient dans l'écran */
-.fp-main { grid-auto-rows: max-content; gap: 14px; }
-.fp-show-meta { margin-top: 6px; }
-.fp-show-meta > span { display: inline-flex; align-items: center; gap: 6px; }
-.fp-show-meta .ic { width: 17px; height: 17px; }
-.fp-show h2 { font-size: clamp(24px, 2.4vw, 34px); }
-.fp-np { grid-template-columns: 48px minmax(0, 1fr); gap: 12px; padding: 9px 12px; border-radius: 16px; }
-.fp-np .np-cover { width: 48px; height: 48px; border-radius: 12px; }
-.fp-np .np-cover .ic { width: 22px; height: 22px; }
-.fp-controls { gap: 10px; padding: 14px 18px; }
-.fp-row .icon-btn { width: 46px; height: 46px; }
-.fp-play { width: 64px; height: 64px; }
-.fp-play .ic { width: 26px; height: 26px; }
-.fp-action { gap: 4px; padding: 9px 4px; }
-.fp-arch-wrap .arch { width: auto; height: min(78%, 270px); }
-.fp-arch-wrap .vu-l { left: calc(50% - min(31%, 108px) - 34px); }
-.fp-arch-wrap .vu-r { right: calc(50% - min(31%, 108px) - 34px); }
-@media (min-width: 1024px) {
-  .fp-visual { aspect-ratio: auto; height: clamp(140px, calc(100vh - 600px), 400px); }
-  .fp-controls { grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 12px; }
-  .fp-controls > .fp-row, .fp-controls > .timeshift { grid-column: 1 / -1; }
-  .fp-controls > .ts-status { text-align: start; }
-  .fp-controls > .ts-btns { justify-content: flex-end; }
-}
-@media (min-width: 1024px) and (max-height: 960px) {
-  .fp-prev { display: none; }
-}
-@media (min-width: 1024px) and (max-height: 740px) {
-  .fp-action small { display: none; }
-  .fp-show h2 { font-size: 24px; }
-  .fp-np { padding: 6px 10px; }
-  .fp-np .np-cover { width: 40px; height: 40px; }
-  .fp-np { grid-template-columns: 40px minmax(0, 1fr); }
-}
+.ic-list li > .ic { color: var(--brand); }
 
 /* Utilitaire : pas de retour à la ligne */
 .nw { white-space: nowrap; }
 
-/* Bouton « Démo » : languette discrète sur le bord gauche, qui ne masque plus le contenu */
-.demo-fab { left: 0; top: 50%; bottom: auto; transform: translateY(-50%); writing-mode: vertical-rl; min-height: 0; gap: 8px; padding: 12px 5px; font-size: 13px; border-radius: 0 14px 14px 0; box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .45); }
-.demo-fab .ic { writing-mode: horizontal-tb; width: 17px; height: 17px; }
-.demo-panel { left: 46px; top: 50%; bottom: auto; transform: translateY(-50%); max-height: calc(100vh - 32px); width: min(380px, calc(100vw - 58px)); animation: none; }
-@media (max-width: 767px) {
-  .demo-fab { padding: 11px 6px; }
-  .demo-panel { left: 40px; width: calc(100vw - 50px); }
-}
+/* Ligne de texte précédée d'une icône */
+.ic-line { display: flex; align-items: center; gap: 7px; }
+.ic-line > .ic { width: 16px; height: 16px; }

@@ -111,67 +111,19 @@
       (label ? ' role="img" aria-label="' + label + '"' : ' aria-hidden="true"') + '>' + inner + '</svg>';
   }
 
-  /* Logo provisoire : gazelle verte, arcs rouge et vert. variant 'dark' = verts éclaircis pour fonds sombres */
-  function logoMark(cls, variant) {
-    var g1 = variant === 'dark' ? '#2FA562' : '#0F7A3D';
-    var g2 = variant === 'dark' ? '#1E8A4C' : '#0B5C2E';
-    var eye = variant === 'dark' ? '#0E1512' : '#FAF7F2';
-    return '<svg class="logo-mark' + (cls ? ' ' + cls : '') + '" viewBox="0 0 100 100" aria-hidden="true">' +
-      '<path d="M19 46 C 7 62, 9 86, 33 97.5 C 20 85, 16 66, 19 46 Z" fill="#D52B32"/>' +
-      '<path d="M22 93.5 C 44 103, 74 98.5, 94 77 C 77 92, 50 97.5, 22 93.5 Z" fill="' + g1 + '"/>' +
-      '<path d="M44.5 36.5 C 38 28, 34 19, 35 10 C 35.5 6, 37.5 3, 40.8 2.2 C 38.8 4.4, 38 7.2, 38.2 10.6 C 38.8 18.5, 42.6 27, 48.6 35 Z" fill="' + g2 + '"/>' +
-      '<path d="M49.6 34.4 C 44.6 26.2, 41.6 17.2, 42.6 9 C 43.1 5.2, 45.1 2.6, 48.7 1.6 C 46.6 3.9, 45.6 6.6, 45.9 10 C 46.5 17.4, 49.6 25.4, 54 33.4 Z" fill="' + g1 + '"/>' +
-      '<path d="M46.5 38.5 C 39.5 32, 31.5 30, 23.5 31.5 C 29.5 38, 37.5 41, 46 42 Z" fill="' + g2 + '"/>' +
-      '<path d="M30 97 C 31 79, 33 62, 38 51 C 41 44, 45 38, 50 34.8 C 55.5 32, 60.5 34.2, 65 39.2 C 70.5 45.5, 76.5 51.5, 81.4 55.6 C 84.2 58, 83.6 61.4, 80.4 62.2 C 75.5 63.2, 68.5 61.6, 62 61.6 C 57.2 64.6, 54.2 75, 53.6 97 Z" fill="' + g1 + '"/>' +
-      '<path d="M55.5 43.6 C 57.4 41.6, 60.6 41.4, 62.6 43.6 C 60.8 45.6, 57.6 45.8, 55.5 43.6 Z" fill="' + eye + '" transform="rotate(24 59 43.6)"/>' +
-      '<circle cx="59.4" cy="43.7" r="1.15" fill="#0B3A1F"/>' +
-      '<path d="M63.2 47.2 C 68.2 50.8, 73.4 54.4, 78.6 57.4" fill="none" stroke="' + eye + '" stroke-width="1.4" stroke-linecap="round"/>' +
-      '</svg>';
-  }
-
-  /* Notre-Dame-de-la-Garde (la Bonne Mère) sur sa colline — silhouette */
-  function ndg(cls) {
-    return '<svg class="ndg' + (cls ? ' ' + cls : '') + '" viewBox="0 0 240 150" aria-hidden="true" fill="currentColor">' +
-      '<path d="M0 150 L0 128 C 26 118, 52 108, 80 104 L 160 104 C 188 108, 214 118, 240 126 L240 150 Z"/>' +
-      '<path d="M66 106 L66 92 L72 92 L72 88 L80 88 L80 92 L160 92 L160 88 L168 88 L168 92 L174 92 L174 106 Z"/>' +
-      '<path d="M90 92 L90 70 L150 70 L150 92 Z"/>' +
-      '<path d="M128 70 C 128 60, 133 54, 140 54 C 147 54, 152 60, 152 70 Z"/>' +
-      '<rect x="138.6" y="47" width="2.8" height="8"/>' +
-      '<path d="M97 92 L97 40 L115 40 L115 92 Z"/>' +
-      '<path d="M99 40 L99 33 L113 33 L113 40 Z"/>' +
-      '<path d="M101 33 C 101 28, 103.5 25, 106 25 C 108.5 25, 111 28, 111 33 Z"/>' +
-      '<rect x="104.4" y="18" width="3.2" height="8"/>' +
-      '<path d="M104 18 L105 7.5 C 105.2 5.5, 106.8 5.5, 107 7.5 L108 18 Z"/>' +
-      '<circle cx="106" cy="5.2" r="1.9"/>' +
-      '<path d="M101.5 50 a2.5 2.5 0 0 1 5 0 v7 h-5Z M105.5 50 a2.5 2.5 0 0 1 5 0 v7 h-5Z" fill="var(--ndg-window, rgba(255,255,255,.35))"/>' +
-      '<path d="M96 78 a3 3 0 0 1 6 0 v8 h-6Z M108 78 a3 3 0 0 1 6 0 v8 h-6Z M120 78 a3 3 0 0 1 6 0 v8 h-6Z M132 78 a3 3 0 0 1 6 0 v8 h-6Z" fill="var(--ndg-window, rgba(255,255,255,.35))"/>' +
-      '</svg>';
-  }
-
-  /* Studio vitré, inspiré du visuel du client */
-  function studio(ch) {
-    var c = ch.color;
-    return '<svg class="studio-art" viewBox="0 0 320 190" aria-hidden="true">' +
-      '<defs><linearGradient id="glass-' + ch.id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".6" stop-color="#fff" stop-opacity=".18"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>' +
-      '<rect width="320" height="190" fill="#F1E6D6"/>' +
-      '<g opacity=".55" stroke="#C99A69" stroke-width="5">' + [262, 274, 286, 298, 310].map(function (x) { return '<line x1="' + x + '" y1="0" x2="' + x + '" y2="190"/>'; }).join('') + '</g>' +
-      '<rect x="104" y="22" width="112" height="58" rx="8" fill="#fff" stroke="#E6D6C0"/>' +
-      '<g transform="translate(112 28) scale(.46)">' + logoMarkInner() + '</g>' +
-      '<text x="162" y="47" font-family="Montserrat, sans-serif" font-weight="800" font-size="13" fill="#0F7A3D">Radio</text>' +
-      '<text x="162" y="61" font-family="Montserrat, sans-serif" font-weight="800" font-size="13" fill="#D52B32">Gazelle</text>' +
-      '<rect x="162" y="66" width="44" height="7" rx="3.5" fill="' + c + '"/>' +
-      '<g fill="#3E8E4E"><ellipse cx="28" cy="96" rx="9" ry="22" transform="rotate(-24 28 96)"/><ellipse cx="44" cy="92" rx="8" ry="24" transform="rotate(14 44 92)"/><ellipse cx="36" cy="84" rx="7" ry="22"/></g>' +
-      '<path d="M24 112 h26 l-4 22 h-18 Z" fill="#E9E2D6" stroke="#D4C7B4"/>' +
-      '<g fill="#1B2420"><rect x="84" y="96" width="44" height="40" rx="10"/><rect x="192" y="96" width="44" height="40" rx="10"/></g>' +
-      '<rect x="136" y="102" width="48" height="30" rx="3" fill="#1E2A25"/><rect x="140" y="106" width="40" height="20" rx="2" fill="' + c + '" opacity=".55"/>' +
-      '<path d="M0 134 H320 V150 H0 Z" fill="#B9824A"/><path d="M0 150 H320 V190 H0 Z" fill="#8E5F33"/>' +
-      '<g stroke="#2A2F2C" stroke-width="3" fill="none" stroke-linecap="round"><path d="M96 134 L110 112 L122 100"/><path d="M224 134 L210 112 L198 100"/></g>' +
-      '<g fill="#1F8F4A"><ellipse cx="126" cy="96" rx="9" ry="11" transform="rotate(35 126 96)"/><ellipse cx="194" cy="96" rx="9" ry="11" transform="rotate(-35 194 96)"/></g>' +
-      '<rect width="320" height="190" fill="url(#glass-' + ch.id + ')"/>' +
-      '</svg>';
-  }
-  function logoMarkInner() {
-    return logoMark().replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
+  /* Logo provisoire (en attendant le logo de la radio) : la gazelle et ses deux arcs, d'une seule couleur
+     (currentColor). L'œil reprend la couleur du fond grâce à --mark-eye. */
+  function logoMark(cls) {
+    return '<svg class="logo-mark' + (cls ? ' ' + cls : '') + '" viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor">' +
+      '<path d="M19 46 C 7 62, 9 86, 33 97.5 C 20 85, 16 66, 19 46 Z"/>' +
+      '<path d="M22 93.5 C 44 103, 74 98.5, 94 77 C 77 92, 50 97.5, 22 93.5 Z"/>' +
+      '<path opacity=".7" d="M44.5 36.5 C 38 28, 34 19, 35 10 C 35.5 6, 37.5 3, 40.8 2.2 C 38.8 4.4, 38 7.2, 38.2 10.6 C 38.8 18.5, 42.6 27, 48.6 35 Z"/>' +
+      '<path d="M49.6 34.4 C 44.6 26.2, 41.6 17.2, 42.6 9 C 43.1 5.2, 45.1 2.6, 48.7 1.6 C 46.6 3.9, 45.6 6.6, 45.9 10 C 46.5 17.4, 49.6 25.4, 54 33.4 Z"/>' +
+      '<path opacity=".7" d="M46.5 38.5 C 39.5 32, 31.5 30, 23.5 31.5 C 29.5 38, 37.5 41, 46 42 Z"/>' +
+      '<path d="M30 97 C 31 79, 33 62, 38 51 C 41 44, 45 38, 50 34.8 C 55.5 32, 60.5 34.2, 65 39.2 C 70.5 45.5, 76.5 51.5, 81.4 55.6 C 84.2 58, 83.6 61.4, 80.4 62.2 C 75.5 63.2, 68.5 61.6, 62 61.6 C 57.2 64.6, 54.2 75, 53.6 97 Z"/></g>' +
+      '<path d="M55.5 43.6 C 57.4 41.6, 60.6 41.4, 62.6 43.6 C 60.8 45.6, 57.6 45.8, 55.5 43.6 Z" style="fill:var(--mark-eye, #fff)" transform="rotate(24 59 43.6)"/>' +
+      '<circle cx="59.4" cy="43.7" r="1.15" fill="currentColor"/>' +
+      '<path d="M63.2 47.2 C 68.2 50.8, 73.4 54.4, 78.6 57.4" fill="none" style="stroke:var(--mark-eye, #fff)" stroke-width="1.4" stroke-linecap="round"/></svg>';
   }
 
   /* Carte en points de la Méditerranée occidentale */
@@ -247,50 +199,13 @@
       '</g><circle cx="100" cy="100" r="6" class="compass-hub"/></svg>';
   }
 
-  /* Décors saisonniers */
-  function lanterns() {
-    function one(x, h, s) {
-      return '<g transform="translate(' + x + ' 0) scale(' + s + ')"><line x1="20" y1="0" x2="20" y2="' + h + '" stroke="#D4A84B" stroke-width="1.5"/>' +
-        '<g transform="translate(0 ' + h + ')"><path d="M14 0h12l3 6H11Z" fill="#D4A84B"/><path d="M10 6h20l4 10v18l-4 10H10L6 34V16Z" fill="#F2C76B" opacity=".9"/>' +
-        '<path d="M10 6h20l4 10v18l-4 10H10L6 34V16Z" fill="none" stroke="#B8862F" stroke-width="1.5"/><path d="M20 10v30M8 25h24" stroke="#B8862F" stroke-width="1.2"/>' +
-        '<path d="M15 44h10l-2 5h-6Z" fill="#D4A84B"/></g></g>';
-    }
-    return '<svg class="lanterns" viewBox="0 0 160 120" aria-hidden="true">' + one(10, 30, 1) + one(62, 10, 0.8) + one(108, 44, 0.9) + '</svg>';
-  }
+  /* Croissant (fenêtre de l'adhan, carte de vœux) : une seule couleur, currentColor */
   function bigCrescent() {
-    return '<svg class="big-crescent" viewBox="0 0 120 120" aria-hidden="true"><path d="M78 12A50 50 0 1 0 108 92 41 41 0 0 1 78 12Z" fill="#D4A84B"/>' +
-      '<path d="m96 30 2.4 5.6 5.6 2.4-5.6 2.4L96 46l-2.4-5.6L88 38l5.6-2.4Z" fill="#F6EFD9"/></svg>';
-  }
-  function amazighBand() {
-    var s = '';
-    for (var i = 0; i < 14; i++) {
-      var x = i * 40;
-      s += '<path d="M' + x + ' 20 l20 -14 l20 14 l-20 14 Z" fill="none" stroke="currentColor" stroke-width="2"/>' +
-        '<path d="M' + (x + 20) + ' 13 v14 M' + (x + 13) + ' 20 h14" stroke="currentColor" stroke-width="2"/>';
-    }
-    return '<svg class="amazigh-band" viewBox="0 0 560 40" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + s + '</svg>';
+    return '<svg class="big-crescent" viewBox="0 0 120 120" aria-hidden="true" fill="currentColor"><path d="M78 12A50 50 0 1 0 108 92 41 41 0 0 1 78 12Z"/>' +
+      '<path d="m96 30 2.4 5.6 5.6 2.4-5.6 2.4L96 46l-2.4-5.6L88 38l5.6-2.4Z"/></svg>';
   }
   /* Le yaz (ⵣ), symbole amazigh, rendu avec la police Noto Sans Tifinagh */
   function yaz() { return '<span class="yaz" lang="zgh" aria-hidden="true">ⵣ</span>'; }
-  function waves(cls) {
-    return '<svg class="waves' + (cls ? ' ' + cls : '') + '" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true">' +
-      '<path d="M0 24 C 120 8, 240 8, 360 24 S 600 40, 720 24 960 8, 1080 24 1320 40, 1440 24" fill="none" stroke="currentColor" stroke-width="2"/>' +
-      '<path d="M0 36 C 120 20, 240 20, 360 36 S 600 52, 720 36 960 20, 1080 36 1320 52, 1440 36" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".5"/></svg>';
-  }
-  /* Bonnette de micro verte siglée (bouton « Laissez un vocal ») */
-  function bonnette() {
-    return '<svg class="bonnette" viewBox="0 0 120 170" aria-hidden="true">' +
-      '<defs><radialGradient id="foam" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#3DBB6E"/><stop offset=".6" stop-color="#14833F"/><stop offset="1" stop-color="#0A5A2B"/></radialGradient>' +
-      '<pattern id="foamdots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#000" opacity=".16"/></pattern></defs>' +
-      '<rect x="44" y="104" width="32" height="56" rx="10" fill="#2A2F2C"/><rect x="50" y="112" width="20" height="3" rx="1.5" fill="#4A514D"/><rect x="50" y="120" width="20" height="3" rx="1.5" fill="#4A514D"/>' +
-      '<ellipse cx="60" cy="62" rx="50" ry="56" fill="url(#foam)"/><ellipse cx="60" cy="62" rx="50" ry="56" fill="url(#foamdots)"/>' +
-      '<text x="60" y="58" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="15" fill="#fff">Radio</text>' +
-      '<text x="60" y="76" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="15" fill="#fff">Gazelle</text>' +
-      '<text x="60" y="92" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="8.5" fill="#fff" opacity=".8">98 FM</text></svg>';
-  }
 
-  root.GZIcons = {
-    ic: ic, logoMark: logoMark, ndg: ndg, studio: studio, medMap: medMap, proj: proj, compass: compass,
-    lanterns: lanterns, bigCrescent: bigCrescent, amazighBand: amazighBand, yaz: yaz, waves: waves, bonnette: bonnette
-  };
+  root.GZIcons = { ic: ic, logoMark: logoMark, medMap: medMap, proj: proj, compass: compass, bigCrescent: bigCrescent, yaz: yaz };
 })(typeof window !== 'undefined' ? window : globalThis);

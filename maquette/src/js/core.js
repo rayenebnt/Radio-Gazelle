@@ -171,13 +171,13 @@
 
   /* Fil Gazelle */
   const TICKER = [
-    { c: 'Flash', ar: 'عاجل', tc: '#F27A7F', fr: 'Quartiers Nord : les habitants réclament plus de bus le soir, débat jeudi dans L’Agora', a: 'الأحياء الشمالية: السكان يطالبون بمزيد من الحافلات مساءً' },
-    { c: 'Dédicace', ar: 'إهداء', tc: '#5DCB8A', fr: 'Samia (13015) pour sa mère à Oran : « Yemma, tu nous manques ! »', a: 'سامية (13015) إلى أمها في وهران: « يمّا، اشتقنا إليك! »' },
-    { c: 'Météo', ar: 'الطقس', tc: '#6BB3EA', fr: 'Marseille 12 °C, mistral à 60 km/h, soleil toute la journée', a: 'مرسيليا 12 درجة، رياح الميسترال 60 كم/س، شمس طوال اليوم' },
-    { c: 'RTM', ar: 'النقل', tc: '#F2BC55', fr: 'Métro M2 : trafic normal · Bus 49 dévié à cause des travaux', a: 'الميترو M2: حركة عادية · الحافلة 49 محوّلة بسبب الأشغال' },
-    { c: 'Port', ar: 'الميناء', tc: '#6BB3EA', fr: 'Ferry pour Alger : embarquement en cours, terminal A', a: 'العبّارة نحو الجزائر: الصعود جارٍ، المحطة A' },
-    { c: 'Solidarité', ar: 'تضامن', tc: '#5DCB8A', fr: 'Collecte de couvertures toute la semaine dans le 3e : on compte sur vous', a: 'جمع البطانيات طوال الأسبوع في الدائرة 3: نعتمد عليكم' },
-    { c: 'Agenda', ar: 'أجندة', tc: '#F2BC55', fr: 'Nuit du chaâbi samedi à Belsunce, en direct sur la 98 FM', a: 'ليلة الشعبي يوم السبت في بلزونس، على المباشر عبر 98 إف إم' }
+    { c: 'Flash', ar: 'عاجل', fr: 'Quartiers Nord : les habitants réclament plus de bus le soir, débat jeudi dans L’Agora', a: 'الأحياء الشمالية: السكان يطالبون بمزيد من الحافلات مساءً' },
+    { c: 'Dédicace', ar: 'إهداء', fr: 'Samia (13015) pour sa mère à Oran : « Yemma, tu nous manques ! »', a: 'سامية (13015) إلى أمها في وهران: « يمّا، اشتقنا إليك! »' },
+    { c: 'Météo', ar: 'الطقس', fr: 'Marseille 12 °C, mistral à 60 km/h, soleil toute la journée', a: 'مرسيليا 12 درجة، رياح الميسترال 60 كم/س، شمس طوال اليوم' },
+    { c: 'RTM', ar: 'النقل', fr: 'Métro M2 : trafic normal · Bus 49 dévié à cause des travaux', a: 'الميترو M2: حركة عادية · الحافلة 49 محوّلة بسبب الأشغال' },
+    { c: 'Port', ar: 'الميناء', fr: 'Ferry pour Alger : embarquement en cours, terminal A', a: 'العبّارة نحو الجزائر: الصعود جارٍ، المحطة A' },
+    { c: 'Solidarité', ar: 'تضامن', fr: 'Collecte de couvertures toute la semaine dans le 3e : on compte sur vous', a: 'جمع البطانيات طوال الأسبوع في الدائرة 3: نعتمد عليكم' },
+    { c: 'Agenda', ar: 'أجندة', fr: 'Nuit du chaâbi samedi à Belsunce, en direct sur la 98 FM', a: 'ليلة الشعبي يوم السبت في بلزونس، على المباشر عبر 98 إف إم' }
   ];
 
   root.GZ = {

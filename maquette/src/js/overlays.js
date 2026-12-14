@@ -21,11 +21,11 @@
     return t('Différé de') + ' ' + dur(S.shift) + ' · ' + t('vous écoutez ce qui passait à') + ' ' + clock(secOfDay() - S.shift).slice(0, 5);
   }
   function fpVisual(c) {
-    const sh = heardShow(c.id);
     const inner = S.cam
-      ? IC.studio(c) + '<span class="cam-overlay"></span><span class="cam-info" dir="ltr"><span class="rec"></span>STUDIO ' + c.studio + ' · CAM 2 · <span data-clock>' + clock(secOfDay()) + '</span></span>'
-      : '<div class="fp-arch-wrap">' + G.vu('l') + G.archVisual(c, sh) + G.vu('r') + '</div>';
-    return '<div class="fp-visual' + (S.cam ? ' is-cam' : '') + '" data-swipe="zap">' + inner + G.plate(c) +
+      ? '<div class="fp-cam"><span class="fp-cam-ic">' + ic('video') + '</span><span class="fp-cam-note">' + t('Caméra studio') + ' · ' + t('Studio') + ' ' + c.studio + '</span>' +
+        '<span class="cam-info" dir="ltr"><span class="rec"></span>' + t('Studio') + ' ' + c.studio + ' · CAM 2 · <span data-clock>' + clock(secOfDay()) + '</span></span></div>'
+      : '<div class="cover fp-cover">' + IC.logoMark() + '<span class="fp-cover-ch">' + esc(chName(c)) + '</span><span class="fp-cover-theme">' + esc(chTheme(c)) + '</span></div>';
+    return '<div class="fp-visual' + (S.cam ? ' is-cam' : '') + '" data-swipe="zap">' + inner +
       (S.shift ? '<span class="badge-shift">' + t('Différé') + ' −' + esc(dur(S.shift)) + '</span>' : G.badgeLive(true)) +
       '<span class="swipe-hint">' + ic('chevronLeft', 'flip-rtl') + t('Glissez pour changer d’antenne') + ic('chevronRight', 'flip-rtl') + '</span></div>';
   }
@@ -39,10 +39,10 @@
         : '<div class="fp-np"><span class="np-cover">' + ic('mic') + '</span><div><span class="np-label">' + t('Au micro') + '</span><b>' + esc(showDesc(sh)) + '</b></div></div>');
   }
   function fpControls() {
-    const c = chById(S.ch), val = MAX_SHIFT - S.shift;
+    const val = MAX_SHIFT - S.shift;
     return '<div class="fp-controls" data-block="fpcontrols">' +
       '<div class="fp-row"><button class="icon-btn" data-action="ts-rel" data-v="30" aria-label="' + t('Reculer de 30 secondes') + '">' + ic('rewind', 'flip-rtl') + '</button>' +
-      '<button class="play-btn fp-play" style="' + chStyle(c) + '" data-action="toggle-play" aria-label="' + (S.playing ? t('Pause') : t('Lecture')) + '">' + G.playIcon(S.playing) + '</button>' +
+      '<button class="play-btn fp-play" data-action="toggle-play" aria-label="' + (S.playing ? t('Pause') : t('Lecture')) + '">' + G.playIcon(S.playing) + '</button>' +
       '<button class="icon-btn" data-action="ts-rel" data-v="-30" aria-label="' + t('Avancer de 30 secondes') + '"' + (S.shift ? '' : ' disabled') + '><span class="flip-x">' + ic('rewind', 'flip-rtl') + '</span></button></div>' +
       '<div class="timeshift"><input type="range" class="range" min="0" max="' + MAX_SHIFT + '" step="30" value="' + val + '" data-input="timeshift" aria-label="' + t('Revenir en arrière dans le direct, jusqu’à 2 heures') + '" aria-valuetext="' + esc(shiftStatus()) + '" style="--val:' + (val / MAX_SHIFT * 100).toFixed(1) + '%">' +
       '<div class="timeshift-labels" dir="ltr"><span>−2 h</span><span>−1 h</span><span>' + t('Direct') + '</span></div></div>' +
@@ -63,7 +63,7 @@
     }
     if (S.fpPop === 'quality') {
       h = '<p class="pop-title">' + ic('gauge') + ' ' + t('Qualité du son') + '</p>' + seg('quality', [['auto', t('Auto')], ['hd', 'HD'], ['eco', t('Économie')]], S.quality) +
-        '<p class="pop-hint">' + t('Économie : moins de données, idéal en 4G ou depuis le bled.') + '</p>';
+        '<p class="pop-hint">' + t('Économie : moins de données, idéal en 4G ou depuis le Maghreb.') + '</p>';
     }
     if (S.fpPop === 'share') {
       h = '<p class="pop-title">' + ic('share') + ' ' + t('Partager') + ' ' + esc(chName(c)) + '</p><div class="row" style="gap:8px">' +
@@ -93,7 +93,7 @@
   }
   function fpMain() {
     const c = chById(S.ch);
-    return '<div class="fp-main" data-block="fpmain">' + fpVisual(c) + fpShow(c) + fpControls() + fpActions() + '</div>';
+    return '<div class="fp-main" data-block="fpmain"><div class="fp-hero">' + fpVisual(c) + '<div class="fp-info">' + fpShow(c) + fpWave(c) + '</div></div>' + fpControls() + fpActions() + '</div>';
   }
   function chatList() {
     return S.chat.slice().reverse().map((m) => '<div class="chat-msg' + (m.dedi ? ' is-dedi' : '') + (m.mine ? ' is-mine' : '') + '"><span class="chat-av" aria-hidden="true">' + esc(initials(m.n) || '?') + '</span>' +
@@ -107,12 +107,12 @@
       h = '<button class="ts-btn" data-action="open-dedicace" style="justify-self:start">' + ic('heart') + t('Envoyer une dédicace') + '</button>' + chatList();
     } else if (S.fpTab === 'captions') {
       const caps = D.CAPTIONS[S.ch] || [], n = caps.length, cur = S.capIdx, ar = S.capLang === 'ar';
-      h = '<div class="caption-tools"><span class="xs" style="color:#A8B5AD">' + ic('captions') + ' ' + t('Transcription et traduction automatiques') + '</span>' +
+      h = '<div class="caption-tools"><span class="xs cap-note">' + ic('captions') + ' ' + t('Transcription et traduction automatiques') + '</span>' +
         '<div class="segmented" role="group" aria-label="' + t('Langue des sous-titres') + '"><button data-action="cap-lang" data-v="fr" aria-pressed="' + !ar + '" lang="fr">FR</button><button data-action="cap-lang" data-v="ar" aria-pressed="' + ar + '" lang="ar">ع</button></div></div>';
       for (let i = Math.max(0, cur - 4); i <= cur; i++) {
         h += '<p class="caption-line' + (i === cur ? ' is-current' : '') + '" lang="' + (ar ? 'ar' : 'fr') + '" dir="' + (ar ? 'rtl' : 'ltr') + '"><time dir="ltr">' + clock(secOfDay() - (cur - i) * 8) + '</time>' + esc(caps[i % n][ar ? 1 : 0]) + '</p>';
       }
-      h += '<p class="xs" style="color:#7F8F86">' + t('Bêta : la traduction peut contenir des erreurs.') + '</p>';
+      h += '<p class="xs cap-beta">' + t('Bêta : la traduction peut contenir des erreurs.') + '</p>';
     } else {
       h = D.SCHEDULE[S.ch].map((e, i) => {
         const s = toMin(e.s), en = toMin(e.e), live = m >= s && m < en, past = m >= en, k = S.ch + '-' + i;
@@ -123,13 +123,12 @@
     return '<div class="fp-panel" data-block="fppanel" id="fp-panel" role="tabpanel" aria-labelledby="fp-tab-' + S.fpTab + '"' + (S.fpTab === 'chat' ? ' aria-live="polite"' : '') + ' style="' + chStyle(c) + '">' + h + '</div>';
   }
   function fpSide() {
-    const c = chById(S.ch);
-    const tabs = [['chat', t('Dédicaces & chat')], ['captions', t('Sous-titres en direct') + '<span class="beta">' + t('BÊTA') + '</span>'], ['sched', t('Programme')]];
+    const tabs = [['chat', t('Dédicaces & chat')], ['captions', t('Sous-titres en direct') + '<span class="beta">' + t('Bêta') + '</span>'], ['sched', t('Programme')]];
     return '<aside class="fp-side" data-block="fpside"><div class="fp-tabs" role="tablist" aria-label="' + t('Autour du direct') + '">' +
       tabs.map((x) => '<button role="tab" id="fp-tab-' + x[0] + '" aria-selected="' + (S.fpTab === x[0]) + '" aria-controls="fp-panel" tabindex="' + (S.fpTab === x[0] ? 0 : -1) + '" data-action="fp-tab" data-v="' + x[0] + '">' + x[1] + '</button>').join('') + '</div>' +
       fpPanel() +
       (S.fpTab === 'chat' ? '<form class="chat-form" data-form="chat"><label class="visually-hidden" for="chat-m">' + t('Votre message') + '</label><input id="chat-m" name="m" class="input" maxlength="140" autocomplete="off" placeholder="' + t('Écrivez au studio…') + '" required>' +
-        '<button class="btn btn-accent" style="' + chStyle(c) + '" aria-label="' + t('Envoyer') + '">' + ic('send', 'flip-rtl') + '</button></form>' : '') + '</aside>';
+        '<button class="btn btn-primary fp-send" aria-label="' + t('Envoyer') + '">' + ic('send', 'flip-rtl') + '</button></form>' : '') + '</aside>';
   }
   function fpChs() {
     return CH.map((x, i) => '<button style="' + chStyle(x) + '" data-action="zap" data-ch="' + x.id + '" aria-pressed="' + (x.id === S.ch) + '" aria-label="' + esc(chName(x)) + ' (' + (i + 1) + ')">' + esc(chShort(x)) + '</button>').join('');
@@ -155,10 +154,10 @@
     const p = PR[k], T = times(), c = chById(S.ch);
     const fr = 'C’est l’heure de la prière <span class="nw">' + p.al + '</span>', ar = 'حان وقت صلاة ' + p.ar;
     return '<div class="modal-backdrop" data-backdrop="adhan"><div class="modal modal-adhan' + (A.playing ? ' is-adhan-playing' : '') + '" role="alertdialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="adhan-desc">' +
-      '<button class="icon-btn modal-close" data-action="adhan-skip" aria-label="' + t('Fermer') + '" style="color:#F6EFD9">' + ic('x') + '</button>' +
+      '<button class="icon-btn modal-close" data-action="adhan-skip" aria-label="' + t('Fermer') + '">' + ic('x') + '</button>' +
       '<div class="adhan-crescent">' + IC.bigCrescent() + '</div>' +
       '<h2 id="modal-title"' + (isAr() ? ' lang="ar"' : '') + '>' + (isAr() ? ar : fr) + '</h2>' +
-      '<p class="adhan-ar" lang="' + (isAr() ? 'fr' : 'ar') + '"' + (isAr() ? ' style="font-family:var(--font-display);font-size:19px"' : '') + '>' + (isAr() ? fr : ar) + '</p>' +
+      '<p class="adhan-ar" lang="' + (isAr() ? 'fr' : 'ar') + '"' + (isAr() ? ' style="font-family:var(--font-text);font-size:18px"' : '') + '>' + (isAr() ? fr : ar) + '</p>' +
       '<p class="adhan-time">' + hhmm(T[k]) + ' · ' + t('Marseille') + (opts.preview ? ' · ' + t('Aperçu') : '') + '</p>' +
       '<div class="duck" id="adhan-desc"><span class="duck-meter" aria-hidden="true"><span class="duck-knob"></span></span><span><b>' + (S.playing ? t('Le direct baisse en fondu') : t('Le direct est en pause')) + '</b>' +
       esc(chName(c)) + ' ' + t('reprend juste après l’adhan.') + '</span></div>' +
@@ -180,8 +179,8 @@
     page('communaute', t('Le carnet'), 'book', t('Communauté'), 'carnet');
     page('communaute', t('Agenda de Marseille'), 'calendar', t('Communauté'), 'agenda');
     page('podcasts', t('Podcasts & replays'), 'podcast');
-    page('marseille-bled', t('Marseille & Bled'), 'globe', t('Carte des 16 arrondissements'));
-    page('marseille-bled', t('Départs du port de Marseille'), 'ship', t('Marseille & Bled'), 'departs');
+    page('marseille-maghreb', t('Marseille & Maghreb'), 'globe', t('Carte des 16 arrondissements'));
+    page('marseille-maghreb', t('Départs du port de Marseille'), 'ship', t('Marseille & Maghreb'), 'departs');
     page('soutenir', t('Soutenir la radio'), 'heart', t('Dons, adhésion, bénévolat'));
     page('annonceurs', t('Annonceurs'), 'megaphone', t('Kit média et contact'));
     page('a-propos', t('À propos'), 'info', t('La radio, l’équipe, nous contacter'));
@@ -254,12 +253,12 @@
       const p = D.PODCASTS.find((x) => x.id === id) || D.PODCASTS[3], c = chById(p.ch);
       const quote = p.transcript ? p.transcript[2][1] : p.sum;
       return modalShell('<h2 id="modal-title">Partager un extrait de 30 secondes</h2><p class="modal-lead">Une carte « story » avec l’extrait audio, prête pour WhatsApp, Instagram ou TikTok.</p>' +
-        '<div class="story-wrap mt-16"><div class="share-story" style="' + chStyle(c) + '"><div class="row" style="gap:8px">' + IC.logoMark('', 'dark') + '<span class="logo-word"><b><span class="lw-r">RADIO</span> <span class="lw-g">GAZELLE</span></b></span></div>' +
-        '<q>' + esc(quote) + '</q><div><span class="spectrum" aria-hidden="true">' + '<i></i>'.repeat(9) + '</span><p class="xs" style="margin-top:8px;opacity:.85">' + esc(p.show) + ' · ' + esc(c.short) + '<br>0:00 – 0:30</p></div></div>' +
-        '<div class="stack"><label class="field-label" for="st-start">Début de l’extrait</label><input id="st-start" type="range" class="range range-dark" min="0" max="' + (p.dur * 60 - 30) + '" value="' + (p.transcript ? p.transcript[2][0] : 0) + '" style="--val:12%">' +
+        '<div class="story-wrap mt-16"><div class="share-story" style="' + chStyle(c) + '"><div class="row" style="gap:8px">' + IC.logoMark() + '<span class="logo-word"><b>Radio Gazelle</b></span></div>' +
+        '<q>' + esc(quote) + '</q><div><span class="story-wave" aria-hidden="true">' + '<i></i>'.repeat(24) + '</span><p class="xs story-meta">' + esc(p.show) + ' · ' + esc(c.short) + '<br>0:00 – 0:30</p></div></div>' +
+        '<div class="stack"><label class="field-label" for="st-start">Début de l’extrait</label><input id="st-start" type="range" class="range" min="0" max="' + (p.dur * 60 - 30) + '" value="' + (p.transcript ? p.transcript[2][0] : 0) + '" style="--val:12%">' +
         '<p class="muted small">Faites glisser pour choisir le passage. L’extrait dure 30 secondes.</p>' +
         '<button class="btn btn-wa" data-action="toast" data-msg="Story prête à partager sur WhatsApp (simulation)">' + ic('whatsapp') + 'WhatsApp</button>' +
-        '<button class="btn btn-dark" data-action="toast" data-msg="Story prête pour Instagram (simulation)">' + ic('instagram') + 'Instagram</button>' +
+        '<button class="btn btn-outline" data-action="toast" data-msg="Story prête pour Instagram (simulation)">' + ic('instagram') + 'Instagram</button>' +
         '<button class="btn btn-ghost" data-action="toast" data-msg="Vidéo de l’extrait téléchargée (simulation)">' + ic('download') + 'Télécharger la vidéo</button></div></div>', 'modal-lg', true);
     },
     search: () => modalShell('<h2 id="modal-title" class="visually-hidden">' + t('Rechercher') + '</h2><div class="pod-search">' + ic('search') +
@@ -279,7 +278,7 @@
   }
   function menuDrawer() {
     const items = [['', 'Accueil', 'home'], ['direct', 'Direct', 'radio'], ['programmes', 'Programmes', 'calendar'], ['podcasts', 'Podcasts', 'podcast'], ['priere', 'Prière', 'crescent'],
-      ['communaute', 'Communauté', 'users'], ['marseille-bled', 'Marseille & Bled', 'globe'], ['soutenir', 'Soutenir', 'heart'], ['annonceurs', 'Annonceurs', 'megaphone'], ['a-propos', 'À propos', 'info']];
+      ['communaute', 'Communauté', 'users'], ['marseille-maghreb', 'Marseille & Maghreb', 'globe'], ['soutenir', 'Soutenir', 'heart'], ['annonceurs', 'Annonceurs', 'megaphone'], ['a-propos', 'À propos', 'info']];
     const r = G.route();
     return drawerShell(t('Menu'), '<div class="drawer-body mobile-menu"><nav aria-label="' + t('Navigation principale') + '">' +
       items.map((n) => '<a href="#/' + n[0] + '"' + (r === n[0] || (n[0] === 'direct' && r === 'chaine') ? ' aria-current="page"' : '') + '>' + ic(n[2]) + t(n[1]) + '</a>').join('') + '</nav>' +
@@ -308,7 +307,7 @@
 
   /* ======================= Panneau de démonstration ======================= */
   const DEMO_PAGES = [['', 'Accueil'], ['direct', 'Direct'], ['chaine/98fm', 'Chaîne 98 FM'], ['chaine/solidarite', 'Chaîne Solidarité'], ['chaine/musique', 'Chaîne Musique'], ['chaine/debats', 'Chaîne Débats'],
-    ['programmes', 'Programmes'], ['priere', 'Prière'], ['communaute', 'Communauté'], ['podcasts', 'Podcasts'], ['podcasts/p4', 'Épisode + transcription'], ['marseille-bled', 'Marseille & Bled'],
+    ['programmes', 'Programmes'], ['priere', 'Prière'], ['communaute', 'Communauté'], ['podcasts', 'Podcasts'], ['podcasts/p4', 'Épisode + transcription'], ['marseille-maghreb', 'Marseille & Maghreb'],
     ['soutenir', 'Soutenir'], ['annonceurs', 'Annonceurs'], ['a-propos', 'À propos'], ['design-system', 'Design system']];
   function demoPanel() {
     const seasons = [['normal', 'Normal'], ['ramadan', 'Ramadan'], ['aid', 'Aïd'], ['yennayer', 'Yennayer'], ['match', 'Soir de match'], ['traversee', 'Traversée']];
@@ -350,6 +349,15 @@
 
   /* État de la fenêtre d'adhan */
   const A = { open: false, k: null, playing: false, preview: false, timer: null };
+
+  const WAVE = Array.from({ length: 72 }, (_, i) => Math.round(22 + 70 * Math.abs(Math.sin(i * 1.71) * Math.cos(i * 0.37 + 0.6))));
+
+  function fpWave(c) {
+    const sh = heardShow(c.id), pct = G.progress(sh, minOfDay() - (c.id === S.ch ? S.shift / 60 : 0));
+    const on = Math.round(pct / 100 * WAVE.length);
+    return '<div class="fp-wave-row"><span class="tnum">' + sh.s + '</span><div class="fp-wave" data-wave="' + c.id + '" aria-hidden="true">' +
+      WAVE.map((h, i) => '<i style="height:' + h + '%"' + (i < on ? ' class="on"' : '') + '></i>').join('') + '</div><span class="tnum">' + sh.e + '</span></div>';
+  }
 
   Object.assign(G, {
     withLang, frWrap, MAX_SHIFT, shiftStatus, fullPlayer, fpMain, fpSide, fpPanel, fpControls, fpChs, chatList, sleepLabel,

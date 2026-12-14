@@ -7,11 +7,11 @@ Conçois la **maquette haute fidélité, cliquable et responsive** du nouveau si
 - rendre cette simultanéité visible et désirable : on voit tout ce qui passe, on zappe en un geste ;
 - intégrer la vie spirituelle de la communauté : horaires de prière, adhan, Ramadan, fêtes ;
 - donner envie de participer : dédicaces, messages vocaux, votes ;
-- relier Marseille et le bled.
+- relier Marseille et le Maghreb.
 
 Cette maquette sert à présenter la vision au client avant le développement. Elle doit être belle, crédible et démontrer des fonctionnalités innovantes. Pas de backend : toutes les données sont simulées.
 
-Une image d'inspiration créée par le client est jointe. Reprends son univers (studios vitrés, régie, couleurs, Marseille) en plus abouti, plus moderne et plus élégant. La section 3 la décrit si elle n'est pas jointe.
+Une image d'inspiration créée par le client est jointe. Elle donne le fond (les 4 studios, la simultanéité des directs, Marseille, le logo), pas la forme : la direction artistique à suivre est celle de la section 5, sobre et professionnelle. La section 3 décrit l'image si elle n'est pas jointe.
 
 ## 1. Ton rôle
 
@@ -19,69 +19,89 @@ Tu es directeur artistique et designer UI/UX senior, spécialiste des médias au
 
 ## 2. Le client et son public
 
-- **Radio Gazelle — 98 FM — Marseille.** Signature : « Une radio, plusieurs voix, une même passion. » Accroches : « Marseille, notre ville » et « Radio Gazelle, à vos côtés ! ». Nom en arabe : راديو غزالة.
+- **Radio Gazelle — 98 FM — Marseille.** Signature : « Une radio, plusieurs voix, une même passion. » C'est la seule accroche du site. Nom en arabe : راديو غزالة.
 - **Public** : la communauté maghrébine de Marseille (origines algérienne, marocaine et tunisienne ; arabophones, amazighophones et francophones) et sa diaspora, toutes générations confondues :
   - les anciens (« chibanis »), fidèles de la FM, qui ont besoin de simplicité et de gros caractères ;
   - les familles, attachées à la transmission de la langue, de la religion et de la culture ;
   - les jeunes, sur smartphone, qui veulent de la musique (raï, rap marseillais…) et participer ;
   - les associations du territoire ;
-  - les proches « au bled » et dans le monde, qui écoutent en ligne.
+  - les proches au Maghreb et dans le monde, qui écoutent en ligne.
 - **Usages** : smartphone d'abord, écoute en arrière-plan, réflexe WhatsApp.
-- **Ton** : chaleureux, fier, populaire et respectueux. Vouvoiement par défaut, tutoiement sur la chaîne Musique & Jeunesse. Un mélange naturel de français, d'arabe et de darija (« Salam Marseille ! », « Saha ! »), sans caricature.
+- **Ton** : chaleureux, fier, populaire et respectueux. Vouvoiement par défaut, tutoiement sur la chaîne Musique & Jeunesse. Le français d'abord ; l'arabe, la darija et le tamazight là où ils ont du sens (prière, fêtes, vœux, salutations), jamais en slogan plaqué ni en caricature.
 
-## 3. Ce qu'il faut reprendre de l'image du client
+## 3. Ce que l'image du client apporte
 
-- **Le logo** : tête de gazelle stylisée verte, avec un arc rouge et vert ; « RADIO » en vert et « GAZELLE » en rouge, en capitales grasses ; « 98 FM – MARSEILLE » dessous. Utilise le logo s'il est joint, sinon un placeholder fidèle à cette description.
-- **Les 4 studios vitrés**, chacun surmonté d'une plaque-étiquette colorée (« Studio 1 – 98 FM / Culture & Patrimoine »).
-- **La régie** « Régie technique centrale — gestion et diffusion simultanée » : console de mixage, écrans sombres, vumètres vert → jaune → rouge.
-- **Les micros** à bonnette verte siglée « Radio Gazelle ».
-- **Marseille** : Notre-Dame-de-la-Garde (la Bonne Mère), le Vieux-Port, la mer.
-- **Les accroches manuscrites** et la **liste à coches vertes** : FM & Webradios · Émissions en direct · Actualité locale · Culture & Musique · Solidarité & Débats · Marseille et ses quartiers.
-- **L'ambiance** : bois clair, plantes vertes, lumière chaude.
+L'image sert de point de départ pour le contenu, pas pour le style.
+
+- **À garder** :
+  - **le logo** : tête de gazelle stylisée, « RADIO GAZELLE » et « 98 FM – MARSEILLE » dessous. Utilise le logo s'il est joint, sinon un placeholder sobre (pictogramme et nom) ; son éventuelle modernisation se discutera avec le client ;
+  - **les 4 studios**, un par antenne (« Studio 1 – 98 FM / Culture & Patrimoine »…), et l'idée de la **régie** : tout ce qui passe se voit d'un coup d'œil. Sur le site, la régie devient un tableau sobre des 4 directs (voir 7.1) ;
+  - **Marseille** : Notre-Dame-de-la-Garde (la Bonne Mère), le Vieux-Port, la mer, en vraies photos ;
+  - **les thèmes** listés sur l'image : FM & webradios, émissions en direct, actualité locale, culture & musique, solidarité & débats, Marseille et ses quartiers.
+- **À ne pas reproduire** : les couleurs du visuel, les accroches manuscrites, les soulignements multicolores, la liste à coches, les dessins de monuments, le bois et les plantes, les micros à bonnette géants, la console et les vumètres décoratifs.
 
 ## 4. Les 4 antennes, cœur du site
 
-| Studio | Chaîne (nom court) | Thématique | Couleur |
+| Studio | Chaîne (nom court) | Thématique | Repère |
 |---|---|---|---|
-| Studio 1 | Gazelle 98 FM (« 98 FM ») — l'antenne FM, aussi diffusée en ligne | Culture & Patrimoine | Vert Gazelle `#0F7A3D` |
-| Studio 2 | Gazelle Solidarité (« Solidarité ») — webradio | Social & Solidarité | Bleu Méditerranée `#1769AA` |
-| Studio 3 | Gazelle Musique (« Musique ») — webradio | Musique & Jeunesse | Rouge Gazelle `#D52B32` |
-| Studio 4 | Gazelle Débats (« Débats ») — webradio | Débats & Associations | Safran `#E39B17` |
+| Studio 1 | Gazelle 98 FM (« 98 FM ») — l'antenne FM, aussi diffusée en ligne | Culture & Patrimoine | Bleu `#0B5A86` |
+| Studio 2 | Gazelle Solidarité (« Solidarité ») — webradio | Social & Solidarité | Vert d'eau `#2B8A75` |
+| Studio 3 | Gazelle Musique (« Musique ») — webradio | Musique & Jeunesse | Terre cuite `#C8553D` |
+| Studio 4 | Gazelle Débats (« Débats ») — webradio | Débats & Associations | Ocre `#B07D1E` |
 
-Les 4 directs tournent en même temps. En 5 secondes, un visiteur comprend ce qui passe sur chaque antenne et lance celle qui l'intéresse en un clic. On zappe d'une chaîne à l'autre sans jamais interrompre la navigation, et la couleur d'accent de l'interface suit la chaîne écoutée.
+Les 4 directs tournent en même temps. En 5 secondes, un visiteur comprend ce qui passe sur chaque antenne et lance celle qui l'intéresse en un clic. On zappe d'une chaîne à l'autre sans jamais interrompre la navigation.
 
-## 5. Identité visuelle
+La couleur d'une antenne est un **repère**, jamais un aplat : pastille, étiquette, pochette, liseré, halo léger dans le lecteur. L'interface garde sa couleur de marque, quelle que soit l'antenne écoutée. Pour du texte sur fond clair, utilise les variantes foncées (`#0B5A86`, `#1F6E5D`, `#A8432E`, `#87600F`) ; sur fond sombre, les variantes claires (`#6CB8E6`, `#5FC2AA`, `#EE8D76`, `#E0B45A`).
+
+## 5. Identité visuelle : « Rives »
+
+Une direction sobre et lumineuse : la Méditerranée entre les deux rives, du blanc, de l'air, de vraies photos. Huit engagements :
+
+1. Une couleur de marque, des neutres et un seul accent ; les couleurs d'antenne restent des repères (voir 4).
+2. Des fonds unis ; un seul élément fort par page, dans l'en-tête.
+3. Aucun décor gratuit : ni écriture manuscrite, ni soulignement multicolore, ni dessin de monument, ni cadre en bois, ni micro géant.
+4. Deux polices, une pour les titres et une pour le texte, avec leurs équivalents arabes ; des titres de graisse moyenne.
+5. De vraies photos (Marseille, les studios, l'équipe) ; en attendant, des photos libres de droits, créditées.
+6. Un accueil court : écouter, la prochaine prière, les 4 directs, puis le reste.
+7. « Maghreb », jamais « bled ».
+8. Peu de capitales ; des badges seulement quand ils informent (« En direct », « Bêta »), écrits en minuscules.
 
 **Couleurs**
-- Chaînes : Vert Gazelle `#0F7A3D` (aussi couleur principale des actions), Bleu Méditerranée `#1769AA`, Rouge Gazelle `#D52B32` (aussi couleur du direct), Safran `#E39B17` (texte foncé dessus ; pour du texte safran sur fond clair : `#9A5B00`).
-- Neutres : Sable `#FAF7F2` (fond) · Blanc `#FFFFFF` (cartes) · Encre `#14211A` (texte) · Olive `#5F6B64` (texte secondaire) · Nuit Régie `#0E1512` (régie, thème sombre) · Bois `#B9824A` (touches chaleureuses, avec parcimonie).
-- Vumètres : `#22C55E` → `#EAB308` → `#EF4444`.
-- Badge « EN DIRECT » : fond rouge, texte blanc, point pulsant ; sur un fond rouge, inversé (fond blanc, texte rouge).
-- Ramadan : Nuit `#0B1A2E`, Or `#D4A84B`, Ivoire `#F6EFD9`.
-- Contrastes AA : texte blanc sur le vert, le bleu et le rouge ; texte Encre sur le safran.
+- Marque : Bleu Gazelle `#0B5A86` (actions, liens, lecteur) · Bleu profond `#084669` (survol, texte sur fond clair) · Bleu brume `#E6F0F6` (fonds d'accent, sélection).
+- Accent : Soleil `#F2B441`, avec parcimonie (prochaine prière, moments forts, fêtes), texte Encre dessus · Soleil clair `#FDF1D8` (fonds) · Soleil texte `#8A5A00` (texte accent sur fond clair).
+- Direct : Rouge `#C62E22`, réservé au badge « En direct », aux flashs et à l'enregistrement.
+- Neutres : Blanc `#FFFFFF` (fond, cartes) · Écume `#F2F6F8` (sections alternées, pied de page) · Encre `#0E1B26` (texte) · Gris `#56636F` (texte secondaire) · Graphite `#0D1013` (lecteur plein écran, thème sombre).
+- Contrastes AA vérifiés pour chaque couple texte/fond, en clair comme en sombre.
 
 **Typographies (Google Fonts)**
-- Titres : Montserrat 800–900, en écho au logo.
+- Titres : Fraunces, graisse 560 à 600, en casse de phrase.
 - Texte et interface : Inter 400–600, chiffres tabulaires pour les horaires et les comptes à rebours.
-- Arabe : Cairo (titres) et IBM Plex Sans Arabic (texte). Tifinagh : Noto Sans Tifinagh.
-- Touche manuscrite : Caveat Brush, pour une ou deux accroches par page au maximum.
+- Arabe : Noto Naskh Arabic (titres) et IBM Plex Sans Arabic (texte). Tifinagh : Noto Sans Tifinagh.
 
-**Formes et motifs**
-- Une fusion Méditerranée : arcs outrepassés (arches mauresques) comme masques des photos ; motif géométrique de zellige (étoile à 8 branches) en filigrane très léger (4 à 6 % d'opacité) ; lignes de vagues comme séparateurs de sections, pour la mer qui relie les deux rives ; silhouette au trait de Notre-Dame-de-la-Garde dans le footer.
-- Plaques de studio : rectangles arrondis à la couleur de la chaîne, texte blanc en capitales (« STUDIO 3 · MUSIQUE & JEUNESSE »).
-- Rayons de 16 à 24 px, ombres douces ; effet « vitre de studio » réservé à la régie sombre.
-- Icônes au trait (Lucide ou Phosphor, 1,75 px) ; pictogrammes dédiés : croissant (prière), boussole (qibla), micro, fader.
-- Animations sobres : vumètres, point « en direct » pulsant, comptes à rebours, fondu de couleur au changement de chaîne. Tout se fige avec `prefers-reduced-motion`.
+**Fonds**
+- Uni : blanc et écume, partout.
+- Photo : une grande photo de Marseille en tête de l'accueil (le Vieux-Port, par exemple).
+- Horizon : un dégradé très léger, du bleu ciel au blanc avec une touche de soleil, en tête des pages sans photo.
+- Motif : une étoile géométrique au trait fin, en filigrane, dans le pied de page uniquement.
 
-**Images** : Marseille (Vieux-Port, Notre-Dame-de-la-Garde, MuCEM, Noailles, Belsunce, quartiers Nord, calanques), studios, animateurs. À défaut : placeholders soignés (dégradé de la couleur de chaîne, motif zellige, initiales).
+**Formes et mouvement**
+- Rayons de 12 à 24 px, bordures fines, ombres douces.
+- Icônes au trait (Lucide ou Phosphor, 1,75 px) ; pictogrammes dédiés : croissant (prière), boussole (qibla), micro.
+- Animations sobres : point « en direct » pulsant, petit égaliseur sur l'antenne écoutée, onde du lecteur, comptes à rebours. Tout se fige avec `prefers-reduced-motion`.
 
-**À éviter** : clichés orientalistes (dunes, chameaux, lampes magiques, calligraphie décorative illisible), mosquées du Golfe sans lien avec Marseille, emojis en guise d'icônes, dégradés violets et autres tics de « template IA », surcharge décorative.
+**Écoute immersive et thème sombre**
+- Le lecteur plein écran est le seul écran sombre par défaut : fond Graphite, halo léger à la couleur de l'antenne, commandes sur verre fumé. On y entre pour écouter, on en sort pour naviguer.
+- Un thème sombre complet est proposé en option (il suit le réglage de l'appareil), avec les mêmes repères et un bleu éclairci (`#6CB8E6`).
+
+**Images** : vraies photos de Marseille (Vieux-Port, Notre-Dame-de-la-Garde, MuCEM, Noailles, Belsunce, quartiers Nord, calanques), des studios et des animateurs. Dans la maquette : photos libres de droits, créditées et signalées comme provisoires ; des initiales en attendant les portraits ; des pochettes unies à la couleur de l'antenne pour les podcasts.
+
+**À éviter** : clichés orientalistes (dunes, chameaux, lampes magiques, calligraphie décorative illisible), mosquées du Golfe sans lien avec Marseille, emojis en guise d'icônes, dégradés violets et autres tics de « template IA », capitales et badges à profusion, surcharge décorative.
 
 ## 6. Navigation et éléments communs
 
 - **Header desktop**, sur deux niveaux :
   - une barre utilitaire fine : widget prière (icône croissant, « Asr 14:46 · dans 1 h 12 »), recherche, langue (FR / ع / ⵣ), bouton « Aa+ Mode facile » ;
-  - la navigation : logo · Direct · Programmes · Podcasts · Prière · Communauté · Marseille & Bled · Soutenir · bouton rouge « Écouter le direct » (relance la dernière chaîne écoutée, 98 FM par défaut).
+  - la navigation : logo · Direct · Programmes · Podcasts · Prière · Communauté · Marseille & Maghreb · Soutenir · bouton « Écouter le direct », en bleu de marque (il relance la dernière chaîne écoutée, 98 FM par défaut).
 - **Mobile** : header compact (logo, widget prière, langue, menu) et barre d'onglets en bas : Direct · Programmes · Prière · Communauté · Plus.
 - **Le fil Gazelle** : bandeau défilant sous le header (flash info Marseille, dédicaces, météo, trafic RTM et port), avec un bouton pause.
 - **Lecteur persistant** (voir 7.2) : il ne s'interrompt jamais pendant la navigation.
@@ -90,36 +110,37 @@ Les 4 directs tournent en même temps. En 5 secondes, un visiteur comprend ce qu
 
 ### 7.1 Accueil — desktop 1440 px et mobile 390 px (priorité n°1)
 
-1. **Hero « La Régie »**, le concept signature, inspiré de la régie de l'image. En haut : « Une radio, plusieurs voix, une même passion. » et « 4 directs, en ce moment, depuis nos studios de Marseille ». Dessous : un panneau sombre (Nuit Régie, liseré bois) façon console de mixage, avec 4 tranches verticales, une par chaîne :
-   - la plaque du studio, à la couleur de la chaîne ;
-   - le visuel du studio ou de la personne à l'antenne, dans une arche ;
-   - le badge EN DIRECT, le nom de l'émission, qui l'anime, l'horaire et une barre de progression ;
-   - le titre en cours (pochette, artiste – titre) pour les émissions musicales ;
-   - un vumètre animé et le nombre d'auditeurs (« 1 487 à l'écoute ») ;
-   - un gros bouton Écouter ; sur desktop, un fader qui monte sur la tranche active.
-
-   La tranche écoutée s'illumine à sa couleur, les autres restent visibles. Sur mobile : 4 cartes compactes empilées (ou un carrousel à swipe) et un bouton play énorme, accessible au pouce.
+1. **En-tête « Écouter »**, le seul élément fort de la page : une grande photo de Marseille (le Vieux-Port), la signature en titre, « Une radio, plusieurs voix, une même passion. », puis « Culture, solidarité, musique et débats : quatre directs en même temps, depuis nos studios de Marseille. » ; un bouton « Écouter le direct » et un lien « Programmes du jour ». Posée sur la photo, une carte « En direct » : l'antenne, l'émission, qui l'anime, l'horaire et un bouton play.
 2. **Bandeau Prière** : date grégorienne et hégirienne, les 6 horaires du jour (la prochaine prière mise en avant, avec son compte à rebours), interrupteur « Adhan sur le site », liens « Qibla » et « Calendrier du mois ».
-3. **À la une** : 3 ou 4 actualités de Marseille et des quartiers, avec l'étiquette de la chaîne qui en parle.
-4. **La communauté en direct** : mur de dédicaces qui défile en temps réel (pausable) ; gros bouton micro en forme de bonnette verte siglée, « Laissez un vocal à l'antenne » ; « La question du jour » (sondage, résultats animés).
-5. **Podcasts & replays** : carrousel par chaîne (durée, chapitres).
-6. **Agenda de Marseille** : concerts, débats, permanences, collectes, filtrable par quartier.
-7. **De Marseille au bled** : carte du monde « On vous écoute depuis… » avec des points lumineux (Marseille, Alger, Oran, Constantine, Tunis, Casablanca, Oujda, Bruxelles, Montréal…) ; heure et météo au bled ; taux de change officiels EUR/DZD, EUR/MAD, EUR/TND.
-8. **Radio Gazelle, à vos côtés** : la liste à coches de l'image, et « Écoutez-nous partout » (98 FM, site, application installable, enceintes connectées, chaîne WhatsApp).
-9. **Soutenir la radio** (don, adhésion) et **Devenir partenaire / annonceur**.
-10. **Footer** : fréquence 98 FM, contacts, réseaux (Instagram, TikTok, Facebook, YouTube, WhatsApp), newsletter, mentions légales, RGPD et cookies ; silhouette de la Bonne Mère et « Marseille, notre ville » en manuscrit.
+3. **Les 4 directs**, le concept signature : la régie de l'image devient un tableau sobre de 4 cartes blanches identiques, une par antenne :
+   - l'étiquette de l'antenne (pastille de couleur, nom, thème) ;
+   - le nom de l'émission, qui l'anime et, pour les émissions musicales, le titre en cours (artiste – titre) ;
+   - une barre de progression avec les horaires ;
+   - le nombre d'auditeurs (« 1 487 à l'écoute ») et le badge « En direct » ;
+   - un bouton play rond.
+
+   L'antenne écoutée se distingue (liseré à sa couleur, petit égaliseur « En écoute ») ; les autres restent lisibles. Sous le tableau : le total des auditeurs et les raccourcis clavier. Sur mobile : 4 cartes empilées, le bouton play à portée de pouce.
+4. **Puis le reste**, dans cet ordre :
+   - **À la une** : 3 ou 4 actualités de Marseille et des quartiers, avec l'étiquette de l'antenne qui en parle ;
+   - **Participez** : mur de dédicaces qui défile en temps réel (pausable) ; bouton micro « Laissez un vocal à l'antenne » ; « La question du jour » (sondage, résultats animés) ;
+   - **Réécouter** : podcasts et replays, filtrables par antenne (durée, chapitres) ;
+   - **Sortir** : l'agenda de Marseille (concerts, débats, permanences, collectes), filtrable par quartier ;
+   - **De Marseille au Maghreb** : carte « On vous écoute depuis… » (Marseille, Alger, Oran, Constantine, Tunis, Casablanca, Oujda, Bruxelles, Montréal…) ; heure et météo au Maghreb ; taux de change officiels EUR/DZD, EUR/MAD, EUR/TND ;
+   - **Écoutez-nous partout** : 98 FM, site, application installable, enceintes connectées, chaîne WhatsApp ;
+   - **Soutenir la radio** (don, adhésion) et **Devenir partenaire / annonceur**.
+5. **Footer** : fréquence 98 FM, contacts, réseaux (Instagram, TikTok, Facebook, YouTube, WhatsApp), newsletter, mentions légales, RGPD et cookies, crédits photo ; le motif géométrique en filigrane.
 
 ### 7.2 Lecteur
 
-- **Mini-lecteur** fixe en bas de toutes les pages (desktop : barre pleine largeur ; mobile : au-dessus de la barre d'onglets) : liseré à la couleur de la chaîne, nom de la chaîne, émission ou titre en cours, badge EN DIRECT, play/pause, volume (desktop), 4 pastilles pour zapper, boutons « Dédicace » et « Agrandir ».
-- **Lecteur plein écran** : grand visuel du studio, ou option « Caméra studio » (la radio filmée en direct) ; émission, personne à l'antenne, titre en cours et derniers titres diffusés ; onglets « Dédicaces & chat », « Sous-titres en direct (bêta) » (transcription en temps réel, bascule FR ⇄ AR) et « Programme de la chaîne ».
+- **Mini-lecteur** fixe en bas de toutes les pages (desktop : barre pleine largeur ; mobile : au-dessus de la barre d'onglets), sur fond blanc translucide : vignette, nom de la chaîne, émission ou titre en cours, badge « En direct », play/pause, volume (desktop), 4 boutons pour zapper (chacun avec sa pastille de couleur), boutons « Dédicace » et « Agrandir ».
+- **Lecteur plein écran**, immersif et sombre (voir 5) : grande pochette de l'antenne, ou option « Caméra studio » (la radio filmée en direct) ; émission, personne à l'antenne, titre en cours, derniers titres diffusés et onde sonore ; onglets « Dédicaces & chat », « Sous-titres en direct (bêta) » (transcription en temps réel, bascule FR ⇄ AR) et « Programme de la chaîne ».
 - **Retour dans le direct** : revenir jusqu'à 2 h en arrière, « Reprendre l'émission depuis le début », « Revenir au direct ».
-- **Actions** : favori, rappel, partager, minuteur de sommeil, qualité audio (Auto / HD / Économie de données, pour les auditeurs au bled ou en 4G limitée), diffusion vers une enceinte.
+- **Actions** : favori, rappel, partager, minuteur de sommeil, qualité audio (Auto / HD / Économie de données, pour les auditeurs au Maghreb ou en 4G limitée), diffusion vers une enceinte.
 - **Zapping** : swipe gauche/droite sur mobile, touches 1 à 4 sur desktop.
 
 ### 7.3 Pages chaînes — un gabarit, 4 déclinaisons
 
-Gabarit : hero aux couleurs de la chaîne (studio, direct en cours, bouton Écouter) ; « Aujourd'hui sur [chaîne] » (frise horaire) ; émissions phares ; animateurs ; derniers podcasts ; bouton WhatsApp « Écrire au studio ».
+Gabarit : en-tête « horizon » avec le repère de la chaîne (studio, nom, thème, direct en cours, bouton Écouter) ; « Aujourd'hui sur [chaîne] » (frise horaire) ; émissions phares ; animateurs ; derniers podcasts ; bouton WhatsApp « Écrire au studio ».
 
 Module signature de chaque chaîne :
 
@@ -149,7 +170,7 @@ Maquette en entier la page **Débats & Associations** ; pour les trois autres, l
 ### 7.6 Communauté
 
 - **Dédicaces** : formulaire court (prénom, quartier ou ville, destinataire, message, chaîne, titre souhaité) ; mur des dédicaces en direct ; mention « Lue à l'antenne » sur celles qui sont passées.
-- **Message vocal** : bouton micro géant, onde sonore pendant l'enregistrement, 60 s maximum, réécoute, case de consentement à la diffusion.
+- **Message vocal** : grand bouton micro, onde sonore pendant l'enregistrement, 60 s maximum, réécoute, case de consentement à la diffusion.
 - **Le carnet** : « Mabrouk ! » (naissances, mariages, diplômes, retour du Hajj) et « Avis de décès ». Les avis de décès ont un traitement sobre, sur fond clair, sans couleur vive ni publicité : la formule « إنا لله وإنا إليه راجعون », le nom, la ville d'origine, le lieu et l'heure de la prière mortuaire, l'inhumation ou le rapatriement, un bouton « Présenter ses condoléances ». Publication après validation par la radio.
 - **Agenda communautaire** : liste et carte, filtres (quartier, type, gratuit), « Proposer un événement ».
 - Concours et jeux.
@@ -158,10 +179,10 @@ Maquette en entier la page **Débats & Associations** ; pour les trois autres, l
 
 Catalogue filtrable (chaîne, thème, langue, durée) ; recherche dans ce qui a été dit, grâce aux transcriptions ; page épisode avec chapitres, résumé et transcription synchronisée qui défile avec l'audio ; partage d'un extrait de 30 s en story ou sur WhatsApp ; téléchargement pour une écoute hors connexion.
 
-### 7.8 Marseille & Bled
+### 7.8 Marseille & Maghreb
 
 - Carte interactive des 16 arrondissements : reportages, associations, événements et micro-trottoirs par quartier.
-- Le bled en direct : heure et météo d'Alger, Oran, Constantine, Béjaïa, Tunis, Sfax, Casablanca, Oujda et Tanger ; taux de change officiels.
+- Le Maghreb en direct : heure et météo d'Alger, Oran, Constantine, Béjaïa, Tunis, Sfax, Casablanca, Oujda et Tanger ; taux de change officiels.
 - Départs du port de Marseille (l'été) : tableau façon panneau d'aéroport des ferries vers Alger, Oran, Béjaïa, Skikda, Tunis et Tanger Med (heure, statut, quai) ; conseils pratiques ; dédicaces « Bon voyage ».
 - Consulats et démarches : fiches pratiques, liens utiles.
 - Les adresses de la communauté : commerces partenaires (restaurants, pâtisseries, épiceries…).
@@ -176,12 +197,12 @@ Catalogue filtrable (chaîne, thème, langue, durée) ; recherche dans ce qui a 
 
 1. **Arabe (RTL)** : l'accueil entièrement en arabe, mise en page en miroir, polices arabes, icônes directionnelles inversées, chiffres occidentaux (0–9) conservés, comme au Maghreb.
 2. **Tamazight** : présent dans le sélecteur ; accueil « Azul — ⴰⵣⵓⵍ » et quelques libellés en tifinagh (le reste sera traduit plus tard).
-3. **Mode Ramadan** : palette nuit et or, croissant et lanternes discrets ; en tête de page, comptes à rebours de l'iftar et de l'imsak ; Imsakiya de Marseille imprimable ; grille spéciale Ramadan ; recette du ftour (chorba, harira, bourek, msemen…) ; carte des iftars solidaires ; Zakat al-Fitr (montant de l'année, associations partenaires) ; « Khatma collective » : chaque auditeur réserve un hizb (sur 60) pour terminer ensemble la lecture du Coran, avec un compteur de progression.
-4. **Mode Aïd** : bannière festive et générateur de cartes de vœux à partager sur WhatsApp, avec le prénom de l'auditeur et la signature de la radio, en plusieurs formules : « Saha Aïdkoum », « Mbarek Aouachrkoum », « Aïdkom Mabrouk », « Aïd Moubarak ».
+3. **Mode Ramadan** : la palette reste la même ; la barre du haut passe en Graphite, avec les comptes à rebours de l'iftar et de l'imsak en Soleil et un croissant discret ; sur l'accueil, un bloc Ramadan : Imsakiya de Marseille imprimable ; grille spéciale Ramadan ; recette du ftour (chorba, harira, bourek, msemen…) ; carte des iftars solidaires ; Zakat al-Fitr (montant de l'année, associations partenaires) ; « Khatma collective » : chaque auditeur réserve un hizb (sur 60) pour terminer ensemble la lecture du Coran, avec un compteur de progression.
+4. **Mode Aïd** : bannière sobre (fond Graphite, formule en Soleil) et générateur de cartes de vœux à partager sur WhatsApp, avec le prénom de l'auditeur et la signature de la radio, en plusieurs formules : « Saha Aïdkoum », « Mbarek Aouachrkoum », « Aïdkom Mabrouk », « Aïd Moubarak ».
 5. **Yennayer** (nouvel an amazigh, 12–14 janvier) : bannière « Aseggas ameggaz — ⴰⵙⴳⴳⴰⵙ ⴰⵎⴳⴳⴰⵣ — Yennayer 2977 ».
 6. **Soir de match** (OM, Algérie, Maroc, Tunisie) : émission spéciale, score en direct, mur des supporters.
 7. **Mode Facile**, pensé pour les anciens : un seul écran, 4 énormes boutons de chaînes, play/stop, volume, horaires de prière, texte très grand, contraste renforcé, rien d'autre. Accessible d'un clic depuis le header.
-8. **Thème sombre**, selon le réglage de l'appareil.
+8. **Thème sombre**, selon le réglage de l'appareil (voir 5).
 9. **Mode Traversée** (l'été) : bandeau d'accueil consacré aux départs du port (voir 7.8).
 
 ## 9. Contenus de démonstration (les mêmes sur tous les écrans)
@@ -197,8 +218,8 @@ Catalogue filtrable (chaîne, thème, langue, durée) ; recherche dans ce qui a 
 - **Dédicaces** : « Samia (13015) pour sa mère à Oran : Yemma, tu nous manques, on arrive en juillet ! » · « Bilal (14e) pour les U15 de la Busserine : champions ! » · « Nour, depuis Bruxelles : Salam Marseille, on vous écoute tous les matins ! » · « Les chibanis du foyer de la Belle de Mai souhaitent un joyeux anniversaire à Ammi Saïd, 80 ans ! »
 - **Podcasts** : « Mémoire des Chibanis — Ép. 12 : Belsunce, années 70 » (38 min) · « Les contes de Djeha — Le clou de Djeha » (12 min) · « L'Agora — Transmettre nos langues » (52 min) · « Vos droits — Retraite des chibanis : ce qui change » (41 min).
 - **Agenda** : « Nuit du chaâbi », samedi 19 décembre, 20 h (1er) · « Atelier CV & entretien », mercredi 16 décembre, 14 h (14e) · « Collecte de couvertures pour les maraudes », toute la semaine (3e) · « Débat : les femmes dans la vie associative », jeudi 17 décembre, 18 h 30 (13e).
-- **Bled** : Alger 16 °C · Oran 15 °C · Tunis 15 °C · Casablanca 18 °C · Oujda 13 °C. Taux fictifs : 1 € = 151,20 DZD · 10,74 MAD · 3,41 TND.
-- **Libellés arabes** : مباشر (Direct) · البرامج (Programmes) · البودكاست (Podcasts) · الصلاة (Prière) · مجتمعنا (Communauté) · مرسيليا والبلاد (Marseille & Bled) · ادعمونا (Soutenir) · المزيد (Plus) · الإهداءات (Dédicaces) · الصلاة القادمة (Prochaine prière) · استمع (Écouter). Chaînes : ثقافة وتراث · اجتماعي وتضامن · موسيقى وشباب · نقاشات وجمعيات. Signature : « إذاعة واحدة، أصوات متعددة، وشغف واحد ». Ces textes seront relus par un arabophone.
+- **Maghreb** : Alger 16 °C · Oran 15 °C · Tunis 15 °C · Casablanca 18 °C · Oujda 13 °C. Taux fictifs : 1 € = 151,20 DZD · 10,74 MAD · 3,41 TND.
+- **Libellés arabes** : مباشر (Direct) · البرامج (Programmes) · البودكاست (Podcasts) · الصلاة (Prière) · مجتمعنا (Communauté) · مرسيليا والمغرب الكبير (Marseille & Maghreb) · ادعمونا (Soutenir) · المزيد (Plus) · الإهداءات (Dédicaces) · الصلاة القادمة (Prochaine prière) · استمع (Écouter). Chaînes : ثقافة وتراث · اجتماعي وتضامن · موسيقى وشباب · نقاشات وجمعيات. Signature : « إذاعة واحدة، أصوات متعددة، وشغف واحد ». Ces textes seront relus par un arabophone.
 - **Textes religieux** : n'invente jamais de verset ni de douaa ; écris « [Texte fourni par la radio] ». Seule exception : la formule de condoléances donnée en 7.6.
 
 ## 10. Accessibilité et responsive
@@ -209,11 +230,11 @@ Catalogue filtrable (chaîne, thème, langue, durée) ; recherche dans ce qui a 
 
 ## 11. Livrable attendu
 
-- Un **prototype web haute fidélité et cliquable**, en une seule application (React + Tailwind CSS, ou HTML/CSS/JS autonome) : navigation entre les écrans, données simulées réunies au même endroit et faciles à modifier, audio simulé (aucun vrai flux nécessaire), vumètres et comptes à rebours animés.
-- Une page **Design system** : couleurs, typographies, composants et leurs états (bouton play, badge EN DIRECT, vumètre, plaque de studio, tranche de régie, carte émission, carte podcast, widget prière, mini-lecteur, dédicace).
-- Un **panneau de démonstration** flottant (bouton en bas à gauche, visible uniquement dans la maquette) pour la présentation au client : langue (FR / AR / tamazight) ; modes Ramadan, Aïd, Yennayer, Soir de match, Traversée, Facile et Sombre ; « Simuler l'heure de la prière » (ouvre la fenêtre de l'adhan) ; « Simuler une dédicace entrante » ; réglage de l'heure simulée.
+- Un **prototype web haute fidélité et cliquable**, en une seule application (React + Tailwind CSS, ou HTML/CSS/JS autonome) : navigation entre les écrans, données simulées réunies au même endroit et faciles à modifier, audio simulé (aucun vrai flux nécessaire), égaliseurs, onde et comptes à rebours animés.
+- Une page **Design system** : couleurs, typographies, fonds, composants et leurs états (bouton play, badge « En direct », étiquette d'antenne, carte direct en écoute et au repos, carte émission, carte podcast, widget prière, portraits, dédicace, champs, mini-lecteur).
+- Un **panneau de démonstration** (onglet discret sur le bord gauche, visible uniquement dans la maquette) pour la présentation au client : langue (FR / AR / tamazight) ; modes Ramadan, Aïd, Yennayer, Soir de match, Traversée, Facile et Sombre ; « Simuler l'heure de la prière » (ouvre la fenêtre de l'adhan) ; « Simuler une dédicace entrante » ; réglage de l'heure simulée.
 - Hors périmètre : back-office, vrais flux audio, comptes utilisateurs.
-- Si tu ne peux pas tout produire d'un coup, avance dans cet ordre et fais le point après chaque étape : (1) design system ; (2) accueil desktop et mobile, avec La Régie et le mini-lecteur ; (3) lecteur plein écran ; (4) Prière et fenêtre de l'adhan ; (5) grille des programmes ; (6) page Débats & Associations ; (7) Communauté ; (8) arabe RTL, Mode Ramadan et Mode Facile ; (9) le reste.
+- Si tu ne peux pas tout produire d'un coup, avance dans cet ordre et fais le point après chaque étape : (1) design system ; (2) accueil desktop et mobile, avec les 4 directs et le mini-lecteur ; (3) lecteur plein écran sombre ; (4) Prière et fenêtre de l'adhan ; (5) grille des programmes ; (6) page Débats & Associations ; (7) Communauté ; (8) arabe RTL, Mode Ramadan et Mode Facile ; (9) le reste.
 - Dans un outil de design (Figma Make, Stitch…) : des frames nommées par écran et par breakpoint, et des composants avec leurs variantes d'état.
 
 ## 12. Critères de réussite
@@ -221,5 +242,5 @@ Catalogue filtrable (chaîne, thème, langue, durée) ; recherche dans ce qui a 
 - En 5 secondes, on comprend que 4 directs tournent en ce moment et on lance le sien en un clic.
 - Un ancien écoute la 98 FM et trouve l'heure de la prière sans aide.
 - Un jeune a envie de participer (dédicace, vocal, vote) dès l'accueil.
-- Le client reconnaît l'univers de son image, en plus abouti, plus moderne et plus innovant.
+- Le client retrouve ce qui compte dans son image (les 4 studios, Marseille, sa communauté) dans un site sobre, professionnel et innovant.
 - Rien ne fait « template » : cette maquette ne pourrait appartenir à aucune autre radio.

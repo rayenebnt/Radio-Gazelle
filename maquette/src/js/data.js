@@ -5,19 +5,19 @@
 
   var CHANNELS = [
     { id: '98fm', studio: 1, name: 'Gazelle 98 FM', short: '98 FM', theme: 'Culture & Patrimoine',
-      color: '#0F7A3D', ink: '#FFFFFF', light: '#5DCB8A', text: '#0F7A3D', kind: 'Antenne FM, aussi en ligne',
+      color: '#0B5A86', ink: '#FFFFFF', light: '#6CB8E6', text: '#0B5A86', kind: 'Antenne FM, aussi en ligne',
       ar: { name: 'غزالة 98 إف إم', short: '98 إف إم', theme: 'ثقافة وتراث' },
       pitch: 'L’antenne historique sur la FM : la mémoire, la culture et les musiques du Maghreb, au cœur de Marseille.' },
     { id: 'solidarite', studio: 2, name: 'Gazelle Solidarité', short: 'Solidarité', theme: 'Social & Solidarité',
-      color: '#1769AA', ink: '#FFFFFF', light: '#6BB3EA', text: '#1769AA', kind: 'Webradio',
+      color: '#2B8A75', ink: '#FFFFFF', light: '#5FC2AA', text: '#1F6E5D', kind: 'Webradio',
       ar: { name: 'غزالة تضامن', short: 'تضامن', theme: 'اجتماعي وتضامن' },
       pitch: 'Vos droits, votre santé, l’emploi et les initiatives solidaires : la webradio qui rend service.' },
     { id: 'musique', studio: 3, name: 'Gazelle Musique', short: 'Musique', theme: 'Musique & Jeunesse',
-      color: '#D52B32', ink: '#FFFFFF', light: '#F27A7F', text: '#C2262D', kind: 'Webradio',
+      color: '#C8553D', ink: '#FFFFFF', light: '#EE8D76', text: '#A8432E', kind: 'Webradio',
       ar: { name: 'غزالة موسيقى', short: 'موسيقى', theme: 'موسيقى وشباب' },
       pitch: 'Raï, rap marseillais, chaâbi, afro : la webradio des jeunes et des talents des quartiers.' },
     { id: 'debats', studio: 4, name: 'Gazelle Débats', short: 'Débats', theme: 'Débats & Associations',
-      color: '#E39B17', ink: '#14211A', light: '#F2BC55', text: '#9A5B00', kind: 'Webradio',
+      color: '#B07D1E', ink: '#FFFFFF', light: '#E0B45A', text: '#87600F', kind: 'Webradio',
       ar: { name: 'غزالة نقاشات', short: 'نقاشات', theme: 'نقاشات وجمعيات' },
       pitch: 'Le débat citoyen et la voix des associations : on écoute, on vote, on pose ses questions.' }
   ];
@@ -26,14 +26,14 @@
   var SCHEDULE = {
     '98fm': [
       { s: '06:00', e: '07:00', t: 'Douceurs du matin', h: 'Programmation musicale', type: 'Musique', d: 'Andalou, malouf et gharnati pour se réveiller en douceur.' },
-      { s: '07:00', e: '09:00', t: 'Les Matins de la Gazelle', h: 'Mourad Benyahia & Inès Kaci', type: 'Info', d: 'L’actualité de Marseille et du bled, la revue de presse et les invités du jour.' },
+      { s: '07:00', e: '09:00', t: 'Les Matins de la Gazelle', h: 'Mourad Benyahia & Inès Kaci', type: 'Info', d: 'L’actualité de Marseille et du Maghreb, la revue de presse et les invités du jour.' },
       { s: '09:00', e: '10:00', t: 'Marseille Matin', h: 'Farid Ouali', type: 'Info', d: 'Le magazine des quartiers : reportages, micro-trottoirs et initiatives.' },
-      { s: '10:00', e: '12:00', t: 'Saveurs & Souvenirs', h: 'Khadija Mebarki', type: 'Culture', d: 'Cuisine du bled, recettes de famille et souvenirs d’enfance.' },
+      { s: '10:00', e: '12:00', t: 'Saveurs & Souvenirs', h: 'Khadija Mebarki', type: 'Culture', d: 'Cuisine du Maghreb, recettes de famille et souvenirs d’enfance.' },
       { s: '12:00', e: '13:00', t: 'Midi Chaâbi', h: 'Programmation musicale', type: 'Musique', d: 'Les grandes voix du chaâbi algérois.' },
       { s: '13:00', e: '14:30', t: 'Héritages', h: 'Nadia Benali', type: 'Culture', d: 'L’histoire du chaâbi à Marseille, avec des archives inédites et vos souvenirs.',
         ar: { t: 'تراثنا', d: 'تاريخ الشعبي في مرسيليا' } },
       { s: '14:30', e: '16:00', t: 'Mémoire des Chibanis', h: 'Hadj Rachid Belaïd', type: 'Culture', d: 'Les anciens racontent : l’arrivée, les métiers, les quartiers.' },
-      { s: '16:00', e: '17:00', t: 'Les contes de Djeha', h: 'Samira Haddou', type: 'Jeunesse', d: 'Les histoires du bled pour les enfants… et les parents.' },
+      { s: '16:00', e: '17:00', t: 'Les contes de Djeha', h: 'Samira Haddou', type: 'Jeunesse', d: 'Les histoires du Maghreb pour les enfants… et les parents.' },
       { s: '17:00', e: '19:00', t: 'Le Grand Retour', h: 'Farid Ouali & Inès Kaci', type: 'Info', d: 'L’actualité de la journée, la circulation et vos appels.' },
       { s: '19:00', e: '21:00', t: 'Soirée andalouse', h: 'Programmation musicale', type: 'Musique', d: 'Gharnati, malouf et andalou : les grandes voix.' },
       { s: '21:00', e: '24:00', t: 'Les Nuits du Maghreb', h: 'DJ Amine', type: 'Musique', d: 'Raï, chaâbi, kabyle : la playlist de la nuit.' }
@@ -52,7 +52,7 @@
     ],
     'musique': [
       { s: '06:00', e: '09:00', t: 'Wake Up Massilia', h: 'Kenza', type: 'Musique', d: 'Le réveil musical : raï, rap et afro.' },
-      { s: '09:00', e: '12:00', t: 'Hits du Bled', h: 'Programmation musicale', type: 'Musique', d: 'Les tubes d’Alger, de Casa et de Tunis.' },
+      { s: '09:00', e: '12:00', t: 'Hits du Maghreb', h: 'Programmation musicale', type: 'Musique', d: 'Les tubes d’Alger, de Casa et de Tunis.' },
       { s: '12:00', e: '15:00', t: 'Massilia Vibes', h: 'Yanis', type: 'Musique', d: 'Raï, rap marseillais et sons des quartiers.',
         ar: { d: 'راي، راب مرسيليا وأصوات الأحياء', h: 'يانيس' } },
       { s: '15:00', e: '17:00', t: 'Afterschool', h: 'Lyna & Bilel', type: 'Jeunesse', d: 'Le talk des 15-25 ans : études, sorties, réseaux.' },
@@ -144,9 +144,9 @@
   var NEWS = [
     { id: 'n1', ch: 'solidarite', icon: 'scale', ago: 'il y a 25 min', ago_ar: 'منذ 25 دقيقة',
       t: 'Chibanis : une permanence retraite gratuite chaque mardi à la Belle de Mai',
-      x: 'Des juristes bénévoles aident les anciens à reconstituer leur carrière, y compris les années travaillées au bled.',
+      x: 'Des juristes bénévoles aident les anciens à reconstituer leur carrière, y compris les années travaillées au Maghreb.',
       t_ar: 'المتقاعدون القدامى: استشارة مجانية حول التقاعد كل ثلاثاء في بيل دو ماي',
-      x_ar: 'حقوقيون متطوعون يساعدون كبار السن على إعادة تكوين مسارهم المهني، بما في ذلك سنوات العمل في البلاد.' },
+      x_ar: 'حقوقيون متطوعون يساعدون كبار السن على إعادة تكوين مسارهم المهني، بما في ذلك سنوات العمل في المغرب الكبير.' },
     { id: 'n2', ch: '98fm', icon: 'music', ago: 'il y a 1 h', ago_ar: 'منذ ساعة',
       t: 'Culture : la Nuit du chaâbi revient samedi à Belsunce',
       x: 'Trois orchestres, une scène ouverte et la soirée en direct sur la 98 FM.',
@@ -266,7 +266,7 @@
       t_ar: 'يناير 2977: الاحتفال برأس السنة الأمازيغية', wd_ar: 'الثلاثاء', mon_ar: 'جانفي', place_ar: 'قاعة الحفلات' }
   ];
 
-  var BLED = [
+  var MAGHREB = [
     { c: 'Alger', ar: 'الجزائر', temp: 16, w: 'sun', tz: 1 },
     { c: 'Oran', ar: 'وهران', temp: 15, w: 'cloud-sun', tz: 1 },
     { c: 'Constantine', ar: 'قسنطينة', temp: 11, w: 'cloud', tz: 1 },
@@ -429,20 +429,20 @@
   var COMMERCES = [
     { n: 'Pâtisserie El Bahdja', arr: '1er', k: 'Pâtisseries orientales', o: '−10 % pour les auditeurs' },
     { n: 'Restaurant Le Tlemcen', arr: '3e', k: 'Couscous & grillades', o: 'Thé offert le vendredi' },
-    { n: 'Épicerie du Bled', arr: '14e', k: 'Épices, dattes et produits du Maghreb', o: 'Livraison gratuite dès 30 €' },
+    { n: 'Épicerie du Maghreb', arr: '14e', k: 'Épices, dattes et produits du Maghreb', o: 'Livraison gratuite dès 30 €' },
     { n: 'Librairie Ibn Khaldoun', arr: '1er', k: 'Livres en arabe et en français', o: 'Coin lecture pour enfants' }
   ];
 
   /* Arabe des émissions (titres, descriptions, animateurs) : à faire relire par un arabophone */
   var SCHEDULE_AR = {
     'Douceurs du matin': { t: 'نسمات الصباح', d: 'أندلسي ومالوف وغرناطي لصباح هادئ.' },
-    'Les Matins de la Gazelle': { t: 'صباحيات غزالة', d: 'أخبار مرسيليا والبلاد، جولة في الصحافة وضيوف اليوم.', h: 'مراد بن يحيى وإيناس قاسي' },
+    'Les Matins de la Gazelle': { t: 'صباحيات غزالة', d: 'أخبار مرسيليا والمغرب الكبير، جولة في الصحافة وضيوف اليوم.', h: 'مراد بن يحيى وإيناس قاسي' },
     'Marseille Matin': { t: 'مرسيليا صباحًا', d: 'مجلة الأحياء: تقارير وآراء الشارع ومبادرات.', h: 'فريد والي' },
-    'Saveurs & Souvenirs': { t: 'نكهات وذكريات', d: 'مطبخ البلاد، وصفات العائلة وذكريات الطفولة.', h: 'خديجة مباركي' },
+    'Saveurs & Souvenirs': { t: 'نكهات وذكريات', d: 'مطبخ المغرب الكبير، وصفات العائلة وذكريات الطفولة.', h: 'خديجة مباركي' },
     'Midi Chaâbi': { t: 'ظهيرة الشعبي', d: 'كبار أصوات الشعبي العاصمي.' },
     'Héritages': { h: 'نادية بن علي' },
     'Mémoire des Chibanis': { t: 'ذاكرة الشيباني', d: 'كبارنا يحكون: الوصول، المهن، الأحياء.', h: 'الحاج رشيد بلعيد' },
-    'Les contes de Djeha': { t: 'حكايات جحا', d: 'حكايات البلاد للأطفال… وللآباء.', h: 'سميرة حدو' },
+    'Les contes de Djeha': { t: 'حكايات جحا', d: 'حكايات المغرب الكبير للأطفال… وللآباء.', h: 'سميرة حدو' },
     'Le Grand Retour': { t: 'طريق العودة', d: 'أخبار اليوم، حركة المرور ومكالماتكم.', h: 'فريد والي وإيناس قاسي' },
     'Soirée andalouse': { t: 'سهرة أندلسية', d: 'غرناطي ومالوف وأندلسي: كبار الأصوات.' },
     'Les Nuits du Maghreb': { t: 'ليالي المغرب الكبير', d: 'راي وشعبي وقبائلي: قائمة الليل.', h: 'دي جي أمين' },
@@ -455,7 +455,7 @@
     'L’Info solidaire': { t: 'أخبار التضامن', d: 'نشرة الجمعيات وحملات التبرع.', h: 'رشيدة عمراني' },
     'Rediffusions': { t: 'إعادات', d: 'أفضل برامج اليوم.', h: 'برمجة' },
     'Wake Up Massilia': { t: 'صباح ماسيليا', d: 'صحوة موسيقية: راي وراب وأفرو.', h: 'كنزة' },
-    'Hits du Bled': { t: 'أغاني البلاد', d: 'أشهر أغاني الجزائر والدار البيضاء وتونس.' },
+    'Hits du Maghreb': { t: 'أغاني المغرب الكبير', d: 'أشهر أغاني الجزائر والدار البيضاء وتونس.' },
     'Massilia Vibes': { t: 'ماسيليا فايبز' },
     'Afterschool': { t: 'بعد المدرسة', d: 'برنامج حواري لمن بين 15 و25 سنة: الدراسة، الخرجات، الشبكات.', h: 'لينا وبلال' },
     'Top Gazelle': { t: 'توب غزالة', d: 'الترتيب الذي يصوّت عليه المستمعون.', h: 'يانيس' },
@@ -512,7 +512,7 @@
   root.GZData = {
     CHANNELS: CHANNELS, SCHEDULE: SCHEDULE, TYPES: TYPES, HOSTS: HOSTS, NOW_PLAYING: NOW_PLAYING,
     LISTENERS: LISTENERS, CAPTIONS: CAPTIONS, CHAT: CHAT, NEWS: NEWS, DEDICACES: DEDICACES,
-    DEDICACES_POOL: DEDICACES_POOL, POLL_HOME: POLL_HOME, PODCASTS: PODCASTS, EVENTS: EVENTS, BLED: BLED,
+    DEDICACES_POOL: DEDICACES_POOL, POLL_HOME: POLL_HOME, PODCASTS: PODCASTS, EVENTS: EVENTS, MAGHREB: MAGHREB,
     RATES: RATES, LISTENER_CITIES: LISTENER_CITIES, LISTENER_FAR: LISTENER_FAR, ASSOCIATIONS: ASSOCIATIONS,
     DEBATE: DEBATE, TOP: TOP, TALENTS: TALENTS, MEMOIRE: MEMOIRE, DROITS: DROITS, PERMANENCES: PERMANENCES,
     ENTRAIDE: ENTRAIDE, EMPLOIS: EMPLOIS, CONSULATS: CONSULATS, MOSQUEES: MOSQUEES, CARNET: CARNET,
