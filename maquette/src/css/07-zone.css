@@ -77,14 +77,6 @@
   [data-tilt].is-tilting { transform: perspective(900px) translateY(-2px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition-duration: .12s, .3s; }
 }
 
-/* ---------- Globe des auditeurs (canvas) ---------- */
-.globe { position: relative; width: 100%; max-width: 440px; aspect-ratio: 1; margin: 4px auto 0; }
-/* Chaque canvas sur son propre calque : le redessiner ne fait pas repeindre la page */
-.globe canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; will-change: transform; }
-.globe canvas:active { cursor: grabbing; }
-.globe-hint { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 4px; font-size: 12px; color: var(--muted); }
-.globe-hint .ic { width: 14px; height: 14px; }
-
 /* ---------- Lecteur plein écran : la mer qui bouge avec le son ----------
    4 vagues dessinées une fois (SVG), déplacées par la carte graphique : aucun calcul pendant l'écoute.
    En lecture elles avancent et se gonflent ; en pause elles s'arrêtent et pâlissent. */
@@ -128,4 +120,4 @@ body.is-ducked .fp-waves i { animation-duration: calc(var(--d) * 2), var(--s); }
   [data-tilt].is-tilting { transform: none; }
 }
 body.no-motion [data-tilt].is-tilting { transform: none; }
-@media print { .zone, .fp-waves, .globe canvas { display: none; } }
+@media print { .zone, .fp-waves { display: none; } }

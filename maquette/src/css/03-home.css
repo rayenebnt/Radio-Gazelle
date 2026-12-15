@@ -36,7 +36,6 @@
 .ant-np .ic { width: 14px; height: 14px; flex: none; color: var(--c-deep, var(--brand)); }
 .ant-np span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ant-prog { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
-.ant-prog .progress { flex: 1; }
 .ant-prog .tnum { font-size: 12px; color: var(--muted); white-space: nowrap; }
 .ant-side { display: grid; justify-items: end; gap: 8px; font-size: 13px; color: var(--muted); white-space: nowrap; }
 .ant-side .listen-count { display: inline-flex; align-items: center; gap: 5px; }
@@ -170,29 +169,6 @@
 .event-info .ic { width: 15px; height: 15px; }
 .empty { padding: 28px; border-radius: 16px; border: 1px dashed var(--line-2); text-align: center; color: var(--muted); }
 
-/* ---------- De Marseille au Maghreb ---------- */
-.mag-card { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); border-radius: 24px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); }
-.mag-map { position: relative; padding: 26px 26px 18px; }
-.mag-map h3 { font-size: 22px; }
-.far-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
-.far-list span { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px; background: var(--surface-2); font-size: 13px; }
-.far-list .ic { width: 14px; height: 14px; color: var(--muted); }
-.far-list b { font-weight: 600; font-variant-numeric: tabular-nums; }
-.mag-side { display: grid; align-content: start; gap: 22px; padding: 26px; background: var(--surface-2); border-inline-start: 1px solid var(--line); }
-.mag-side h3 { font: 600 15px/1.3 var(--font-text); display: flex; align-items: center; gap: 8px; letter-spacing: 0; }
-.mag-side h3 .ic { width: 17px; height: 17px; color: var(--brand); }
-.city-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
-.city { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 11px; border-radius: 12px; background: var(--surface); font-size: 14px; }
-.city b { font-weight: 600; }
-.city .temp { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; font-weight: 600; font-variant-numeric: tabular-nums; }
-.city .temp .ic { width: 17px; height: 17px; color: var(--sun-text); }
-.city small { display: block; color: var(--muted); font-size: 11.5px; font-variant-numeric: tabular-nums; }
-.rates { display: grid; gap: 8px; margin-top: 12px; }
-.rate { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-radius: 12px; background: var(--surface); font-size: 14px; }
-.rate b { font: 600 17px/1 var(--font-text); font-variant-numeric: tabular-nums; }
-.rate .code { display: inline-grid; place-items: center; min-width: 44px; height: 24px; margin-inline-end: 10px; border-radius: 6px; background: var(--brand-soft); color: var(--brand); font-weight: 600; font-size: 12px; }
-.mag-note { font-size: 12px; color: var(--muted); }
-
 /* ---------- Écoutez-nous partout ---------- */
 .listen-band { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 2fr); gap: 20px 32px; align-items: center; }
 .listen-band .h3 { font-size: 24px; }
@@ -205,18 +181,14 @@
 .platform b { font-weight: 600; font-size: 15px; }
 .platform span { font-size: 13px; color: var(--muted); line-height: 1.35; }
 
-/* ---------- Soutenir / Annonceurs (accueil) ---------- */
-.support-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 20px; }
-.support-card { position: relative; overflow: hidden; padding: 30px; border-radius: 24px; background: var(--surface-2); }
-.amounts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
-.amount { min-height: 52px; border-radius: 12px; border: 1px solid var(--line-2); background: var(--surface); font: 600 17px/1 var(--font-text); font-variant-numeric: tabular-nums; transition: all .2s; }
-.amount:hover { border-color: var(--brand); }
-.amount[aria-pressed=true] { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
-.partner-card { position: relative; overflow: hidden; padding: 30px; border-radius: 24px; background: var(--ink); color: #D5DDE3; }
+/* ---------- Annonceurs (accueil) : un bandeau sur toute la largeur ---------- */
+.partner-card { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 22px 44px; padding: 34px 38px; border-radius: 24px; background: var(--ink); color: #D5DDE3; }
+.partner-text { display: grid; gap: 10px; justify-items: start; }
+.partner-text .row { margin-top: 8px; }
 .partner-card h2 { color: #fff; }
 .partner-card .eyebrow { color: var(--sun); }
 .partner-card .lead { color: #AFBBC5; }
-.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 20px 0; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .stat { padding: 14px 16px; border-radius: 14px; background: rgba(255, 255, 255, .06); }
 .stat b { display: block; font: 600 26px/1 var(--font-display); font-variation-settings: var(--title-axes); color: #fff; }
 .stat span { font-size: 13px; color: #AFBBC5; }
@@ -231,8 +203,6 @@
   .community-grid .wall-card { grid-row: span 2; }
   .events { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .carousel { grid-auto-columns: calc((100% - 2 * 18px) / 3); }
-  .mag-card { grid-template-columns: 1fr; }
-  .mag-side { border-inline-start: 0; border-top: 1px solid var(--line); grid-template-columns: 1fr 1fr; }
   .listen-band { grid-template-columns: 1fr; }
 }
 @media (max-width: 999px) {
@@ -241,7 +211,7 @@
   .prayer-band { grid-template-columns: 1fr; }
   .pb-side { grid-auto-flow: row; }
   .news-grid { grid-template-columns: 1fr; }
-  .support-grid { grid-template-columns: 1fr; }
+  .partner-card { grid-template-columns: 1fr; }
   .carousel { grid-auto-columns: calc((100% - 18px) / 2); }
   .platforms { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
@@ -282,9 +252,6 @@
   .carousel { grid-auto-columns: 78%; }
   .news-item { grid-template-columns: 88px minmax(0, 1fr); gap: 12px; }
   .news-feature h3 { font-size: 22px; }
-  .mag-side { grid-template-columns: 1fr; padding: 20px; }
-  .mag-map { padding: 20px 14px 14px; }
   .platforms { grid-template-columns: 1fr 1fr; }
-  .amounts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .support-card, .partner-card { padding: 22px; }
+  .partner-card { padding: 24px 22px; }
 }

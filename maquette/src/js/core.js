@@ -14,7 +14,6 @@
   const pad = (n) => (n < 10 ? '0' : '') + n;
   const nf = (n) => Math.round(n).toLocaleString('fr-FR');
   const isAr = () => I.getLang() === 'ar';
-  const isZgh = () => I.getLang() === 'zgh';
   const toMin = (s) => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
   const hhmm = (min) => P.hhmm(min);
   const hms = (sec) => { sec = Math.max(0, Math.floor(sec)); return pad(Math.floor(sec / 3600)) + ':' + pad(Math.floor(sec % 3600 / 60)) + ':' + pad(sec % 60); };
@@ -52,15 +51,14 @@
     debate: D.DEBATE.o.map((o) => o.v), questions: D.DEBATE.questions.map((q) => Object.assign({}, q)),
     nextTopics: D.DEBATE.next.map((o) => o.v), top: D.TOP.map((x) => x.v), talents: D.TALENTS.map((x) => x.v),
     khatma: {}, khatmaMine: null,
-    don: { freq: 'once', amount: 20 },
     homePodCh: 'all', agendaArr: 'all',
     pod: { ch: 'all', q: '', theme: 'all', lang: 'all', dur: 'all' },
     pg: { day: 0, type: 'all', mch: '98fm' },
-    arr: 3, mem: 2, assoDom: 'all', comArr: 'all', comType: 'all', comFree: false,
+    mem: 2, assoDom: 'all', comArr: 'all', comType: 'all', comFree: false,
     ep: { id: null, pos: 0, playing: false },
     listeners: Object.assign({}, D.LISTENERS),
     aid: { name: 'Samia', formula: 0 },
-    demoOpen: false
+    demoOpen: false, antIntro: false
   };
   /* Khatma : 41 ahzab déjà réservés sur 60 */
   [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 24, 25, 26, 28, 29, 30, 31, 33, 34, 36, 37, 40, 41, 43, 45, 47, 50, 52, 55, 58].forEach((n) => { S.khatma[n] = true; });
@@ -175,13 +173,13 @@
     { c: 'Dédicace', ar: 'إهداء', fr: 'Samia (13015) pour sa mère à Oran : « Yemma, tu nous manques ! »', a: 'سامية (13015) إلى أمها في وهران: « يمّا، اشتقنا إليك! »' },
     { c: 'Météo', ar: 'الطقس', fr: 'Marseille 12 °C, mistral à 60 km/h, soleil toute la journée', a: 'مرسيليا 12 درجة، رياح الميسترال 60 كم/س، شمس طوال اليوم' },
     { c: 'RTM', ar: 'النقل', fr: 'Métro M2 : trafic normal · Bus 49 dévié à cause des travaux', a: 'الميترو M2: حركة عادية · الحافلة 49 محوّلة بسبب الأشغال' },
-    { c: 'Port', ar: 'الميناء', fr: 'Ferry pour Alger : embarquement en cours, terminal A', a: 'العبّارة نحو الجزائر: الصعود جارٍ، المحطة A' },
+    { c: 'Emploi', ar: 'شغل', fr: 'Forum de l’emploi jeudi dans le 14e : 300 offres, entrée libre', a: 'منتدى الشغل يوم الخميس في الدائرة 14: 300 عرض عمل، الدخول مجاني' },
     { c: 'Solidarité', ar: 'تضامن', fr: 'Collecte de couvertures toute la semaine dans le 3e : on compte sur vous', a: 'جمع البطانيات طوال الأسبوع في الدائرة 3: نعتمد عليكم' },
     { c: 'Agenda', ar: 'أجندة', fr: 'Nuit du chaâbi samedi à Belsunce, en direct sur la 98 FM', a: 'ليلة الشعبي يوم السبت في بلزونس، على المباشر عبر 98 إف إم' }
   ];
 
   root.GZ = {
-    D, I, P, t, L, esc, typo, $, $$, pad, nf, isAr, isZgh, toMin, hhmm, hms, clock, dur, initials, arrLabel,
+    D, I, P, t, L, esc, typo, $, $$, pad, nf, isAr, toMin, hhmm, hms, clock, dur, initials, arrLabel,
     S, SIM, nowAbs, secOfDay, minOfDay, setSimTime, simDate, dateLong, dateShort, dateTag, hijri, WD, MO, WD_AR, MO_AR,
     PRAYERS, PR, SALAT, pName, times, nextPrayer, currentPrayer, QIBLA,
     CH, chById, chStyle, chName, chShort, chTheme, showAt, liveShow, heardShow, progress, nextShow,

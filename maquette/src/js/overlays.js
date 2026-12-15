@@ -179,9 +179,6 @@
     page('communaute', t('Le carnet'), 'book', t('Communauté'), 'carnet');
     page('communaute', t('Agenda de Marseille'), 'calendar', t('Communauté'), 'agenda');
     page('podcasts', t('Podcasts & replays'), 'podcast');
-    page('marseille-maghreb', t('Marseille & Maghreb'), 'globe', t('Carte des 16 arrondissements'));
-    page('marseille-maghreb', t('Départs du port de Marseille'), 'ship', t('Marseille & Maghreb'), 'departs');
-    page('soutenir', t('Soutenir la radio'), 'heart', t('Dons, adhésion, bénévolat'));
     page('annonceurs', t('Annonceurs'), 'megaphone', t('Kit média et contact'));
     page('a-propos', t('À propos'), 'info', t('La radio, l’équipe, nous contacter'));
     CH.forEach((c) => items.push({ href: '#/chaine/' + c.id, title: chName(c), sub: t('Studio') + ' ' + c.studio + ' · ' + chTheme(c), icon: G.CH_ICON[c.id], c }));
@@ -278,7 +275,7 @@
   }
   function menuDrawer() {
     const items = [['', 'Accueil', 'home'], ['direct', 'Direct', 'radio'], ['programmes', 'Programmes', 'calendar'], ['podcasts', 'Podcasts', 'podcast'], ['priere', 'Prière', 'crescent'],
-      ['communaute', 'Communauté', 'users'], ['marseille-maghreb', 'Marseille & Maghreb', 'globe'], ['soutenir', 'Soutenir', 'heart'], ['annonceurs', 'Annonceurs', 'megaphone'], ['a-propos', 'À propos', 'info']];
+      ['communaute', 'Communauté', 'users'], ['annonceurs', 'Annonceurs', 'megaphone'], ['a-propos', 'À propos', 'info']];
     const r = G.route();
     return drawerShell(t('Menu'), '<div class="drawer-body mobile-menu"><nav aria-label="' + t('Navigation principale') + '">' +
       items.map((n) => '<a href="#/' + n[0] + '"' + (r === n[0] || (n[0] === 'direct' && r === 'chaine') ? ' aria-current="page"' : '') + '>' + ic(n[2]) + t(n[1]) + '</a>').join('') + '</nav>' +
@@ -307,11 +304,11 @@
 
   /* ======================= Panneau de démonstration ======================= */
   const DEMO_PAGES = [['', 'Accueil'], ['direct', 'Direct'], ['chaine/98fm', 'Chaîne 98 FM'], ['chaine/solidarite', 'Chaîne Solidarité'], ['chaine/musique', 'Chaîne Musique'], ['chaine/debats', 'Chaîne Débats'],
-    ['programmes', 'Programmes'], ['priere', 'Prière'], ['communaute', 'Communauté'], ['podcasts', 'Podcasts'], ['podcasts/p4', 'Épisode + transcription'], ['marseille-maghreb', 'Marseille & Maghreb'],
-    ['soutenir', 'Soutenir'], ['annonceurs', 'Annonceurs'], ['a-propos', 'À propos'], ['design-system', 'Design system']];
+    ['programmes', 'Programmes'], ['priere', 'Prière'], ['communaute', 'Communauté'], ['podcasts', 'Podcasts'], ['podcasts/p4', 'Épisode + transcription'],
+    ['annonceurs', 'Annonceurs'], ['a-propos', 'À propos'], ['design-system', 'Design system']];
   function demoPanel() {
-    const seasons = [['normal', 'Normal'], ['ramadan', 'Ramadan'], ['aid', 'Aïd'], ['yennayer', 'Yennayer'], ['match', 'Soir de match'], ['traversee', 'Traversée']];
-    const langs = [['fr', 'Français'], ['ar', 'العربية'], ['zgh', 'ⵣ Tamazight']];
+    const seasons = [['normal', 'Normal'], ['ramadan', 'Ramadan'], ['aid', 'Aïd'], ['yennayer', 'Yennayer'], ['match', 'Soir de match']];
+    const langs = [['fr', 'Français'], ['ar', 'العربية']];
     const presets = [['06:52', 'Avant Fajr'], ['13:34', 'Démo'], ['17:02', 'Avant Maghrib'], ['21:30', 'Soirée']];
     const sw = (act, on, label) => '<div class="dp-row">' + G.switchBtn(act, on, label) + '</div>';
     return '<div class="demo-panel" id="demo-panel" role="region" aria-label="Panneau de démonstration" lang="fr" dir="ltr">' +

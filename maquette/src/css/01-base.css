@@ -24,10 +24,9 @@
   --shadow-2: 0 2px 6px rgba(14, 27, 38, .06), 0 22px 46px -18px rgba(14, 27, 38, .28);
 
   --font-display: 'Fraunces', 'Noto Naskh Arabic', Georgia, 'Times New Roman', serif;
-  --font-text: 'Inter', 'Noto Sans Tifinagh', 'IBM Plex Sans Arabic', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-text: 'Inter', 'IBM Plex Sans Arabic', 'Segoe UI', system-ui, -apple-system, sans-serif;
   --font-ar: 'IBM Plex Sans Arabic', 'Inter', 'Segoe UI', sans-serif;
   --font-ar-display: 'Noto Naskh Arabic', 'IBM Plex Sans Arabic', serif;
-  --font-tif: 'Noto Sans Tifinagh', sans-serif;
   --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
   --title-axes: 'SOFT' 40, 'WONK' 0;
 
@@ -77,7 +76,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .xs { font-size: 12.5px; }
 .tnum { font-variant-numeric: tabular-nums; }
 .ar { font-family: var(--font-ar); }
-.tif { font-family: var(--font-tif); }
 .stack { display: grid; gap: 16px; }
 .row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .grow { flex: 1; min-width: 0; }

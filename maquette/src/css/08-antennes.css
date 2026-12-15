@@ -1,0 +1,121 @@
+/* ==========================================================================
+   Panneau « Choisissez votre antenne » : le motion design
+   - Chaque antenne a sa signature, une onde dans sa couleur qui court sur la partie déjà écoulée de l'émission,
+     jusqu'au point « maintenant » : 98 FM, une houle lente ; Solidarité, une respiration douce ;
+     Musique, des battements ; Débats, la parole (des syllabes et des silences).
+   - Au repos, les ondes sont basses ; au survol elles se réveillent ; l'antenne écoutée s'anime pleinement
+     (amplitude, écho, pulsation à son tempo, point « maintenant » qui bat).
+   - La surbrillance glisse d'une antenne à l'autre (fx.js) ; lecture devient pause avec une onde de choc.
+   - À l'arrivée : le panneau monte, les antennes arrivent l'une après l'autre, les barres se tracent,
+     les ondes s'allument, les compteurs défilent. Une seule fois par visite.
+   - Uniquement transform et opacity (carte graphique) ; rien ne bouge hors de l'écran ni en « mouvement réduit ».
+   ========================================================================== */
+.antennas { --ease-out: cubic-bezier(.22, 1, .36, 1); --ease-spring: cubic-bezier(.34, 1.56, .64, 1); }
+
+/* Signatures (tuiles SVG de 120 × 24, générées pour se raccorder sans couture) */
+[data-ant="98fm"] { --sig: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 24' preserveAspectRatio='none'%3E%3Cpath d='M0 11.2C2.5 10.3 5 9.4 7.5 8.7C10 8 12.5 7.5 15 7.1C17.5 6.7 20 6.5 22.5 6.4C25 6.3 27.5 6.3 30 6.4C32.5 6.5 35 6.7 37.5 6.9C40 7.2 42.5 7.5 45 7.9C47.5 8.3 50 8.7 52.5 9.3C55 9.8 57.5 10.5 60 11.2C62.5 11.9 65 12.8 67.5 13.6C70 14.4 72.5 15.4 75 16.1C77.5 16.9 80 17.7 82.5 18.2C85 18.7 87.5 19.1 90 19.2C92.5 19.3 95 19.1 97.5 18.8C100 18.4 102.5 17.7 105 16.9C107.5 16.2 110 15.1 112.5 14.2C115 13.2 117.5 12.1 120 11.2' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"); --sig-t: 12.5%; --sig-t2: 25%; --sig-d: 13s; --sig-b: 3.2s; }
+[data-ant="solidarite"] { --sig: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 24' preserveAspectRatio='none'%3E%3Cpath d='M0 10.2C2 9.3 4 8.4 6 7.6C8 6.9 10 6.3 12 5.9C14 5.5 16 5.3 18 5.3C20 5.4 22 5.7 24 6.1C26 6.5 28 7.1 30 7.8C32 8.4 34 9.2 36 9.9C38 10.6 40 11.3 42 11.8C44 12.4 46 12.8 48 13.1C50 13.5 52 13.6 54 13.7C56 13.9 58 13.8 60 13.8C62 13.8 64 13.7 66 13.7C68 13.7 70 13.6 72 13.8C74 13.9 76 14 78 14.3C80 14.5 82 14.9 84 15.2C86 15.6 88 16 90 16.2C92 16.5 94 16.8 96 16.8C98 16.9 100 16.8 102 16.6C104 16.3 106 15.8 108 15.2C110 14.6 112 13.8 114 13C116 12.1 118 11.1 120 10.2' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"); --sig-t: 12.5%; --sig-t2: 25%; --sig-d: 11s; --sig-b: 2.4s; }
+[data-ant="musique"] { --sig: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 24' preserveAspectRatio='none'%3E%3Cpath d='M0 12.0C0.8 10.2 1.7 7.7 2.5 6.5C3.3 5.4 4.2 4.9 5 5.2C5.8 5.5 6.7 7 7.5 8.1C8.3 9.3 9.2 11 10 12C10.8 13 11.7 13.7 12.5 14C13.3 14.3 14.2 14.1 15 14C15.8 13.8 16.7 13.4 17.5 13C18.3 12.7 19.2 12.3 20 12C20.8 11.7 21.7 11.4 22.5 11.2C23.3 11 24.2 10.9 25 10.9C25.8 10.9 26.7 11 27.5 11.2C28.3 11.4 29.2 11.7 30 12C30.8 12.3 31.7 12.6 32.5 12.8C33.3 13 34.2 13.1 35 13.1C35.8 13.1 36.7 13 37.5 12.8C38.3 12.6 39.2 12.3 40 12C40.8 11.7 41.7 11.3 42.5 11C43.3 10.6 44.2 10.2 45 10C45.8 9.9 46.7 9.7 47.5 10C48.3 10.3 49.2 11 50 12C50.8 13 51.7 14.7 52.5 15.9C53.3 17 54.2 18.5 55 18.8C55.8 19.1 56.7 18.6 57.5 17.5C58.3 16.3 59.2 13.8 60 12C60.8 10.2 61.7 7.7 62.5 6.5C63.3 5.4 64.2 4.9 65 5.2C65.8 5.5 66.7 7 67.5 8.1C68.3 9.3 69.2 11 70 12C70.8 13 71.7 13.7 72.5 14C73.3 14.3 74.2 14.1 75 14C75.8 13.8 76.7 13.4 77.5 13C78.3 12.7 79.2 12.3 80 12C80.8 11.7 81.7 11.4 82.5 11.2C83.3 11 84.2 10.9 85 10.9C85.8 10.9 86.7 11 87.5 11.2C88.3 11.4 89.2 11.7 90 12C90.8 12.3 91.7 12.6 92.5 12.8C93.3 13 94.2 13.1 95 13.1C95.8 13.1 96.7 13 97.5 12.8C98.3 12.6 99.2 12.3 100 12C100.8 11.7 101.7 11.3 102.5 11C103.3 10.6 104.2 10.2 105 10C105.8 9.9 106.7 9.7 107.5 10C108.3 10.3 109.2 11 110 12C110.8 13 111.7 14.7 112.5 15.9C113.3 17 114.2 18.5 115 18.8C115.8 19.1 116.7 18.6 117.5 17.5C118.3 16.3 119.2 13.8 120 12' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"); --sig-t: 16.666%; --sig-t2: 25%; --sig-d: 4.2s; --sig-b: .43s; }
+[data-ant="debats"] { --sig: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 24' preserveAspectRatio='none'%3E%3Cpath d='M0 11.5C0.6 11.3 1.1 11 1.7 10.9C2.2 10.7 2.8 10.5 3.3 10.6C3.9 10.7 4.4 11 5 11.5C5.6 12.1 6.1 13.1 6.7 14C7.2 14.8 7.8 16 8.3 16.5C8.9 16.9 9.4 17.2 10 16.7C10.6 16.1 11.1 14.6 11.7 13.2C12.2 11.8 12.8 9.4 13.3 8.1C13.9 6.8 14.4 5.5 15 5.3C15.6 5 16.1 5.8 16.7 6.8C17.2 7.7 17.8 9.7 18.3 11C18.9 12.3 19.4 13.8 20 14.5C20.6 15.2 21.1 15.3 21.7 15.2C22.2 15.1 22.8 14.4 23.3 13.9C23.9 13.4 24.4 12.7 25 12.3C25.6 11.9 26.1 11.5 26.7 11.3C27.2 11.1 27.8 11 28.3 10.9C28.9 10.9 29.4 10.8 30 10.9C30.6 11.1 31.1 11.3 31.7 11.7C32.2 12.1 32.8 12.8 33.3 13.4C33.9 14 34.4 14.9 35 15.2C35.6 15.5 36.1 15.6 36.7 15.2C37.2 14.7 37.8 13.6 38.3 12.7C38.9 11.9 39.4 10.6 40 9.9C40.6 9.3 41.1 9 41.7 9.1C42.2 9.1 42.8 9.8 43.3 10.2C43.9 10.7 44.4 11.3 45 11.7C45.6 12.1 46.1 12.4 46.7 12.6C47.2 12.8 47.8 12.8 48.3 12.9C48.9 12.9 49.4 12.9 50 12.8C50.6 12.7 51.1 12.6 51.7 12.2C52.2 11.9 52.8 11.4 53.3 10.9C53.9 10.4 54.4 9.5 55 9.2C55.6 8.9 56.1 8.5 56.7 8.8C57.2 9.1 57.8 10 58.3 11.1C58.9 12.2 59.4 14 60 15.2C60.6 16.3 61.1 17.6 61.7 17.8C62.2 18.1 62.8 17.6 63.3 16.8C63.9 16 64.4 14.2 65 13C65.6 11.8 66.1 10.3 66.7 9.6C67.2 8.9 67.8 8.7 68.3 8.8C68.9 8.9 69.4 9.6 70 10.1C70.6 10.6 71.1 11.3 71.7 11.7C72.2 12.1 72.8 12.5 73.3 12.7C73.9 12.9 74.4 12.9 75 12.9C75.6 13 76.1 12.9 76.7 12.8C77.2 12.7 77.8 12.5 78.3 12.2C78.9 11.9 79.4 11.5 80 11.1C80.6 10.8 81.1 10.2 81.7 10C82.2 9.7 82.8 9.5 83.3 9.7C83.9 10 84.4 10.5 85 11.3C85.6 12.1 86.1 13.5 86.7 14.5C87.2 15.5 87.8 16.8 88.3 17.2C88.9 17.6 89.4 17.7 90 17C90.6 16.3 91.1 14.7 91.7 13.2C92.2 11.7 92.8 9.4 93.3 8.1C93.9 6.8 94.4 5.5 95 5.2C95.6 5 96.1 5.7 96.7 6.6C97.2 7.5 97.8 9.5 98.3 10.9C98.9 12.3 99.4 14 100 14.9C100.6 15.8 101.1 16.2 101.7 16.2C102.2 16.2 102.8 15.4 103.3 14.8C103.9 14.2 104.4 13.1 105 12.5C105.6 11.8 106.1 11.2 106.7 10.9C107.2 10.6 107.8 10.6 108.3 10.6C108.9 10.7 109.4 10.9 110 11.1C110.6 11.4 111.1 11.7 111.7 11.9C112.2 12.1 112.8 12.2 113.3 12.3C113.9 12.5 114.4 12.5 115 12.5C115.6 12.5 116.1 12.5 116.7 12.4C117.2 12.4 117.8 12.3 118.3 12.1C118.9 12 119.4 11.8 120 11.5' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"); --sig-t: 25%; --sig-t2: 50%; --sig-d: 6.5s; --sig-b: 1.05s; }
+
+/* ---------- La surbrillance partagée (elle remplace le fond de la ligne active) ---------- */
+.ant-list { position: relative; }
+.ant { z-index: 1; }
+.ant-hl { position: absolute; left: 0; top: 0; z-index: 0; width: 0; height: 0; border-radius: 18px; background: var(--surface); box-shadow: var(--shadow-1); pointer-events: none; opacity: 0; transition: opacity .3s; }
+.ant-hl::before { content: ''; position: absolute; inset-block: 14px; inset-inline-start: 0; width: 3px; border-radius: 3px; background: var(--hl-c, var(--brand)); transition: background-color .45s; }
+.ant-list.has-hl .ant-hl { opacity: 1; }
+.ant-list.has-hl .ant.is-active { background: transparent; box-shadow: none; }
+.ant-list.has-hl .ant.is-active::before { opacity: 0; }
+.ant-list.has-hl .ant:not(.is-active):hover { background: color-mix(in srgb, var(--surface) 55%, transparent); box-shadow: none; }
+
+/* ---------- Lecture ↔ pause : les deux icônes se relaient en tournant, l'onde de choc part du bouton ---------- */
+.ant .ant-play { transition: background-color .25s, color .25s, box-shadow .25s; }
+/* (le bouton lui-même ne bouge pas : sa zone cliquable couvre toute la ligne) */
+.pp { position: relative; display: grid; place-items: center; width: 100%; height: 100%; transition: scale .35s var(--ease-spring); }
+.ant:hover .pp { scale: 1.1; }
+.ant .ant-play:active .pp { scale: .9; }
+.pp > .ic { grid-area: 1 / 1; transition: transform .45s var(--ease-spring), opacity .2s; }
+.pp .ic-pause { opacity: 0; transform: scale(.3) rotate(-90deg); }
+.ant-play.is-on .pp .ic-play { opacity: 0; transform: scale(.3) rotate(90deg); }
+.ant-play.is-on .pp .ic-pause { opacity: 1; transform: none; }
+.pp-ring { position: absolute; inset: -1px; border-radius: 50%; border: 2px solid var(--c, var(--brand)); opacity: 0; pointer-events: none; }
+
+/* ---------- L'onde de chaque antenne, sur la partie écoulée de l'émission ----------
+   .ant-sig se réduit à la part écoulée (scaleX(--p)) ; .ant-sig-in annule cette réduction pour que l'onde ne soit pas écrasée.
+   --p est mis à jour toutes les 10 s, sans transition : l'avancée (un demi-pixel) est invisible et ne coûte presque rien. */
+.ant-track { position: relative; flex: 1; container-type: inline-size; }
+.ant-track .progress { height: 3px; }
+.ant-track .progress i { transform: scaleX(var(--p, 0)); opacity: .28; transition: none; }
+.ant-sig { position: absolute; inset-inline: 0; top: 50%; height: 20px; margin-top: -10px; overflow: hidden; pointer-events: none; transform: scaleX(var(--p, 0)); transform-origin: left center; }
+.ant-sig-in { position: absolute; inset: 0; transform: scaleX(calc(1 / max(var(--p, 0), .01))); transform-origin: left center; scale: 1 .4; opacity: .72; transition: scale .7s var(--ease-spring), opacity .4s; }
+.ant-sig:dir(rtl), .ant-sig-in:dir(rtl) { transform-origin: right center; }
+.ant-sig i { position: absolute; top: 0; bottom: 0; left: 0; width: 200%; background: var(--c);
+  -webkit-mask: var(--sig) repeat-x 0 50% / var(--sig-t) 100%; mask: var(--sig) repeat-x 0 50% / var(--sig-t) 100%; }
+.ant-sig i:dir(rtl) { left: auto; right: 0; }
+.ant-sig i:first-child { animation: sig-flow var(--sig-d) linear var(--ant-t, 0s) infinite; }
+.ant-sig i:first-child:dir(rtl) { animation-name: sig-flow-rtl; }
+/* L'écho, plus long et à contre-courant : seulement sur l'antenne écoutée */
+.ant-sig i + i { opacity: 0; -webkit-mask-size: var(--sig-t2) 100%; mask-size: var(--sig-t2) 100%; transition: opacity .5s; }
+.is-on .ant-sig i + i { animation: sig-flow calc(var(--sig-d) * 1.7) linear var(--ant-t, 0s) infinite reverse; }
+.is-on .ant-sig i + i:dir(rtl) { animation-name: sig-flow-rtl; }
+@keyframes sig-flow { to { translate: -50% 0; } }
+@keyframes sig-flow-rtl { to { translate: 50% 0; } }
+@keyframes sig-beat { from { scale: 1 .74; } to { scale: 1 1; } }
+.ant:hover .ant-sig-in, .ant:focus-within .ant-sig-in { scale: 1 .7; opacity: .9; }
+.is-on .ant-sig-in, .is-on:hover .ant-sig-in { scale: 1 1; opacity: 1; }
+.is-on .ant-sig i + i { opacity: .32; }
+.is-on .ant-sig i:first-child { animation: sig-flow var(--sig-d) linear var(--ant-t, 0s) infinite, sig-beat var(--sig-b) ease-in-out var(--ant-t, 0s) infinite alternate; }
+.is-on .ant-sig i:first-child:dir(rtl) { animation-name: sig-flow-rtl, sig-beat; }
+
+/* Le point « maintenant », au bout de l'onde ; il bat quand on écoute l'antenne.
+   (boîte de largeur nulle déplacée de --p × la largeur de la piste, en unités de conteneur : rien ne déborde de la page) */
+.ant-now { position: absolute; top: 0; bottom: 0; inset-inline-start: 0; width: 0; pointer-events: none; transform: translateX(calc(var(--p, 0) * 100cqi)); }
+.ant-now:dir(rtl) { transform: translateX(calc(var(--p, 0) * -100cqi)); }
+.ant-now::before, .ant-now::after { content: ''; position: absolute; top: 50%; inset-inline-start: -4px; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: var(--c); }
+.ant-now::before { box-shadow: 0 0 0 2px var(--surface); }
+.ant-now::after { opacity: 0; }
+.is-on .ant-now::after { animation: now-pulse 1.8s ease-out infinite; }
+@keyframes now-pulse { from { opacity: .55; transform: scale(1); } to { opacity: 0; transform: scale(3.2); } }
+
+/* « En direct » ↔ « En écoute » : un fondu croisé, sans saut de mise en page */
+.ant-state { display: grid; justify-items: end; }
+.ant-state > * { grid-area: 1 / 1; transition: opacity .3s, translate .45s var(--ease-out), visibility 0s; }
+.ant.is-on .st-live, .ant:not(.is-on) .st-on { opacity: 0; translate: 0 6px; visibility: hidden; transition: opacity .2s, translate .3s, visibility 0s .3s; }
+/* Rien ne s'anime (même en pause) dans ce qui est caché : sinon le navigateur recalcule la page à chaque image */
+.ant:not(.is-on) .st-on .eq i, .ant.is-on .st-live .badge-live::before { animation: none; }
+.ant-side b, .antennas-total b { display: inline-block; }
+
+/* Thème sombre : les couleurs claires des antennes */
+[data-theme=dark] .ant-sig i, [data-theme=dark] .ant-now::before, [data-theme=dark] .ant-now::after { background: var(--c-light); }
+[data-theme=dark] .ant-track .progress i { background: var(--c-light); }
+
+/* ---------- Entrée en scène (une fois par visite) ---------- */
+@keyframes ant-panel { from { opacity: 0; translate: 0 26px; scale: .985; } }
+@keyframes ant-rise { from { opacity: 0; translate: 0 14px; } }
+@keyframes ant-draw { from { scale: 0 1; } }
+@keyframes ant-sig-on { from { opacity: 0; scale: 1 0; } }
+@keyframes ant-dot { from { opacity: 0; scale: 0; } }
+.antennas.is-intro { animation: ant-panel .8s var(--ease-out) backwards; }
+.antennas.is-intro .antennas-head { animation: ant-rise .6s var(--ease-out) .1s backwards; }
+.antennas.is-intro .ant, .antennas.is-intro .ant-hl { animation: ant-rise .7s var(--ease-out) calc(.16s + var(--i, 0) * 85ms) backwards; }
+.antennas.is-intro .ant-track .progress i { animation: ant-draw 1.1s var(--ease-out) calc(.34s + var(--i, 0) * 85ms) backwards; }
+.antennas.is-intro .ant-sig { animation: ant-sig-on .9s var(--ease-spring) calc(.7s + var(--i, 0) * 85ms) backwards; }
+.antennas.is-intro .ant-now::before { animation: ant-dot .5s var(--ease-spring) calc(1s + var(--i, 0) * 85ms) backwards; }
+.antennas.is-intro .antennas-foot { animation: ant-rise .6s var(--ease-out) .6s backwards; }
+
+/* ---------- Sobriété ---------- */
+.antennas.is-off .ant-sig i, .antennas.is-off .ant-now::after, .antennas.is-off .eq i,
+.antennas.is-off .badge-live::before, .antennas.is-off .live-dot::after { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .ant-sig i, .ant-now::after { animation: none !important; }
+  .ant:hover .pp { scale: none; }
+}
+body.no-motion .ant:hover .pp { scale: none; }
+
+/* ---------- Design system : les 4 signatures ---------- */
+.ds-sigs { display: grid; gap: 14px; }
+.ds-sig { display: grid; grid-template-columns: 290px minmax(0, 1fr); align-items: center; gap: 16px; }
+@media (max-width: 999px) { .ds-sig { grid-template-columns: 240px minmax(0, 1fr); } }
+.ds-sig .ant-track { height: 22px; display: flex; align-items: center; }
+.ds-sig .progress { flex: 1; }
+@media (max-width: 699px) { .ds-sig { grid-template-columns: 1fr; gap: 6px; } }

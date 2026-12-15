@@ -149,8 +149,6 @@
     return '<svg class="big-crescent" viewBox="0 0 120 120" aria-hidden="true" fill="currentColor"><path d="M78 12A50 50 0 1 0 108 92 41 41 0 0 1 78 12Z"/>' +
       '<path d="m96 30 2.4 5.6 5.6 2.4-5.6 2.4L96 46l-2.4-5.6L88 38l5.6-2.4Z"/></svg>';
   }
-  /* Le yaz (ⵣ), symbole amazigh, rendu avec la police Noto Sans Tifinagh */
-  function yaz() { return '<span class="yaz" lang="zgh" aria-hidden="true">ⵣ</span>'; }
 
-  root.GZIcons = { ic: ic, logoMark: logoMark, compass: compass, bigCrescent: bigCrescent, yaz: yaz };
+  root.GZIcons = { ic: ic, logoMark: logoMark, compass: compass, bigCrescent: bigCrescent };
 })(typeof window !== 'undefined' ? window : globalThis);

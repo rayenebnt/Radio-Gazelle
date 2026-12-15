@@ -17,15 +17,13 @@
     priere: () => G.priere(),
     communaute: () => G.communaute(),
     podcasts: (a) => (a ? G.episode(a) : G.podcasts()),
-    'marseille-maghreb': () => G.maghreb(),
-    soutenir: () => G.soutenir(),
     annonceurs: () => G.annonceurs(),
     'a-propos': () => G.apropos(),
     'design-system': () => G.designSystem()
   };
   const TRANSLATED = { '': 1, direct: 1 };
   const TITLES = { direct: 'Direct', programmes: 'Programmes', priere: 'Horaires de prière', communaute: 'Communauté', podcasts: 'Podcasts',
-    'marseille-maghreb': 'Marseille & Maghreb', soutenir: 'Soutenir', annonceurs: 'Annonceurs', 'a-propos': 'À propos', 'design-system': 'Design system' };
+    annonceurs: 'Annonceurs', 'a-propos': 'À propos', 'design-system': 'Design system' };
   function parseHash() {
     const parts = location.hash.replace(/^#\/?/, '').split('/');
     const r = ROUTES[parts[0]] ? parts[0] : '';
@@ -87,7 +85,7 @@
     G.I.setLang(S.lang);
     applyRoot();
     renderShell();
-    renderMain();
+    if (!opts.skipMain) renderMain();
     if (S.fpOpen) renderFp();
     if (DR.name) renderDrawer();
     if (M.name && M.name !== 'adhan') renderModal();
@@ -164,13 +162,13 @@
     poll: (k) => POLLS[k](), wall: () => G.wall(S.dedicaces),
     chlive: (id) => G.chLive(chById(id)), frise: (id) => G.frise(chById(id)),
     memoire: () => G.memoire(), questions: () => G.debateQuestions(), aidcard: () => G.aidCard(), khatma: () => G.khatmaCard(),
-    homepod: () => G.podcastSection(), agenda: () => G.agendaSection(), donhome: () => G.donHome(), assos: () => G.assosBlock(),
+    homepod: () => G.podcastSection(), agenda: () => G.agendaSection(), assos: () => G.assosBlock(),
     pg: () => G.pgDesktop(), pgm: () => G.pgMobile(),
     pthero: () => '<ol class="pt-list" data-block="pthero" aria-label="Horaires du jour">' + G.ptItems() + '</ol>',
     perprayer: () => '<div class="per-prayer mt-8" data-block="perprayer">' + G.perPrayer() + '</div>',
-    arrmap: () => G.arrMap(), arrpanel: () => G.arrPanel(), vocal: () => G.vocalStudio(), comagenda: () => G.comAgenda(),
+    vocal: () => G.vocalStudio(), comagenda: () => G.comAgenda(),
     quiz: () => '<div class="quiz-opts" data-block="quiz">' + G.quizOpts() + '</div>',
-    podgrid: () => G.podResults(), don: () => G.donCard(),
+    podgrid: () => G.podResults(),
     epplayer: (id) => G.episodeBody(pod(id)),
     chapters: (id) => '<div class="chapters" data-block="chapters" data-arg="' + id + '">' + G.chaptersHtml(pod(id)) + '</div>',
     transcript: (id) => G.transcriptHtml(pod(id)),
@@ -350,7 +348,7 @@
     set('s-header', G.header());
     refresh('regie');
     refresh('chlive');
-    refresh('antennas');
+    G.antSync();
     if (S.fpOpen) {
       const fp = $('.fp');
       if (chChanged && fp) {
@@ -652,7 +650,7 @@
       if (l === S.lang) return;
       S.lang = l;
       renderAll({ keepScroll: true });
-      announce(l === 'ar' ? 'العربية' : l === 'zgh' ? 'Tamazight' : 'Français');
+      announce(l === 'ar' ? 'العربية' : 'Français');
     },
     season: (el) => {
       S.season = el.dataset.v;
@@ -666,7 +664,7 @@
     'facile-ch': (el) => { const changed = el.dataset.ch !== S.ch; S.ch = el.dataset.ch; S.shift = 0; S.playing = true; pauseEpisode(); syncPlayer(changed); announce(t('Lecture') + ' : ' + chName(chById(S.ch))); },
     'facile-vol': (el) => { S.volume = Math.max(0, Math.min(100, S.volume + +el.dataset.v)); S.muted = false; syncVolume(); announce(t('Volume') + ' ' + S.volume + ' %'); },
     'theme-toggle': () => { S.theme = S.theme === 'dark' ? 'light' : 'dark'; applyRoot(); renderDemo(); },
-    'motion-toggle': () => { S.noMotion = !S.noMotion; applyRoot(); renderDemo(); if (G.FX) G.FX.wake(); },
+    'motion-toggle': () => { S.noMotion = !S.noMotion; applyRoot(); renderDemo(); },
     'demo-toggle': () => { S.demoOpen = !S.demoOpen; renderDemo(); const f = S.demoOpen ? $('.demo-panel button') : $('.demo-fab'); if (f) f.focus(); },
     /* Simulations */
     'sim-adhan': () => {
@@ -777,14 +775,7 @@
       $$('[data-action="aid-formula"]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.i === el.dataset.i));
       refresh('aidcard');
     },
-    'don-freq': (el) => { S.don.freq = el.dataset.v; refresh('donhome'); refresh('don'); },
-    'don-amount': (el) => { S.don.amount = el.dataset.v === 'other' ? 'other' : +el.dataset.v; refresh('donhome'); refresh('don'); },
-    'don-submit': (el) => {
-      const v = S.don.amount === 'other' ? (S.don.other || 30) : S.don.amount, fr = !!el.closest('[data-fr-only]') || !isAr();
-      toast(fr ? 'Merci pour votre don de ' + v + ' €' + (S.don.freq === 'month' ? ' par mois' : '') + ' ! (paiement simulé)' : t('شكرًا على تبرعكم!') + ' ' + v + ' €', 'heart');
-    },
     'chip-toggle': (el) => el.setAttribute('aria-pressed', el.getAttribute('aria-pressed') !== 'true'),
-    arr: (el) => { S.arr = +el.dataset.n; refresh('arrmap'); refresh('arrpanel'); },
     'com-type': (el) => { S.comType = el.dataset.v; refresh('comagenda'); },
     'com-free': () => { S.comFree = !S.comFree; refresh('comagenda'); },
     'pg-day': (el) => {
@@ -894,7 +885,6 @@
     volume: (el) => { S.volume = +el.value; S.muted = S.volume === 0; el.style.setProperty('--val', el.value + '%'); applyRoot(); },
     'aid-name': (el) => { S.aid.name = el.value; refresh('aidcard'); },
     'com-arr': (el) => { S.comArr = el.value; refresh('comagenda'); },
-    'don-other': (el) => { S.don.other = Math.max(1, Math.round(+el.value) || 1); $$('[data-don-recap]').forEach((r) => { r.innerHTML = G.donRecap(); }); },
     method: (el) => { S.method = el.value; renderAll({ keepScroll: true }); toast('Méthode de calcul : ' + G.P.METHODS[S.method].label, 'sliders'); },
     voice: (el) => { S.adhanVoice = +el.value; toast('Voix ' + el.value + ' choisie pour l’adhan', 'volume'); },
     'rec-consent': (el) => { if (S.rec) { S.rec.consent = el.checked; refresh('vocal'); } },
@@ -1098,15 +1088,19 @@
     });
     /* Barres de progression : « transform » (carte graphique), jamais « width », pour ne pas recalculer la page chaque seconde */
     $$('[data-progress]').forEach((el) => { el.style.transform = 'scaleX(' + (progress(liveShow(el.dataset.progress), m) / 100).toFixed(4) + ')'; });
+    /* Ondes des antennes : la part écoulée n'avance que d'un demi-pixel toutes les 10 s, inutile de recalculer chaque seconde */
+    if (tickN % 10 === 0) $$('[data-sig]').forEach((el) => { el.style.setProperty('--p', (progress(liveShow(el.dataset.sig), m) / 100).toFixed(4)); });
     $$('[data-wave]').forEach((el) => {
       const id = el.dataset.wave, on = Math.round(progress(heardShow(id), m - (id === S.ch ? S.shift / 60 : 0)) / 100 * el.children.length);
       Array.prototype.forEach.call(el.children, (b, i) => { if (b.classList.contains('on') !== i < on) b.classList.toggle('on', i < on); });
     });
     $$('[data-now-line]').forEach((el) => { el.style.left = ((m - 360) / 60 * (+el.dataset.scale || 150)) + 'px'; el.dataset.label = hm; });
     if (tickN % 3 === 0) {
+      const before = Object.assign({}, S.listeners), total0 = G.totalListeners();
       CH.forEach((c) => { S.listeners[c.id] = Math.max(80, S.listeners[c.id] + Math.round((Math.random() - 0.42) * 9)); });
-      $$('[data-listeners]').forEach((el) => { el.textContent = nf(S.listeners[el.dataset.listeners]); });
-      $$('[data-total]').forEach((el) => { el.textContent = nf(G.totalListeners()); });
+      /* Les chiffres glissent d'un cran vers le haut (ou le bas) quand ils changent */
+      $$('[data-listeners]').forEach((el) => { const id = el.dataset.listeners, v = nf(S.listeners[id]); if (el.textContent !== v) { el.textContent = v; if (G.FX) G.FX.roll(el, S.listeners[id] > before[id]); } });
+      $$('[data-total]').forEach((el) => { const n = G.totalListeners(), v = nf(n); if (el.textContent !== v) { el.textContent = v; if (G.FX) G.FX.roll(el, n > total0); } });
     }
     if (S.season === 'ramadan') refresh('ramcounters');
     if (S.sleepEnd) {
@@ -1179,8 +1173,8 @@
   /* ======================= Démarrage ======================= */
   function readParams() {
     const q = new URLSearchParams(location.search);
-    if (['fr', 'ar', 'zgh'].indexOf(q.get('lang')) >= 0) S.lang = q.get('lang');
-    if (['normal', 'ramadan', 'aid', 'yennayer', 'match', 'traversee'].indexOf(q.get('season')) >= 0) S.season = q.get('season');
+    if (['fr', 'ar'].indexOf(q.get('lang')) >= 0) S.lang = q.get('lang');
+    if (['normal', 'ramadan', 'aid', 'yennayer', 'match'].indexOf(q.get('season')) >= 0) S.season = q.get('season');
     if (q.get('theme') === 'dark' || q.get('theme') === 'light') S.theme = q.get('theme');
     if (q.get('facile') === '1') S.facile = true;
     if (q.get('demo') === '1') S.demoOpen = true;
@@ -1191,7 +1185,7 @@
   function init() {
     readParams();
     lastSec = secOfDay(); lastMin = Math.floor(minOfDay()); lastDay = simDate().d; lastShowKey = showKey();
-    renderAll();
+    renderAll({ skipMain: true });   /* la page elle-même est dessinée une seule fois, par onRoute */
     onRoute();
     initZone();
     document.addEventListener('click', onClick);

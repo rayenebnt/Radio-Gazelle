@@ -1,7 +1,7 @@
 /* Pages : accueil, direct, pages chaînes (gabarit + modules signature). */
 (function (G) {
   'use strict';
-  const { D, t, L, esc, nf, isAr, isZgh, hhmm, dur, initials, arrLabel, S, times, nextPrayer, CH, chById, chStyle, chName, chShort,
+  const { D, t, L, esc, nf, isAr, hhmm, dur, initials, arrLabel, S, times, nextPrayer, CH, chById, chStyle, chName, chShort,
     chTheme, liveShow, nextShow, progress, showTitle, showDesc, hostLine, isMusicHost, toMin, minOfDay, IC, ic } = G;
 
   /* ---------- Bandeaux de saison (sous le fil) ---------- */
@@ -15,7 +15,7 @@
     }
     if (s === 'yennayer') {
       return '<div class="season-banner banner-yennayer"><div class="container">' +
-        '<p class="yz-title">' + IC.yaz() + (isAr() ? ' سنة أمازيغية سعيدة — ' : ' Aseggas ameggaz — ') + '<span class="tif" lang="zgh">ⴰⵙⴳⴳⴰⵙ ⴰⵎⴳⴳⴰⵣ</span>' + (isAr() ? ' — يناير 2977' : ' — Yennayer 2977') + '</p>' +
+        '<p class="yz-title">' + (isAr() ? 'يناير 2977' : 'Yennayer 2977') + '</p>' +
         '<p>' + t('Bonne année amazighe ! Fête de Yennayer le 12 janvier, salle des fêtes du 2e.') + '</p></div></div>';
     }
     if (s === 'match') {
@@ -24,13 +24,6 @@
         '<p><b>' + t('Soir de match') + '</b> · ' + t('Spéciale Virage Gazelle sur Gazelle Musique') + '</p>' +
         '<div class="supporters" aria-label="' + t('Mur des supporters') + '"><span>Yanis (13e) : Allez l’OM !</span><span>Samir (Oran) : On regarde depuis le Maghreb 🇩🇿</span><span>Nora (15e) : Quel but !</span><span>Karim : Droit au but !</span></div>' +
         '<button class="btn btn-sm btn-light" data-action="play" data-ch="musique">' + ic('play', 'ic-play') + t('Écouter') + '</button></div></div>';
-    }
-    if (s === 'traversee') {
-      const f = D.FERRIES.slice(0, 3);
-      return '<div class="season-banner banner-traversee"><div class="container">' +
-        '<p><b>' + ic('ship') + ' ' + t('Saison des traversées') + '</b> · ' + t('Départs du port de Marseille') + '</p>' +
-        '<div class="trav-next">' + f.map((x) => '<span><time>' + x.h + '</time>' + esc(isAr() ? x.ar : x.d) + ' · ' + esc(L(x, 's')) + '</span>').join('') + '</div>' +
-        '<a class="btn btn-sm btn-light" href="#/marseille-maghreb" data-anchor="departs">' + t('Tous les départs') + '</a></div></div>';
     }
     return '';
   }
@@ -44,11 +37,6 @@
       '<p class="hero-lead">' + t('Culture, solidarité, musique et débats : quatre directs en même temps, depuis nos studios de Marseille.') + '</p>' +
       '<p class="hero-links"><a class="link-more" href="#/programmes">' + t('Programmes du jour') + ' ' + ic('arrowRight') + '</a></p></div>' +
       antennas() + '</div></section>';
-  }
-  function zghHello() {
-    if (!isZgh()) return '';
-    return '<div class="zgh-hello" lang="zgh"><div class="container"><b>Azul</b><span class="tif">ⴰⵣⵓⵍ</span>' + IC.yaz() +
-      '<span lang="fr">Bienvenue sur Radio Gazelle. La traduction complète en tamazight arrive bientôt.</span></div></div>';
   }
   function newsSection() {
     const n = D.NEWS;
@@ -101,38 +89,13 @@
       (list.length ? '<div class="events">' + list.map(G.eventCard).join('') + '</div>' : '<p class="empty">' + t('Aucun événement dans ce quartier cette semaine.') + '</p>') +
       '</div></section>';
   }
-  function maghrebSection() {
-    const cities = D.LISTENER_CITIES.map((c) => Object.assign({}, c, { label: isAr() ? c.ar : c.c }));
-    const weatherIcon = { sun: 'sun', 'cloud-sun': 'cloudSun', cloud: 'cloud', wind: 'wind' };
-    const shown = D.MAGHREB.filter((b) => ['Alger', 'Oran', 'Constantine', 'Tunis', 'Casablanca', 'Oujda'].indexOf(b.c) >= 0);
-    return '<section class="section" aria-labelledby="s-maghreb"><div class="container">' +
-      G.sectionHead('', t('De Marseille au Maghreb'), '<span id="s-maghreb">' + t('La Méditerranée nous sépare, la radio nous relie.') + '</span>', '', '<a class="link-more" href="#/marseille-maghreb">' + t('Marseille & Maghreb') + ' ' + ic('arrowRight') + '</a>') +
-      '<div class="mag-card"><div class="mag-map"><h3>' + t('On vous écoute depuis…') + '</h3><p class="muted small">' + t('Auditeurs connectés en ce moment (simulation)') + '</p>' +
-      '<div class="globe" data-fx="globe"><canvas role="img" aria-label="' + esc(t('Globe des auditeurs') + ' : ' + cities.map((c) => c.label + ' ' + nf(c.n)).join(', ')) + '"></canvas></div>' +
-      '<p class="globe-hint">' + ic('globe') + t('Faites tourner le globe') + '</p>' +
-      '<div class="far-list">' + D.LISTENER_FAR.map((f) => '<span>' + ic('pin') + esc(isAr() ? f.ar : f.c) + ' <b>' + f.n + '</b></span>').join('') + '<span>' + t('et 23 autres pays') + '</span></div></div>' +
-      '<div class="mag-side"><div><h3>' + ic('clock') + t('Heure et météo au Maghreb') + '</h3><div class="city-list">' +
-      shown.map((b) => '<div class="city"><span><b>' + esc(isAr() ? b.ar : b.c) + '</b><small data-clock-hm>' + hhmm(minOfDay()) + '</small></span><span class="temp">' + ic(weatherIcon[b.w]) + b.temp + ' °C</span></div>').join('') +
-      '</div><p class="mag-note mt-8">' + t('même heure qu’à Marseille') + '</p></div>' +
-      '<div><h3>' + ic('euro') + t('Taux de change officiels') + '</h3><div class="rates">' +
-      D.RATES.map((r) => '<div class="rate"><span><span class="code">' + r.code + '</span>' + esc(isAr() ? r.ar : r.label) + '</span><b>' + r.v + '</b></div>').join('') +
-      '</div><p class="mag-note mt-8">1 € = … · ' + t('Taux fictifs pour la maquette') + '</p></div></div></div></div></section>';
-  }
-  function donHome() {
-    const am = [5, 10, 20, 50];
-    return '<div class="support-card" data-block="donhome"><p class="eyebrow">' + t('Soutenir') + '</p><h2 class="h2" id="s-don">' + t('Soutenir la radio') + '</h2><p class="lead">' + t('Votre don fait vivre une radio libre, locale et solidaire.') + '</p>' +
-      '<div class="segmented mt-16" role="group" aria-label="' + t('Fréquence du don') + '"><button data-action="don-freq" data-v="once" aria-pressed="' + (S.don.freq === 'once') + '">' + t('Ponctuel') + '</button><button data-action="don-freq" data-v="month" aria-pressed="' + (S.don.freq === 'month') + '">' + t('Mensuel') + '</button></div>' +
-      '<div class="amounts">' + am.map((a) => '<button class="amount" data-action="don-amount" data-v="' + a + '" aria-pressed="' + (S.don.amount === a) + '">' + a + ' €</button>').join('') +
-      '<button class="amount" data-action="don-amount" data-v="other" aria-pressed="' + (S.don.amount === 'other') + '" style="font-size:15px">' + t('Autre') + '</button></div>' +
-      '<div class="row mt-16"><button class="btn btn-primary btn-lg" data-action="don-submit">' + ic('heart') + t('Je donne') + '</button><a class="btn btn-ghost btn-lg" href="#/soutenir">' + t('Devenir membre') + '</a></div></div>';
-  }
-  function supportSection() {
-    return '<section class="section" aria-labelledby="s-don"><div class="container"><div class="support-grid">' + donHome() +
-      '<div class="partner-card"><p class="eyebrow">' + t('Annonceurs') + '</p><h2 class="h2">' + t('Devenir partenaire / annonceur') + '</h2>' +
-      '<p class="lead">' + t('Touchez toute la communauté maghrébine de Marseille.') + '</p><div class="stats">' +
-      '<div class="stat"><b>XX XXX</b><span>' + t('auditeurs par semaine') + '</span><em>' + t('chiffres à fournir') + '</em></div>' +
-      '<div class="stat"><b>XX XXX</b><span>' + t('auditeurs en ligne / mois') + '</span><em>' + t('chiffres à fournir') + '</em></div></div>' +
-      '<div class="row"><a class="btn btn-light" href="#/annonceurs">' + ic('download') + t('Kit média') + '</a><a class="btn btn-outline-light" href="#/annonceurs" data-anchor="contact-pub">' + t('Nous contacter') + '</a></div></div></div></div></section>';
+  function partnerSection() {
+    return '<section class="section" aria-labelledby="s-pub"><div class="container"><div class="partner-card">' +
+      '<div class="partner-text"><p class="eyebrow">' + t('Annonceurs') + '</p><h2 class="h2" id="s-pub">' + t('Devenir partenaire / annonceur') + '</h2>' +
+      '<p class="lead">' + t('Touchez toute la communauté maghrébine de Marseille.') + '</p>' +
+      '<div class="row"><a class="btn btn-light" href="#/annonceurs">' + ic('download') + t('Kit média') + '</a><a class="btn btn-outline-light" href="#/annonceurs" data-anchor="contact-pub">' + t('Nous contacter') + '</a></div></div>' +
+      '<div class="stats"><div class="stat"><b>XX XXX</b><span>' + t('auditeurs par semaine') + '</span><em>' + t('chiffres à fournir') + '</em></div>' +
+      '<div class="stat"><b>XX XXX</b><span>' + t('auditeurs en ligne / mois') + '</span><em>' + t('chiffres à fournir') + '</em></div></div></div></div></section>';
   }
 
   /* Blocs de saison sur l'accueil */
@@ -154,8 +117,7 @@
       '<div class="ram-card"><h3>' + ic('radio') + t('Grille spéciale Ramadan') + '</h3><ul class="ram-rows">' + D.GRILLE_RAMADAN.map((g) => '<li><span>' + esc(L(g, 't')) + '</span><time>' + esc(g.h) + '</time></li>').join('') + '</ul></div>' +
       '<div class="ram-card"><h3>' + ic('utensils') + t('La recette du ftour') + '</h3><p><b>' + t('Chorba frik') + '</b> · ' + t('la soupe de blé vert concassé, agneau, tomate et coriandre.') + '</p>' +
       '<p class="small">' + t('Demain : bourek à la viande. Puis harira et msemen.') + '</p><button class="btn btn-gold btn-sm" data-action="toast" data-msg="' + esc(t('Recette complète : à fournir par la radio')) + '">' + t('Voir la recette') + '</button></div>' +
-      '<div class="ram-card"><h3>' + ic('handHeart') + t('Iftars solidaires') + '</h3><ul class="ram-rows">' + D.IFTARS.map((x) => '<li><span>' + esc(L(x, 'n')) + ' (' + esc(arrLabel(x.arr)) + ')</span><time>' + esc(L(x, 'h').split(' · ')[1]) + '</time></li>').join('') + '</ul>' +
-      '<a class="btn btn-gold btn-sm" href="#/marseille-maghreb" data-anchor="carte">' + ic('map') + t('Voir sur la carte') + '</a></div>' +
+      '<div class="ram-card"><h3>' + ic('handHeart') + t('Iftars solidaires') + '</h3><ul class="ram-rows">' + D.IFTARS.map((x) => '<li><span>' + esc(L(x, 'n')) + ' (' + esc(arrLabel(x.arr)) + ')</span><time>' + esc(L(x, 'h').split(' · ')[1]) + '</time></li>').join('') + '</ul></div>' +
       '<div class="ram-card"><h3>' + ic('euro') + t('Zakat al-Fitr') + '</h3><p>' + t('Montant 2027 : [annoncé par les instances religieuses]') + '</p><p class="small">' + t('Associations partenaires : Solidarité Nord, Réussir Ensemble, Femmes d’ici et d’ailleurs.') + '</p>' +
       '<button class="btn btn-gold btn-sm" data-action="toast" data-msg="' + esc(t('Paiement simulé dans la maquette')) + '">' + t('Verser ma zakat') + '</button></div>' +
       khatmaCard() +
@@ -175,18 +137,6 @@
       '<div class="row"><button class="btn btn-wa" data-action="toast" data-msg="' + esc(t('Carte prête à partager sur WhatsApp (simulation)')) + '">' + ic('whatsapp') + t('Partager sur WhatsApp') + '</button><button class="btn btn-ghost" data-action="toast" data-msg="' + esc(t('Image téléchargée (simulation)')) + '">' + ic('download') + t('Télécharger') + '</button></div></div></div>' +
       '<div>' + aidCard() + '</div></div></div></section>';
   }
-  function departuresBoard(compact) {
-    const rows = compact ? D.FERRIES.slice(0, 4) : D.FERRIES;
-    return '<div class="departures" id="departs"><div class="dep-head"><p class="dep-title">' + ic('ship') + t('Départs du port de Marseille') + '</p><span class="dep-clock tnum" data-clock>' + G.clock(G.secOfDay()) + '</span></div>' +
-      '<div class="dep-scroll"><table class="dep-table"><thead><tr><th>' + t('Heure') + '</th><th>' + t('Destination') + '</th><th class="dep-q">' + t('Quai') + '</th><th>' + t('Statut') + '</th></tr></thead><tbody>' +
-      rows.map((f) => '<tr><td class="dep-h">' + esc(f.h) + '</td><td><span class="dep-dest"><b>' + esc(f.d) + '</b><small lang="ar">' + f.ar + '</small></span></td><td class="dep-q">' + esc(f.q) + '</td><td><span class="dep-status ' + f.k + '">' + esc(L(f, 's')) + '</span></td></tr>').join('') +
-      '</tbody></table></div></div>';
-  }
-  function traverseeHome() {
-    return '<section class="section" aria-labelledby="s-trav"><div class="container">' +
-      G.sectionHead('', t('Saison des traversées'), '<span id="s-trav">' + t('Bon voyage à tous !') + '</span>', t('Les départs du jour, nos conseils et vos dédicaces « Bon voyage ».'), '<a class="link-more" href="#/marseille-maghreb" data-anchor="departs">' + t('Tout sur la traversée') + ' ' + ic('arrowRight') + '</a>') +
-      departuresBoard(true) + '</div></section>';
-  }
   function matchHome() {
     const msgs = [['Yanis', '13e', 'Allez l’OM ! Le Vélodrome est en feu ce soir'], ['Samir', 'Oran', 'On suit le match à la radio depuis le Maghreb'], ['Nora', '15e', 'Quel but de la tête !'], ['Les chibanis du foyer', 'Belle de Mai', 'Comme en 93 !']];
     return '<section class="section section-tight" aria-labelledby="s-match"><div class="container"><div class="card card-pad">' +
@@ -198,11 +148,10 @@
     let season = '';
     if (S.season === 'ramadan') season = ramadanHome();
     if (S.season === 'aid') season = aidHome();
-    if (S.season === 'traversee') season = traverseeHome();
     if (S.season === 'match') season = matchHome();
-    return zghHello() + hero() +
+    return hero() +
       '<section class="section-tight prayer-section" aria-label="' + t('Horaires de prière') + '"><div class="container">' + G.prayerBand() + '</div></section>' +
-      season + newsSection() + communitySection() + podcastSection() + agendaSection() + maghrebSection() + listenBand() + supportSection();
+      season + newsSection() + communitySection() + podcastSection() + agendaSection() + listenBand() + partnerSection();
   }
 
   /* ---------- Direct ---------- */
@@ -253,7 +202,7 @@
     return '<div class="grid-3">' + list.slice(0, 3).map(G.podCard).join('') + '</div>';
   }
   function waCta(c) {
-    return '<div class="wa-cta"><div><h3>' + t('Une question, une dédicace, un témoignage ?') + '</h3><p class="muted">' + t('Écrivez directement au studio') + ' ' + c.studio + ' ' + t('sur WhatsApp, en français, en arabe ou en tamazight.') + '</p></div>' +
+    return '<div class="wa-cta"><div><h3>' + t('Une question, une dédicace, un témoignage ?') + '</h3><p class="muted">' + t('Écrivez directement au studio') + ' ' + c.studio + ' ' + t('sur WhatsApp, en français ou en arabe.') + '</p></div>' +
       '<button class="btn btn-wa btn-lg" data-action="whatsapp-studio" data-ch="' + c.id + '">' + ic('whatsapp') + t('Écrire au studio') + '</button></div>';
   }
 
@@ -276,8 +225,7 @@
       '<article class="word-card"><p class="eyebrow">Le mot du jour</p>' +
       '<div><p class="word-big">Mrehba</p><p class="word-native ar" lang="ar">مرحبا</p><p class="muted">Darija · « Bienvenue » — <i>Mrehba bikoum f Radio Gazelle !</i></p></div>' +
       '<button class="btn btn-ghost btn-sm" data-action="pronounce" data-w="Mrehba">' + ic('volume') + 'Écouter la prononciation</button>' +
-      '<hr style="border:0;border-top:1px solid var(--line);margin:6px 0"><div><p class="word-big">Azul</p><p class="word-native tif" lang="zgh">ⴰⵣⵓⵍ</p><p class="muted">Tamazight · « Bonjour » — <i>Azul fell-awen !</i></p></div>' +
-      '<button class="btn btn-ghost btn-sm" data-action="pronounce" data-w="Azul">' + ic('volume') + 'Écouter la prononciation</button></article>' +
+      '<p class="muted small">Un nouveau mot chaque matin dans Les Matins de la Gazelle.</p></article>' +
       '<article class="proverb-card"><p class="eyebrow">Le proverbe du jour</p><p class="proverb-ar" lang="ar">اللي ما عندو كبير، يشريلو كبير</p>' +
       '<p class="proverb-tr">Elli ma 3andou kbir, ychrilou kbir</p><p class="proverb-fr">« Qui n’a pas d’ancien doit s’en trouver un » : la sagesse des anciens n’a pas de prix.</p>' +
       '<div class="row"><button class="btn btn-outline btn-sm" data-action="toast" data-msg="Carte du proverbe prête à partager (simulation)">' + ic('share') + 'Partager la carte</button><span class="xs muted">Proverbe à valider par la radio</span></div></article>' +
@@ -329,14 +277,14 @@
     const c = chById('debats');
     return '<section class="section" aria-labelledby="s-deb"><div class="container">' +
       '<div class="module-head" style="' + chStyle(c) + '"><span class="module-ic">' + ic('megaphone') + '</span><div><p class="eyebrow">' + t('Module signature') + '</p><h2 class="h2" id="s-deb">Débat en direct · L’Agora</h2></div></div>' +
-      '<p class="lead" style="margin:-6px 0 20px">« Transmettre l’arabe et le tamazight à nos enfants » — avec Leïla Mansouri, jusqu’à 14 h 30.</p>' +
+      '<p class="lead" style="margin:-6px 0 20px">« Transmettre la langue des parents à nos enfants » — avec Leïla Mansouri, jusqu’à 14 h 30.</p>' +
       '<div class="debate-live" style="' + chStyle(c) + '"><div class="card card-pad"><div class="card-head"><h3 class="card-title">Sondage en temps réel</h3>' + G.badgeLive() + '</div>' +
       G.poll('debate', D.DEBATE.q, D.DEBATE.o.map((o) => o.t), S.debate, { always: true, color: c.color }) + '</div>' +
       '<div class="card card-pad"><div class="card-head"><h3 class="card-title">Vos questions à l’antenne</h3><span class="muted small">Les plus soutenues remontent</span></div>' + debateQuestions() +
       '<form class="ask-form" data-form="ask"><label class="visually-hidden" for="ask-q">Votre question</label><input id="ask-q" class="input" placeholder="Posez votre question à l’invitée…" maxlength="140" required><button class="btn btn-accent" style="' + chStyle(c) + '">' + ic('send') + 'Envoyer</button></form></div></div>' +
       '<div class="split mt-32"><div class="card card-pad"><h3 class="card-title">' + ic('thumbsUp') + ' Votez pour le sujet de la semaine prochaine</h3><div class="mt-16">' +
       G.poll('next', '', D.DEBATE.next.map((o) => o.t), S.nextTopics, { color: c.color }) + '</div></div>' +
-      '<div class="card card-pad"><p class="eyebrow">' + ic('mic') + 'La tribune des associations</p><h3 class="h3">Aujourd’hui : Racines & Avenir</h3><p class="muted mt-8">« Nous donnons des cours d’arabe et de tamazight aux enfants du 1er arrondissement, chaque samedi. Venez nous rencontrer ! »</p>' +
+      '<div class="card card-pad"><p class="eyebrow">' + ic('mic') + 'La tribune des associations</p><h3 class="h3">Aujourd’hui : Racines & Avenir</h3><p class="muted mt-8">« Nous donnons des cours d’arabe aux enfants du 1er arrondissement, chaque samedi. Venez nous rencontrer ! »</p>' +
       '<p class="small mt-8"><b>Malika Ferhat</b> reçoit une association chaque jour à 11 h.</p><button class="btn btn-ghost btn-sm mt-16" data-action="toast" data-msg="Formulaire de candidature : simulé">' + ic('plus') + 'Présenter mon association</button></div></div>' +
       assosBlock() + '</div></section>';
   }
@@ -368,23 +316,51 @@
     return '<div class="container"><p class="fr-only-note">' + ic('languages') + '<span class="ar" lang="ar">هذه الصفحة متوفرة حاليًا بالفرنسية فقط.</span><span lang="fr" dir="ltr">Cette page est pour l’instant en français.</span></p></div>';
   }
 
-  /* Une ligne par antenne : toute la ligne lance (ou met en pause) l'antenne */
-  function antRow(c) {
+  /* Une ligne par antenne : toute la ligne lance (ou met en pause) l'antenne.
+     L'onde (signature de l'antenne) court sur la partie écoulée de l'émission ; --p = part écoulée (0 à 1). */
+  function antRow(c, i) {
     const sh = liveShow(c.id), active = c.id === S.ch, on = active && S.playing, np = G.npParts(G.nowPlaying(c.id));
-    return '<li class="ant' + (active ? ' is-active' : '') + '" style="' + chStyle(c) + '">' +
-      '<button class="round-btn ant-play' + (on ? ' is-on' : '') + '" data-action="play" data-ch="' + c.id + '" aria-label="' + esc(G.listenLabel(c)) + '">' + G.playIcon(on) + '</button>' +
+    const p = (progress(sh) / 100).toFixed(4);
+    return '<li class="ant' + (active ? ' is-active' : '') + (on ? ' is-on' : '') + '" data-ant="' + c.id + '" style="' + chStyle(c) + ';--i:' + i + '">' +
+      '<button class="round-btn ant-play' + (on ? ' is-on' : '') + '" data-action="play" data-ch="' + c.id + '" aria-label="' + esc(G.listenLabel(c)) + '">' +
+      '<span class="pp" aria-hidden="true">' + ic('play', 'ic-play') + ic('pause', 'ic-pause') + '<span class="pp-ring"></span></span></button>' +
       '<div class="ant-body">' + G.chLabel(c, chTheme(c)) +
       '<p class="ant-show"><b>' + esc(showTitle(sh)) + '</b><span>' + esc(hostLine(sh)) + '</span></p>' +
       '<p class="ant-np">' + (np ? ic('music') + '<span>' + esc(np.a) + ' — ' + esc(np.t) + '</span>' : ic('mic') + '<span>' + esc(showDesc(sh)) + '</span>') + '</p>' +
-      '<div class="ant-prog"><div class="progress" aria-hidden="true"><i data-progress="' + c.id + '" style="transform:scaleX(' + (progress(sh) / 100).toFixed(4) + ')"></i></div><span class="tnum">' + sh.s + ' – ' + sh.e + '</span></div></div>' +
-      '<div class="ant-side">' + (on ? '<span class="live-onair">' + G.eq() + t('En écoute') + '</span>' : G.badgeLive()) +
+      '<div class="ant-prog"><div class="ant-track" data-sig="' + c.id + '" style="--p:' + p + '" aria-hidden="true"><div class="progress"><i></i></div>' +
+      '<span class="ant-sig"><span class="ant-sig-in"><i></i><i></i></span></span><span class="ant-now"></span></div>' +
+      '<span class="tnum">' + sh.s + ' – ' + sh.e + '</span></div></div>' +
+      '<div class="ant-side"><span class="ant-state"><span class="st-live">' + G.badgeLive() + '</span><span class="st-on live-onair">' + G.eq() + t('En écoute') + '</span></span>' +
       '<span class="listen-count">' + ic('headphones') + '<b data-listeners="' + c.id + '">' + nf(S.listeners[c.id]) + '</b></span></div></li>';
   }
   function antennas() {
-    return '<div class="antennas" data-block="antennas"><div class="antennas-head"><h2 class="antennas-title" id="s-lives">' + t('Choisissez votre antenne') + '</h2>' +
+    const intro = !S.antIntro && !(G.FX && G.FX.reduced());
+    const ai = Math.max(0, CH.findIndex((c) => c.id === S.ch));
+    /* --ant-t : temps écoulé depuis l'ouverture de la page ; les ondes gardent leur phase quand le panneau est redessiné */
+    const t0 = window.performance ? -(performance.now() / 1000) : 0;
+    return '<div class="antennas' + (intro ? ' is-intro' : '') + '" data-block="antennas" style="--ant-t:' + t0.toFixed(2) + 's">' +
+      '<div class="antennas-head"><h2 class="antennas-title" id="s-lives">' + t('Choisissez votre antenne') + '</h2>' +
       '<span class="antennas-total">' + ic('headphones') + '<b data-total>' + nf(G.totalListeners()) + '</b> ' + t('à l’écoute') + '</span></div>' +
-      '<ul class="ant-list">' + CH.map(antRow).join('') + '</ul>' +
+      '<ul class="ant-list">' + CH.map(antRow).join('') + '<li class="ant-hl" aria-hidden="true" style="--i:' + ai + '"></li></ul>' +
       '<p class="antennas-foot">' + ic('info') + '<span>' + t('Le son continue pendant que vous naviguez.') + '<span class="keys-hint"> ' + t('Touches 1 à 4 pour changer d’antenne.') + '</span></span></p></div>';
+  }
+  /* Lecture, pause, changement d'antenne : on met à jour les lignes sur place (au lieu de tout redessiner),
+     pour que la surbrillance glisse, que l'icône se transforme et que les ondes ne repartent pas de zéro. */
+  function antSync() {
+    const box = document.querySelector('.antennas');
+    if (!box) return;
+    let moved = false;
+    box.querySelectorAll('.ant[data-ant]').forEach((row) => {
+      const c = chById(row.dataset.ant), active = c.id === S.ch, on = active && S.playing, was = row.classList.contains('is-on');
+      if (row.classList.contains('is-active') !== active) moved = true;
+      row.classList.toggle('is-active', active);
+      row.classList.toggle('is-on', on);
+      const b = row.querySelector('.ant-play');
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-label', G.listenLabel(c));
+      if (on && !was && G.FX) G.FX.ring(b);
+    });
+    if (G.FX) G.FX.antHl(box, moved);
   }
 
   function listenBand() {
@@ -399,6 +375,6 @@
         '<span class="pf-ic ' + p[0] + '">' + (p[0] === 'fm' ? '98' : ic(p[3])) + '</span><b>' + esc(p[1]) + '</b><span>' + esc(t(p[2])) + '</span></button>').join('') + '</div></div></div></section>';
   }
 
-  Object.assign(G, { seasonBanner, home, direct, channel, frise, chLive, wall, debateQuestions, departuresBoard, aidCard, AID_F, frOnly, ramadanHome, memoire, khatmaCard,
-    podcastSection, agendaSection, donHome, assosBlock, antennas });
+  Object.assign(G, { seasonBanner, home, direct, channel, frise, chLive, wall, debateQuestions, aidCard, AID_F, frOnly, ramadanHome, memoire, khatmaCard,
+    podcastSection, agendaSection, assosBlock, antennas, antSync });
 })(window.GZ);

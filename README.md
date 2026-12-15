@@ -22,9 +22,9 @@ Site de **Radio Gazelle** (98 FM, Marseille), radio de la communauté maghrébin
 ## Ouvrir et présenter la maquette
 
 1. Télécharger `maquette/index.html` (sur GitHub : bouton « Download raw file ») et l'ouvrir dans Chrome, Edge, Firefox ou Safari. Il fonctionne hors ligne et sans installation : polices, icônes et illustrations sont incluses dans le fichier.
-2. La languette **Démo**, sur le bord gauche de l'écran, ouvre le panneau de démonstration : langue (français, arabe, tamazight), saisons (Ramadan, Aïd, Yennayer, soir de match, traversée), Mode Facile, thème sombre, adhan, animations réduites, simulations (heure de la prière, dédicace entrante, flash info) et heure simulée.
+2. La languette **Démo**, sur le bord gauche de l'écran, ouvre le panneau de démonstration : langue (français, arabe), saisons (Ramadan, Aïd, Yennayer, soir de match), Mode Facile, thème sombre, adhan, animations réduites, simulations (heure de la prière, dédicace entrante, flash info) et heure simulée.
 3. Déroulé conseillé en rendez-vous client :
-   - **Accueil** : les 4 antennes dès le premier écran, sur ordinateur comme sur mobile ; un clic sur ▶ et la radio démarre. Zapper ensuite avec les touches 1 à 4 (Espace : lecture / pause). Plus bas : la prochaine prière, l'actualité, la communauté et le globe des auditeurs, à faire tourner.
+   - **Accueil** : le panneau « Choisissez votre antenne » dès le premier écran, sur ordinateur comme sur mobile. À l'arrivée, les 4 antennes entrent l'une après l'autre ; chacune a son onde, qui court jusqu'au point « maintenant » de l'émission. Un clic sur ▶ et la radio démarre : l'onde s'anime pleinement, la surbrillance glisse d'une antenne à l'autre. Zapper ensuite avec les touches 1 à 4 (Espace : lecture / pause). Plus bas : la prochaine prière, l'actualité, la communauté, les podcasts, l'agenda et le bandeau annonceurs.
    - **Lecteur plein écran** (flèche du mini-lecteur) : l'écoute immersive, en sombre. Dédicaces et chat, sous-titres en direct (bêta), retour en arrière dans le direct, minuteur, caméra du studio.
    - **Démo → « Simuler l'heure de la prière »** : 4 secondes plus tard, le direct baisse en fondu et la fenêtre de l'adhan s'ouvre.
    - **Démo → Ramadan, puis العربية** : la barre du haut affiche l'iftar et l'imsak, un bloc Ramadan apparaît sur l'accueil ; puis le site passe en arabe, de droite à gauche.
@@ -34,29 +34,29 @@ Site de **Radio Gazelle** (98 FM, Marseille), radio de la communauté maghrébin
 
 | Paramètre | Effet |
 |---|---|
-| `?lang=ar` ou `?lang=zgh` | Arabe (de droite à gauche) ou tamazight |
-| `?season=ramadan` (ou `aid`, `yennayer`, `match`, `traversee`) | Saison ou événement |
+| `?lang=ar` | Arabe (de droite à gauche) |
+| `?season=ramadan` (ou `aid`, `yennayer`, `match`) | Saison ou événement |
 | `?theme=dark` | Thème sombre |
 | `?facile=1` | Mode Facile |
 | `?demo=1` | Panneau de démonstration ouvert |
 | `?play=1&ch=musique` | Lecture lancée sur une antenne : `98fm`, `solidarite`, `musique` ou `debats` |
 | `?time=17:02` | Heure simulée (ici, deux minutes avant le Maghrib) |
 
-Les paramètres se combinent (`index.html?season=ramadan&lang=ar&time=17:02`). Pour ouvrir une page précise, ajouter son adresse à la fin : `#/priere`, `#/programmes`, `#/communaute`, `#/podcasts`, `#/marseille-maghreb`, `#/soutenir`, `#/design-system`…
+Les paramètres se combinent (`index.html?season=ramadan&lang=ar&time=17:02`). Pour ouvrir une page précise, ajouter son adresse à la fin : `#/priere`, `#/programmes`, `#/communaute`, `#/podcasts`, `#/annonceurs`, `#/design-system`…
 
 ### Ce qui est simulé
 
 - **Le son** : aucun flux réel. La lecture est représentée par les égaliseurs et l'onde du lecteur.
 - **L'heure** : la maquette démarre le lundi 14 décembre 2026 à 13:34 (5 Rajab 1448), heure de Marseille, et l'horloge avance normalement.
 - **Les horaires de prière** sont calculés (méthode UOIF 12°, modifiable sur la page Prière). À comparer avec ceux de la mosquée de référence.
-- **Les contenus** (émissions, animateurs, actualités, dédicaces, audiences, météo, taux de change) sont fictifs.
-- **Les formulaires, dons, partages et téléchargements** affichent une confirmation sans rien envoyer. Deux exceptions : « Ajouter à mon agenda » télécharge un vrai fichier `.ics`, et le calendrier du mois s'imprime (ou s'enregistre en PDF).
+- **Les contenus** (émissions, animateurs, actualités, dédicaces, audiences, météo) sont fictifs.
+- **Les formulaires, partages et téléchargements** affichent une confirmation sans rien envoyer. Deux exceptions : « Ajouter à mon agenda » télécharge un vrai fichier `.ics`, et le calendrier du mois s'imprime (ou s'enregistre en PDF).
 
 ### À faire valider avant de diffuser la maquette
 
 - **Arabe** : l'interface commune, l'accueil, la page Direct et la plupart des fenêtres sont traduits ; les autres pages restent en français, avec une mention. Relecture par un arabophone indispensable.
 - **Textes religieux** : aucun verset ni douaa n'a été inventé. Les emplacements portent « [Texte fourni par la radio] ».
-- **Visuels** : logo provisoire (gazelle vectorielle). Deux photos de Marseille provisoires, sur les pages Marseille & Maghreb (le Vieux-Port) et À propos (Notre-Dame-de-la-Garde), sous licence CC BY-SA 3.0 : le crédit est affiché sous chaque photo et dans le pied de page (détail dans `maquette/photos/CREDITS.txt`). Les studios et les animateurs ont des visuels d'attente (initiales, pictogrammes) en attendant les vraies photos. Le fond de carte du globe vient de Natural Earth (domaine public), via le paquet world-atlas (licence ISC).
+- **Visuels** : logo provisoire (gazelle vectorielle). Une photo de Marseille provisoire, sur la page À propos (Notre-Dame-de-la-Garde), sous licence CC BY-SA 3.0 : le crédit est affiché sous la photo et dans le pied de page (détail dans `maquette/photos/CREDITS.txt`). Les studios et les animateurs ont des visuels d'attente (initiales, pictogrammes) en attendant les vraies photos.
 - **Le proverbe du jour** est marqué « à valider », le montant de la Zakat al-Fitr est à annoncer.
 
 ### Modifier la maquette
@@ -67,44 +67,48 @@ Les sources sont dans `maquette/src/` : données dans `js/data.js`, traductions 
 node maquette/build.mjs
 ```
 
-Polices incluses : Fraunces, Inter, Noto Naskh Arabic, IBM Plex Sans Arabic et Noto Sans Tifinagh, sous licence SIL Open Font License (voir `maquette/fonts/LICENSES.txt`).
+Polices incluses : Fraunces, Inter, Noto Naskh Arabic, et IBM Plex Sans Arabic, sous licence SIL Open Font License (voir `maquette/fonts/LICENSES.txt`).
 
 ## Direction artistique : piste A « Rives »
 
 Retenue sur la planche de propositions, appliquée à toute la maquette (la page `#/design-system` la récapitule).
 
 - **Couleurs** : une couleur de marque, le bleu Méditerranée (`#0B5A86`), des neutres (blanc, écume, encre) et une touche de soleil (`#F2B441`) pour la prochaine prière et les temps forts. Le rouge est réservé au voyant « En direct ». Les couleurs des 4 antennes ne servent que de repères discrets : pastille, étiquette, pochette, jamais de grands aplats.
-- **Typographies** : deux familles, Fraunces pour les titres (graisse modérée) et Inter pour le texte, avec leurs équivalents arabes (Noto Naskh Arabic, IBM Plex Sans Arabic) et le tifinagh. Pas d'écriture manuscrite.
+- **Typographies** : deux familles, Fraunces pour les titres (graisse modérée) et Inter pour le texte, avec leurs équivalents arabes (Noto Naskh Arabic, IBM Plex Sans Arabic). Pas d'écriture manuscrite.
 - **Fonds** : une seule zone, en haut de chaque page, qui mêle le ciel en dégradé « horizon », le motif au trait et la mer (le même motif en perspective 3D, qui avance doucement), avec un soleil posé sur l'horizon : plus orangé pendant le Ramadan, une lune en thème sombre. La barre du haut, le menu et le fil Gazelle sont posés dessus. Ailleurs, des fonds unis ; le motif revient dans le pied de page ; les photos vont dans les contenus.
-- **Prise en main** : les 4 antennes et leurs boutons ▶ dès le premier écran ; un en-tête allégé (un seul bouton, « Écouter le direct » ; « Soutenir » passe dans la barre du haut) ; le fil Gazelle affiche un message à la fois, qui bascule toutes les 6 secondes (boutons « message suivant » et pause).
+- **Prise en main** : les 4 antennes et leurs boutons ▶ dès le premier écran ; un en-tête allégé (un seul bouton, « Écouter le direct ») ; le fil Gazelle affiche un message à la fois, qui bascule toutes les 6 secondes (boutons « message suivant » et pause).
 - **Écoute** : le lecteur plein écran passe en sombre, pour une écoute immersive. Un thème sombre complet est proposé en option.
 - **Ton** : phrases en minuscules, badges seulement quand ils informent (« En direct », « Nouveau »), « Maghreb » partout. Les vœux restent (Ramadan Moubarak, Saha Aïdkoum…).
 
 ## Animations et performances
 
-Des touches de 3D et de canvas, sans alourdir le site :
+Du motion design et des touches de 3D, sans alourdir le site :
 
 | Animation | Technique |
 |---|---|
+| **Choisissez votre antenne** : chaque antenne a sa signature, une onde dans sa couleur qui court sur la partie écoulée de l'émission, jusqu'au point « maintenant » (98 FM : une houle lente ; Solidarité : une respiration douce ; Musique : des battements ; Débats : la parole, des syllabes et des silences). Au repos les ondes sont basses, elles se réveillent au survol ; l'antenne écoutée s'anime pleinement (amplitude, écho à contre-courant, pulsation à son tempo, point « maintenant » qui bat) | CSS (ondes en masques SVG), calculé par la carte graphique |
+| La surbrillance de l'antenne choisie glisse d'une ligne à l'autre comme une goutte (le bord avant part le premier) ; ▶ devient pause en tournant, avec une onde de choc ; « En direct » laisse place à « En écoute » ; les compteurs d'auditeurs glissent d'un cran quand ils changent | Web Animations (JavaScript), seulement au geste |
+| Entrée en scène, une fois par visite : le panneau monte, les antennes arrivent l'une après l'autre, les barres se tracent, les ondes s'allument, les compteurs défilent | CSS, compteurs en JavaScript (1,3 s) |
 | Mer de motifs en perspective, en haut de chaque page | CSS, calculée par la carte graphique |
 | Fil Gazelle : bascule 3D d'un message à l'autre | CSS, toutes les 6 secondes |
-| Globe 3D des auditeurs, à faire tourner à la souris ou au doigt | Canvas 2D, 24 images par seconde au plus, carte de 2 Ko |
 | Mer du lecteur plein écran, qui avance quand le son joue | CSS (4 vagues SVG) |
 | Cartes qui s'inclinent légèrement sous la souris | CSS, ordinateur uniquement |
 | Fondu entre les pages | View Transitions, si le navigateur les connaît |
 
-Garde-fous : animations en `transform` et `opacity` uniquement (les barres de progression aussi) ; rien ne tourne hors de l'écran ni dans un onglet caché ; le globe se pose après 15 secondes sans geste et repart au survol ou au toucher ; résolution des canvas plafonnée, mode économe automatique sur appareil lent (12 images par seconde) ; « Réduire les animations » (réglage de l'appareil ou panneau de démo) fige tout ; aucune bibliothèque externe, environ 7 Ko compressés pour le code des animations.
+Garde-fous : animations en `transform` et `opacity` uniquement ; aucune boucle d'animation permanente en JavaScript ; rien ne tourne hors de l'écran ni dans un onglet caché ; rien ne s'anime, même en pause, dans un élément caché (sinon le navigateur recalcule la page à chaque image) ; l'avancée des ondes (un demi-pixel) est mise à jour toutes les 10 secondes, sans transition ; « Réduire les animations » (réglage de l'appareil ou panneau de démo) fige tout ; aucune bibliothèque externe, environ 10 Ko compressés pour tout le code des animations.
 
 Mesures (Chrome sans accélération graphique, le cas le plus défavorable), part du fil principal occupée, processeur normal puis ralenti 4 fois comme sur un téléphone d'entrée de gamme :
 
 | Situation | Normal | Ralenti ×4 |
 |---|---|---|
-| Accueil, haut de page (mer de motifs, fil Gazelle) | 0,9 % | 3 % |
+| Accueil, à l'arrivée (entrée en scène des antennes, 3 secondes une seule fois) | 4,9 % | 18 % |
+| Accueil, ensuite (mer de motifs, ondes des antennes, fil Gazelle) | 1 % | 5,7 % |
+| Accueil, une antenne en écoute | 1,2 % | 5 % |
 | Page Programmes | 0,4 % | 0,5 % |
-| Lecteur plein écran, en lecture | 1,7 % | 5 % |
-| Globe en train de tourner (15 secondes, puis à l'arrêt) | 16 % | 68 % |
+| Lecteur plein écran, en lecture | 2 % | 7 % |
+| Animations réduites | 0,1 % | 0,6 % |
 
-Aucune tâche longue (plus de 50 ms) dans ces situations. Pour le site final, le globe pourra être dessiné dans un worker (`OffscreenCanvas`) pour libérer tout à fait le fil principal.
+Aucune tâche longue (plus de 50 ms) dans ces situations.
 
 ## Utiliser le prompt de maquette dans un autre outil
 
@@ -120,7 +124,7 @@ La maquette montre la vision complète, pour faire rêver le client. Le phasage 
 Phase proposée : **MVP** = lancement · **V2** = dans les mois qui suivent · **V3** = vitrine innovation.
 
 ### Le multi-direct, rendu spectaculaire
-- **Les 4 directs** dès le premier écran de l'accueil : un panneau sobre des 4 antennes, avec l'émission en cours, sa progression et l'écoute en un clic. **MVP**
+- **Les 4 directs** dès le premier écran de l'accueil : un panneau des 4 antennes, avec l'émission en cours, sa progression (l'onde propre à chaque antenne) et l'écoute en un clic. **MVP**
 - **Mini-lecteur persistant** et **lecteur plein écran** immersif. **MVP**
 - **Économie de données** : flux bas débit pour les auditeurs au Maghreb ou en 4G limitée. **MVP**
 - **Retour dans le direct** (jusqu'à 2 h) et « reprendre l'émission depuis le début ». **V2**
@@ -137,38 +141,34 @@ Phase proposée : **MVP** = lancement · **V2** = dans les mois qui suivent · *
 ### Participation
 - **Dédicaces** : formulaire, mur en direct, mention « Lue à l'antenne ». Le grand classique des radios communautaires, en version moderne. **MVP**
 - **Le carnet** : « Mabrouk ! » (naissances, mariages, diplômes, retour du Hajj) et avis de décès, modérés par la radio. **MVP**
-- **Messages vocaux** enregistrés depuis le site, comme sur WhatsApp : pour ceux qui préfèrent parler plutôt qu'écrire, en darija ou en kabyle. **V2**
+- **Messages vocaux** enregistrés depuis le site, comme sur WhatsApp : pour ceux qui préfèrent parler plutôt qu'écrire, en arabe ou en darija. **V2**
 - **Débat interactif** : sondages en direct, questions de l'audience votées. **V2**
 - **Top Gazelle** et **Talents des quartiers** : les jeunes déposent leur son, la communauté vote, le gagnant passe à l'antenne. **V2**
 - **Soirs de match** (OM, Fennecs, Lions de l'Atlas, Aigles de Carthage) : émission spéciale, score en direct, mur des supporters. **V2**
 
-### Marseille ↔ Maghreb
-- **Le Maghreb en direct** : heure, météo, taux de change officiels. **V2**
-- **Globe « On vous écoute depuis… »** : Marseille, Oran, Tunis, Casablanca, Montréal… **V2**
+### Les quartiers et l'entraide
 - **Vos droits, vos démarches** et infos des consulats. **V2**
 - **Carte des quartiers** de Marseille : reportages, associations, événements. **V2**
-- **Mode Traversée** (l'été) : départs des ferries du port de Marseille vers le Maghreb, conseils, dédicaces « Bon voyage ». **V3**
 
 ### Transmission et patrimoine
-- **Site en français et en arabe (RTL)** **MVP**, **tamazight** **V2**, et **Yennayer** (nouvel an amazigh) mis à l'honneur.
-- **Le mot du jour** en darija et en tamazight, avec la prononciation, pour que les jeunes gardent la langue des parents. **V2**
+- **Site en français et en arabe (RTL)** **MVP**, et **Yennayer** (nouvel an amazigh) mis à l'honneur.
+- **Le mot du jour** en darija, avec la prononciation, pour que les jeunes gardent la langue des parents. **V2**
 - **Contes de Djeha** pour les enfants, proverbe du jour. **V2**
 - **Mémoire des Chibanis** : archives orales interactives. **V3**
 
 ### Inclusion et financement
 - **Mode Facile** pour les anciens : 4 gros boutons, la prière, rien d'autre. **MVP**
-- **Soutenir** (dons, adhésion) et **espace annonceurs** (kit média). **MVP**
+- **Espace annonceurs** (kit média) et bandeau partenaires sur l'accueil. **MVP**
 - **Commerces partenaires** (annuaire). **V2**
 
 ## À valider avec le client
 
 - **Noms des chaînes** : sur le visuel, l'écran « Nos antennes en direct » liste « Webradio Culture / Social / Débats », alors que les studios indiquent Culture & Patrimoine (98 FM), Social & Solidarité, **Musique & Jeunesse** et Débats & Associations. Le prompt suit les studios et propose : Gazelle 98 FM, Gazelle Solidarité, Gazelle Musique, Gazelle Débats.
 - **Couleurs** : une seule couleur de marque (bleu Méditerranée) ; les couleurs des chaînes (bleu, vert d'eau, terre cuite, ocre) servent seulement de repères.
-- **Photos** : celles de la maquette sont provisoires (licence CC BY-SA 3.0, crédit obligatoire). Prévoir une séance photo : studios, équipe, auditeurs, quartiers.
+- **Photos** : celle de la maquette est provisoire (licence CC BY-SA 3.0, crédit obligatoire). Prévoir une séance photo : studios, équipe, auditeurs, quartiers.
 - **Nom arabe** de la radio (راديو غزالة dans le prompt) et relecture des textes arabes.
-- **Langues** au lancement : français et arabe ? Tamazight ?
 - **Prière** : méthode de calcul ou mosquée de référence ; voix d'adhan (droits des enregistrements).
-- **Statut** (associatif ?) pour les dons, et politique publicitaire.
+- **Statut** (associatif ?) et politique publicitaire.
 - **Modération** des dédicaces, des vocaux et des avis de décès.
 - **À récupérer** : logo vectoriel, photos des studios et des animateurs, vraie grille des programmes, adresses des flux audio.
 

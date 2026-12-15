@@ -1,4 +1,4 @@
-/* Pages : grille, prière, communauté, podcasts, épisode, Marseille & Maghreb, soutenir, annonceurs, à propos, design system. */
+/* Pages : grille, prière, communauté, podcasts, épisode, annonceurs, à propos, design system. */
 (function (G) {
   'use strict';
   const { D, t, L, esc, nf, pad, hhmm, dur, initials, S, times, nextPrayer, PRAYERS, CH, chById, chStyle, chName, chShort,
@@ -145,6 +145,7 @@
     13: 'Malpassé : un jardin partagé au pied des tours', 14: 'La Busserine : les U15 champions !', 15: 'Saint-Louis : le dernier cordonnier du quartier',
     16: 'L’Estaque : les pêcheurs racontent', 4: 'Les Chartreux : la boulangerie ouverte depuis 1962', 7: 'Endoume : la corniche des familles'
   };
+  /* Nombre de sujets par arrondissement : teinte plus ou moins soutenue de la tuile */
   function arrItems(n) {
     const items = [];
     if (REPORTAGES[n]) items.push({ ic: 'news', c: '98fm', t: REPORTAGES[n], k: 'Reportage' });
@@ -158,19 +159,12 @@
   function arrMap(opts) {
     opts = opts || {};
     const tiles = D.ARRONDISSEMENTS.map((a) => {
-      const n = a[0], cnt = arrItems(n).length, sel = !opts.readonly && S.arr === n, pin = opts.pins && opts.pins.indexOf(n) >= 0;
-      return '<button class="arr-tile" style="grid-column:' + (a[2] + 2) + ';grid-row:' + (a[3] + 1) + ';--d:' + Math.min(4, cnt - 1) + '"' + (opts.readonly ? ' tabindex="-1" aria-hidden="true"' : ' data-action="arr" data-n="' + n + '" aria-pressed="' + sel + '"') + '>' +
-        '<b>' + n + '<sup>' + (n === 1 ? 'er' : 'e') + '</sup></b><span>' + esc(a[1]) + '</span>' + (opts.readonly ? '' : '<span class="arr-count">' + cnt + '</span>') +
-        (pin ? '<span class="arr-pin">' + ic('pin') + '</span>' : '') + (n === 2 && !pin ? '<span class="arr-pin is-port">' + ic('ship') + '</span>' : '') + '</button>';
+      const n = a[0], cnt = arrItems(n).length, pin = opts.pins && opts.pins.indexOf(n) >= 0;
+      return '<span class="arr-tile" style="grid-column:' + (a[2] + 2) + ';grid-row:' + (a[3] + 1) + ';--d:' + Math.min(4, cnt - 1) + '" aria-hidden="true">' +
+        '<b>' + n + '<sup>' + (n === 1 ? 'er' : 'e') + '</sup></b><span>' + esc(a[1]) + '</span>' +
+        (pin ? '<span class="arr-pin">' + ic('pin') + '</span>' : '') + (n === 2 && !pin ? '<span class="arr-pin is-port">' + ic('ship') + '</span>' : '') + '</span>';
     }).join('');
-    return '<div class="arr-map"' + (opts.readonly ? '' : ' data-block="arrmap"') + ' role="group" aria-label="Carte des 16 arrondissements de Marseille"><div class="arr-sea"><span>Mer Méditerranée</span></div>' + tiles + '</div>';
-  }
-  function arrPanel() {
-    const a = D.ARRONDISSEMENTS.find((x) => x[0] === S.arr);
-    const items = arrItems(S.arr);
-    return '<div class="card arr-panel" data-block="arrpanel" aria-live="polite"><p class="eyebrow">Marseille ' + (S.arr === 1 ? '1er' : S.arr + 'e') + ' arrondissement</p><h3>' + esc(a[1]) + '</h3>' +
-      '<div class="arr-items">' + items.map((x) => { const c = chById(x.c); return '<div class="arr-it" style="' + chStyle(c) + '"><span class="ic-wrap">' + ic(x.ic) + '</span><span><b>' + esc(x.t) + '</b><span>' + esc(x.k) + '</span></span></div>'; }).join('') + '</div>' +
-      '<button class="btn btn-ghost btn-sm mt-16" data-action="toast" data-msg="Proposition envoyée à la rédaction (simulation)">' + ic('plus') + 'Proposer un sujet dans ce quartier</button></div>';
+    return '<div class="arr-map" role="img" aria-label="Carte des 16 arrondissements de Marseille"><div class="arr-sea"><span>Mer Méditerranée</span></div>' + tiles + '</div>';
   }
 
   /* ---------- Communauté ---------- */
@@ -321,60 +315,7 @@
     return p.chap.map((x, i) => '<button class="chapter' + (i === cur ? ' is-current' : '') + '" data-action="ep-seek" data-id="' + p.id + '" data-t="' + chSec[i] + '"><time>' + x[0] + '</time><span>' + esc(x[1]) + '</span>' + (i === cur ? ic('audio') : '') + '</button>').join('');
   }
 
-  /* ---------- Marseille & Maghreb ---------- */
-  function maghreb() {
-    const weatherIcon = { sun: 'sun', 'cloud-sun': 'cloudSun', cloud: 'cloud', wind: 'wind' };
-    const photo = '<figure class="page-figure"><div class="page-photo is-port" role="img" aria-label="Le Vieux-Port de Marseille, de nuit"></div><figcaption class="photo-credit">Photo provisoire : Benh LIEU SONG, CC BY-SA 3.0</figcaption></figure>';
-    return pageHero('', 'Marseille & Maghreb', 'Des quartiers de Marseille jusqu’au Maghreb', 'L’info des 16 arrondissements, l’heure et la météo de là-bas, les départs du port et les adresses de la communauté.', '', photo) +
-      '<section class="section-tight" id="carte" style="padding-top:0"><div class="container">' + G.sectionHead('map', 'Carte interactive', 'Les 16 arrondissements', 'Reportages, associations, événements et micro-trottoirs, quartier par quartier.', '') +
-      '<div class="arr-wrap">' + arrMap() + arrPanel() + '</div></div></section>' +
-      '<section class="section section-alt"><div class="container">' + G.sectionHead('sun', 'Le Maghreb en direct', 'Heure et météo de là-bas', 'Même heure qu’à Marseille en hiver.', '') +
-      '<div class="grid-3">' + D.MAGHREB.map((b) => '<div class="card card-pad city-card"><span><b class="city-name">' + esc(b.c) + '</b> <span class="ar muted" lang="ar">' + b.ar + '</span><br><span class="muted small tnum" data-clock-hm>' + hhmm(minOfDay()) + '</span></span>' +
-        '<span class="city-temp">' + ic(weatherIcon[b.w]) + b.temp + '\u00a0°C</span></div>').join('') + '</div>' +
-      '<div class="grid-3 mt-24">' + D.RATES.map((r) => '<div class="card card-pad"><p class="muted small">1 € =</p><p class="rate-big">' + r.v + ' <span>' + r.code + '</span></p><p class="muted small">' + esc(r.label) + ' · taux officiel</p></div>').join('') + '</div>' +
-      '<p class="muted xs mt-8">Taux fictifs pour la maquette. En production : source officielle, mise à jour quotidienne.</p></div></section>' +
-      '<section class="section"><div class="container">' + G.sectionHead('ship', 'Traversée (l’été)', 'Départs du port de Marseille', 'Affiché en page d’accueil pendant la saison des traversées (mode Traversée).', '') + G.departuresBoard(false) +
-      '<div class="tips mt-24"><div class="tip">' + ic('clock') + '<b>Arrivez tôt</b><span>Présentez-vous au port au moins 3 h avant le départ avec un véhicule.</span></div>' +
-      '<div class="tip">' + ic('briefcase') + '<b>Vos papiers</b><span>Passeport, carte grise, assurance internationale : vérifiez tout la veille.</span></div>' +
-      '<div class="tip">' + ic('radio') + '<b>Restez à l’écoute</b><span>Retards et infos du port en direct sur la 98 FM et sur le fil Gazelle.</span></div></div>' +
-      '<div class="card card-pad mt-24"><div class="card-head"><h3 class="card-title">Vos dédicaces « Bon voyage »</h3><button class="btn btn-primary btn-sm" data-action="open-dedicace">Envoyer un « Bon voyage »</button></div>' +
-      '<div class="grid-3"><div class="dedi"><p class="dedi-head"><b>Rachid</b><span>(13014)</span></p><p class="dedi-msg">« Bonne traversée à ma sœur et ses enfants, embrassez Béjaïa pour nous ! »</p></div>' +
-      '<div class="dedi"><p class="dedi-head"><b>La famille Benali</b><span>(Aubagne)</span></p><p class="dedi-msg">« En route pour Oran, à bientôt Marseille ! »</p></div><div class="dedi"><p class="dedi-head"><b>Yasmine</b><span>(Lyon)</span></p><p class="dedi-msg">« Tanger Med, nous voilà ! Merci la Gazelle pour la route. »</p></div></div></div></div></section>' +
-      '<section class="section section-alt"><div class="container">' + G.sectionHead('landmark', 'Consulats et démarches', 'Les fiches pratiques', '', '') +
-      '<div class="grid-3">' + D.CONSULATS.map((x) => '<article class="card card-pad stack" style="gap:10px"><h3 class="h3">' + esc(x.p) + '</h3><p class="muted small">' + esc(x.n) + '</p><ul class="list-rows">' +
-        ['Passeport et carte consulaire', 'État civil et transcriptions', 'Rapatriement et décès', 'Prise de rendez-vous'].map((f) => '<li class="list-row"><span>' + f + '</span>' + ic('chevronRight') + '</li>').join('') + '</ul><p class="xs muted">Adresses, horaires et liens officiels à compléter.</p></article>').join('') + '</div></div></section>' +
-      '<section class="section"><div class="container">' + G.sectionHead('store', 'Les adresses de la communauté', 'Commerces partenaires', 'Restaurants, pâtisseries, épiceries… et un petit cadeau pour les auditeurs.', '<button class="btn btn-ghost btn-sm" data-action="toast" data-msg="Formulaire partenaire : simulé">Devenir commerce partenaire</button>') +
-      '<div class="grid-4">' + D.COMMERCES.map((x) => '<article class="card shop"><span class="badge">' + esc(x.arr) + ' arr.</span><h3 class="h3">' + esc(x.n) + '</h3><p class="muted small">' + esc(x.k) + '</p><p class="shop-offer">' + ic('gift') + esc(x.o) + '</p></article>').join('') + '</div></div></section>';
-  }
-
-  /* ---------- Soutenir, annonceurs, à propos ---------- */
-  function donRecap() {
-    const v = S.don.amount === 'other' ? (S.don.other || 30) : S.don.amount;
-    return 'Votre don de <b>' + v + ' €' + (S.don.freq === 'month' ? ' par mois' : '') + '</b> ne vous coûte que <b>' + (v * 0.34).toFixed(2).replace('.', ',') + ' €</b> après réduction d’impôt*.';
-  }
-  function donCard() {
-    const am = [5, 10, 20, 50];
-    const v = S.don.amount === 'other' ? (S.don.other || 30) : S.don.amount;
-    return '<div class="support-card" data-block="don"><h2 class="h3">Faire un don</h2>' +
-      '<div class="segmented mt-16" role="group" aria-label="Fréquence"><button data-action="don-freq" data-v="once" aria-pressed="' + (S.don.freq === 'once') + '">Ponctuel</button><button data-action="don-freq" data-v="month" aria-pressed="' + (S.don.freq === 'month') + '">Mensuel</button></div>' +
-      '<div class="amounts">' + am.map((a) => '<button class="amount" data-action="don-amount" data-v="' + a + '" aria-pressed="' + (S.don.amount === a) + '">' + a + ' €</button>').join('') + '<button class="amount" data-action="don-amount" data-v="other" aria-pressed="' + (S.don.amount === 'other') + '" style="font-size:15px">Autre</button></div>' +
-      (S.don.amount === 'other' ? '<div class="field mt-16"><label for="don-other">Montant libre (€)</label><input id="don-other" class="input" type="number" min="1" value="' + v + '" data-input="don-other"></div>' : '') +
-      '<p class="mt-16" data-don-recap>' + donRecap() + '</p>' +
-      '<button class="btn btn-primary btn-lg mt-16" data-action="don-submit">' + ic('heart') + 'Je donne</button><p class="xs muted mt-8">* Si la radio est éligible au reçu fiscal (à vérifier). Paiement simulé.</p></div>';
-  }
-  function soutenir() {
-    return pageHero('', 'Soutenir', 'Faites vivre votre radio', 'Radio Gazelle est une radio associative, locale et solidaire. Chaque don compte.') +
-      '<section class="section-tight" style="padding-top:0"><div class="container"><div class="split">' + donCard() +
-      '<aside class="card card-pad"><h2 class="card-title">À quoi sert votre don ?</h2><ul class="stack mt-16">' + [['mic', 'Garder 4 studios ouverts et équipés'], ['graduation', 'Former les jeunes de l’Académie Gazelle'], ['handHeart', 'Donner la parole aux associations'], ['radio', 'Diffuser gratuitement, partout']].map((x) => '<li class="row" style="flex-wrap:nowrap"><span class="module-ic module-ic-sm">' + ic(x[0]) + '</span><b>' + x[1] + '</b></li>').join('') + '</ul></aside></div></div></section>' +
-      '<section class="section section-alt"><div class="container">' + G.sectionHead('star', 'Adhésion', 'Les Amis de la Gazelle', 'Rejoignez celles et ceux qui font vivre la radio toute l’année.', '') +
-      '<div class="tiers">' + [['Ami', '2', ['La newsletter des Amis', 'Votre prénom à l’antenne pour la nouvelle année']], ['Pilier', '5', ['Tout de l’offre Ami', 'Invitations aux émissions en public', 'Le mug Radio Gazelle'], true], ['Mécène', '15', ['Tout de l’offre Pilier', 'Visite des studios en famille', 'Votre nom sur le mur des donateurs']]].map((x) =>
-        '<article class="tier' + (x[3] ? ' is-featured' : '') + '"' + (x[3] ? ' data-flag="Le plus choisi"' : '') + '><h3 class="h3">' + x[0] + '</h3><p class="price">' + x[1] + ' € <small>/ mois</small></p><ul>' + x[2].map((l) => '<li>' + ic('check') + l + '</li>').join('') + '</ul><button class="btn ' + (x[3] ? 'btn-primary' : 'btn-ghost') + '" data-action="toast" data-msg="Adhésion ' + x[0] + ' : paiement simulé">Rejoindre</button></article>').join('') + '</div><p class="xs muted mt-8">Montants indicatifs, à définir avec la radio.</p></div></section>' +
-      '<section class="section"><div class="container"><div class="grid-2"><div class="card card-pad"><p class="eyebrow">Bénévolat</p><h2 class="h3">Devenir bénévole</h2><p class="muted mt-8">Technique, animation, accueil, réseaux sociaux, événements : il y a une place pour vous.</p>' +
-      '<div class="chips mt-16">' + ['Technique', 'Animation', 'Accueil', 'Réseaux sociaux', 'Événements'].map((x) => '<button class="chip" data-action="chip-toggle" aria-pressed="false">' + x + '</button>').join('') + '</div><button class="btn btn-primary mt-24" data-action="toast" data-msg="Candidature envoyée (simulation) : on vous rappelle vite !">Je me propose</button></div>' +
-      '<div class="card card-pad"><p class="eyebrow">Académie Gazelle</p><h2 class="h3">Des ateliers radio pour les 12-25 ans</h2>' +
-      '<ul class="ic-list mt-16 small"><li>' + ic('mic') + ' Initiation au micro et à l’interview</li><li>' + ic('audio') + ' Montage et création de podcasts</li><li>' + ic('news') + ' Reportage dans son quartier</li></ul><p class="muted small mt-16">Le mercredi après-midi et pendant les vacances, au studio 3.</p>' +
-      '<button class="btn btn-primary mt-16" data-action="toast" data-msg="Pré-inscription envoyée (simulation)">S’inscrire à l’Académie</button></div></div></div></section>';
-  }
+  /* ---------- Annonceurs, à propos ---------- */
   function annonceurs() {
     const formats = [['radio', 'Spots radio', 'Sur la 98 FM et les webradios, en français et en arabe.'], ['mic', 'Parrainage d’émission', 'Associez votre marque à une émission phare.'], ['monitor', 'Bannières & site', 'Formats display sur le site et l’application.'], ['podcast', 'Podcasts & réseaux', 'Mentions dans les podcasts et sur nos réseaux.']];
     return pageHero('', 'Annonceurs', 'Parlez à toute la communauté', 'Commerces, institutions, associations : touchez la communauté maghrébine de Marseille et sa diaspora, sur 4 antennes.') +
@@ -393,7 +334,7 @@
     const photo = '<figure class="page-figure"><div class="page-photo" role="img" aria-label="Notre-Dame-de-la-Garde, Marseille"></div><figcaption class="photo-credit">Photo provisoire : José Luiz, CC BY-SA 3.0</figcaption></figure>';
     return pageHero('', 'À propos', 'Une radio associative, au cœur de Marseille', 'Radio Gazelle, c’est la voix de la communauté maghrébine de Marseille : sur le 98 FM et sur 3 webradios thématiques.', '', photo) +
       '<section class="section"><div class="container"><div class="split"><div><h2 class="h3" style="margin-bottom:18px">Notre histoire</h2><ol class="history-tl">' +
-      [['[Année de création]', 'Naissance de Radio Gazelle sur le 98 FM, à Marseille.'], ['[Date]', 'Les premières émissions en arabe, en darija et en tamazight.'], ['[Date]', 'Lancement des webradios Solidarité, Musique et Débats.'], ['Aujourd’hui', '4 antennes en direct, en même temps, depuis 4 studios.']].map((x) => '<li><b>' + x[0] + '</b><span>' + x[1] + '</span></li>').join('') +
+      [['[Année de création]', 'Naissance de Radio Gazelle sur le 98 FM, à Marseille.'], ['[Date]', 'Les premières émissions en arabe et en darija.'], ['[Date]', 'Lancement des webradios Solidarité, Musique et Débats.'], ['Aujourd’hui', '4 antennes en direct, en même temps, depuis 4 studios.']].map((x) => '<li><b>' + x[0] + '</b><span>' + x[1] + '</span></li>').join('') +
       '</ol><p class="xs muted">Dates et faits à fournir par la radio.</p></div><div class="values" style="grid-template-columns:1fr 1fr">' + [['Proximité', 'Les quartiers, les gens, la vie de tous les jours.'], ['Transmission', 'Les langues, la mémoire et la culture des parents.'], ['Solidarité', 'Rendre service, relayer l’entraide.'], ['Pluralité', 'Toutes les origines, toutes les générations.']].map((v) => '<div class="value"><b>' + v[0] + '</b><span class="muted small">' + v[1] + '</span></div>').join('') + '</div></div></div></section>' +
       '<section class="section section-alt"><div class="container">' + G.sectionHead('', 'L’équipe', 'Les voix de Radio Gazelle', 'Portraits à venir : les photos de l’équipe remplaceront les initiales.', '') + '<div class="hosts">' +
       team.map((h) => { const c = chOf(h.n); return '<article class="card host">' + G.avatar(c, h.n, 'host-avatar') + '<b>' + esc(h.n) + '</b><span>' + esc(h.r) + '</span>' + G.chLabel(c) + '</article>'; }).join('') + '</div></div></section>' +
@@ -425,8 +366,7 @@
       ['Inter 400 à 600 · texte', '<span style="font-size:17px">Vos droits, vos démarches : spécial retraite des chibanis, avec Maître Sonia Belkacem.</span>'],
       ['Inter · chiffres tabulaires', '<span class="tnum" style="font:600 28px/1 var(--font-text)">06:54 · 12:35 · 14:46</span>'],
       ['Noto Naskh Arabic · titres arabes', '<span lang="ar" dir="rtl" style="font:600 30px/1.5 var(--font-ar-display)">إذاعة واحدة، أصوات متعددة</span>'],
-      ['IBM Plex Sans Arabic · texte arabe', '<span lang="ar" dir="rtl" style="font:400 18px/1.7 var(--font-ar)">حقوقكم وإجراءاتكم: خاص بتقاعد المهاجرين القدامى</span>'],
-      ['Noto Sans Tifinagh · tamazight', '<span lang="zgh" class="tif" style="font-size:30px">ⴰⵣⵓⵍ · ⴰⵙⴳⴳⴰⵙ ⴰⵎⴳⴳⴰⵣ</span>']
+      ['IBM Plex Sans Arabic · texte arabe', '<span lang="ar" dir="rtl" style="font:400 18px/1.7 var(--font-ar)">حقوقكم وإجراءاتكم: خاص بتقاعد المهاجرين القدامى</span>']
     ];
     return pageHero('', 'Design system', 'Radio Gazelle · design system', 'Couleurs, typographies, fonds et composants de la maquette, avec leurs états.',
       '<div class="ds-nav">' + [['couleurs', 'Couleurs'], ['typo', 'Typographies'], ['fonds', 'Fonds'], ['mouvement', 'Mouvement'], ['composants', 'Composants'], ['icones', 'Icônes']].map((x) => '<a class="chip" href="#/design-system" data-anchor="ds-' + x[0] + '">' + x[1] + '</a>').join('') + '</div>') +
@@ -436,20 +376,23 @@
         '<h3 class="field-label" style="margin:22px 0 10px">Neutres</h3><div class="swatches">' + sw('Blanc', '#FFFFFF', 'Fond, cartes', true) + sw('Écume', '#F2F6F8', 'Sections alternées, pied de page', true) + sw('Encre', '#0E1B26', 'Texte') + sw('Gris', '#56636F', 'Texte secondaire') + sw('Graphite', '#0D1013', 'Lecteur plein écran, thème sombre') + '</div>' +
         '<h3 class="field-label" style="margin:22px 0 10px">Repères des antennes</h3><div class="swatches">' + CH.map((c) => sw(esc(c.name), c.color, esc(c.theme), false, true)).join('') + '</div>' +
         '<div class="ds-row mt-16">' + CH.map((c) => G.chLabel(c)).join('') + '</div>') +
-      sec('typo', 'Typographies', 'Deux familles : Fraunces pour les titres (graisse modérée), Inter pour le texte, avec leurs équivalents arabes (Noto Naskh Arabic, IBM Plex Sans Arabic) et le tifinagh. Pas d’écriture manuscrite, pas de majuscules en série.',
+      sec('typo', 'Typographies', 'Deux familles : Fraunces pour les titres (graisse modérée), Inter pour le texte, avec leurs équivalents arabes (Noto Naskh Arabic, IBM Plex Sans Arabic). Pas d’écriture manuscrite, pas de majuscules en série.',
         '<div class="card card-pad">' + specimen.map((x) => '<div class="type-specimen"><span class="ds-label">' + x[0] + '</span><div>' + x[1] + '</div></div>').join('') + '</div>') +
       sec('fonds', 'Fonds', 'Une seule zone de fond, en haut de chaque page : le ciel en dégradé, le motif au trait et la mer, le même motif en perspective 3D qui avance doucement. Ailleurs, des fonds unis ; le motif revient dans le pied de page, les photos vont dans les contenus.',
         '<div class="ds-grid"><div class="ds-item"><h3>Horizon</h3><div class="ds-bg ds-horizon"><div class="zone-sky"></div><div class="zone-motif"></div><div class="zone-sea"><div class="zone-plane"></div></div></div><span class="ds-label">Haut de chaque page, sous l’en-tête</span></div>' +
         '<div class="ds-item"><h3>Uni</h3><div class="ds-bg" style="background:var(--surface-2)"></div><span class="ds-label">Blanc et écume, partout ailleurs</span></div>' +
         '<div class="ds-item"><h3>Motif</h3><div class="ds-bg ds-motif"></div><span class="ds-label">Ciel de l’horizon et pied de page</span></div>' +
-        '<div class="ds-item"><h3>Photo</h3><div class="ds-bg" style="background:var(--img-port) 74% 50% / cover"></div><span class="ds-label">Dans les contenus (photo provisoire)</span></div></div>') +
-      sec('mouvement', 'Mouvement', 'Des animations légères, qui servent l’écoute. Presque tout est en CSS, calculé par la carte graphique ; le globe est le seul canvas (24 images par seconde au plus, il se pose après 15 secondes sans geste). Rien ne tourne hors de l’écran, et tout se fige si l’on demande moins d’animations.',
+        '<div class="ds-item"><h3>Photo</h3><div class="ds-bg" style="background:var(--img-ndg) 50% 40% / cover"></div><span class="ds-label">Dans les contenus (photo provisoire)</span></div></div>') +
+      sec('mouvement', 'Mouvement', 'Des animations légères, qui servent l’écoute. Ce qui bouge en continu est en CSS, calculé par la carte graphique (transform et opacity) ; JavaScript ne sert qu’aux gestes. Rien ne tourne hors de l’écran, et tout se fige si l’on demande moins d’animations.',
         '<ul class="ic-list">' +
+        '<li>' + ic('audio') + 'Choisissez votre antenne : chaque antenne a son onde, qui court jusqu’au point « maintenant » de l’émission ; la surbrillance glisse d’une antenne à l’autre ; lecture devient pause avec une onde de choc ; à l’arrivée, les antennes entrent l’une après l’autre et les compteurs défilent</li>' +
         '<li>' + ic('sun') + 'Mer de motifs en perspective 3D (CSS, calculée par la carte graphique)</li>' +
-        '<li>' + ic('globe') + 'Globe 3D des auditeurs, à faire tourner (canvas, données de 2 Ko)</li>' +
         '<li>' + ic('headphones') + 'Mer animée du lecteur plein écran, qui suit le son (CSS)</li>' +
         '<li>' + ic('radio') + 'Fil Gazelle : un message à la fois, qui bascule en 3D</li>' +
-        '<li>' + ic('podcast') + 'Cartes qui s’inclinent sous la souris (ordinateur uniquement)</li></ul>') +
+        '<li>' + ic('podcast') + 'Cartes qui s’inclinent sous la souris (ordinateur uniquement)</li></ul>' +
+        '<h3 class="field-label" style="margin:22px 0 12px">Les signatures des antennes (en écoute)</h3><div class="card card-pad ds-sigs">' +
+        CH.map((c, i) => '<div class="ds-sig is-on" data-ant="' + c.id + '" style="' + chStyle(c) + '">' + G.chLabel(c, ['Houle lente', 'Respiration douce', 'Battements', 'La parole'][i]) +
+          '<div class="ant-track" style="--p:.72" aria-hidden="true"><div class="progress"><i></i></div><span class="ant-sig"><span class="ant-sig-in"><i></i><i></i></span></span><span class="ant-now"></span></div></div>').join('') + '</div>') +
       sec('composants', 'Composants', 'Chaque composant et ses états.',
         '<div class="ds-grid">' +
         '<div class="ds-item"><h3>Boutons</h3><div class="ds-row"><button class="btn btn-primary">Principal</button><button class="btn btn-outline">Secondaire</button></div><div class="ds-row"><button class="btn btn-ghost">Discret</button><button class="btn btn-primary" disabled>Désactivé</button></div><div class="ds-row"><button class="btn btn-wa btn-sm">' + ic('whatsapp') + 'WhatsApp</button><button class="btn btn-ghost btn-sm">Petit</button></div></div>' +
@@ -470,6 +413,6 @@
       '</div>';
   }
 
-  Object.assign(G, { pageHero, programmes, pgDesktop, pgMobile, showDetail, priere, perPrayer, calendarPrint, arrMap, arrPanel, dediForm, vocalStudio, communaute, comAgenda, quizOpts,
-    podcasts, podResults, episode, episodeBody, transcriptHtml, chaptersHtml, maghreb, soutenir, donCard, donRecap, annonceurs, apropos, designSystem, podTheme });
+  Object.assign(G, { pageHero, programmes, pgDesktop, pgMobile, showDetail, priere, perPrayer, calendarPrint, arrMap, dediForm, vocalStudio, communaute, comAgenda, quizOpts,
+    podcasts, podResults, episode, episodeBody, transcriptHtml, chaptersHtml, annonceurs, apropos, designSystem, podTheme });
 })(window.GZ);

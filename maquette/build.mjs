@@ -22,8 +22,7 @@ const FONTS = [
   ['Inter', 'inter.woff2', '100 900'],
   ['Noto Naskh Arabic', 'noto-naskh-arabic.woff2', '400 700', ARABIC],
   ['IBM Plex Sans Arabic', 'plex-arabic-400.woff2', '400'],
-  ['IBM Plex Sans Arabic', 'plex-arabic-600.woff2', '600 700'],
-  ['Noto Sans Tifinagh', 'noto-sans-tifinagh.woff2', '400']
+  ['IBM Plex Sans Arabic', 'plex-arabic-600.woff2', '600 700']
 ];
 const fonts = FONTS.map(([family, file, weight, range]) => {
   const b64 = readFileSync(join(here, 'fonts', file)).toString('base64');
@@ -32,7 +31,7 @@ const fonts = FONTS.map(([family, file, weight, range]) => {
 }).join('\n');
 
 /* Photos d'illustration (licence libre, crédits dans photos/CREDITS.txt) : variables CSS */
-const PHOTOS = [['--img-port', 'vieux-port.jpg'], ['--img-ndg', 'notre-dame-de-la-garde.jpg']];
+const PHOTOS = [['--img-ndg', 'notre-dame-de-la-garde.jpg']];
 const photos = ':root{' + PHOTOS.map(([v, file]) => v + ':url(data:image/jpeg;base64,' + readFileSync(join(here, 'photos', file)).toString('base64') + ')').join(';') + '}';
 
 /* Favicon : le logo (provisoire) dessiné par icons.js, en bleu de marque */

@@ -146,10 +146,9 @@
 
   /* ---------- Coque : barre utilitaire, header, fil, onglets, mini-lecteur, footer ---------- */
   function langSwitch() {
-    return '<div class="lang-switch" role="group" aria-label="Langue · اللغة · ⵜⵓⵜⵍⴰⵢⵜ">' +
+    return '<div class="lang-switch" role="group" aria-label="Langue · اللغة">' +
       '<button data-action="lang" data-l="fr" aria-pressed="' + (S.lang === 'fr') + '" lang="fr">FR</button>' +
-      '<button class="l-ar" data-action="lang" data-l="ar" aria-pressed="' + (S.lang === 'ar') + '" lang="ar" aria-label="العربية">ع</button>' +
-      '<button class="l-zgh" data-action="lang" data-l="zgh" aria-pressed="' + (S.lang === 'zgh') + '" lang="zgh" aria-label="Tamazight">ⵣ</button></div>';
+      '<button class="l-ar" data-action="lang" data-l="ar" aria-pressed="' + (S.lang === 'ar') + '" lang="ar" aria-label="العربية">ع</button></div>';
   }
   function ramadanCounters() {
     const T = times(), s = secOfDay();
@@ -165,10 +164,9 @@
       '<span class="utility-sep util-hide-md"></span><span class="util-item util-hide-md"><span data-date-short>' + esc(G.dateShort()) + '</span> · ' + esc(hijri()) + '</span>' +
       '<span class="util-item util-hide-md">' + ic('wind') + '12 °C · ' + t('Mistral') + '</span></div>' +
       '<div class="utility-group"><button class="util-btn" data-action="search-open">' + ic('search') + '<span>' + t('Rechercher') + '</span></button>' + langSwitch() +
-      '<button class="util-btn" data-action="facile-on"><span class="aa">Aa+</span><span>' + t('Mode facile') + '</span></button>' +
-      '<a class="util-btn util-support" href="#/soutenir"' + (route() === 'soutenir' ? ' aria-current="page"' : '') + '>' + ic('heart') + '<span>' + t('Soutenir') + '</span></a></div></div></div>';
+      '<button class="util-btn" data-action="facile-on"><span class="aa">Aa+</span><span>' + t('Mode facile') + '</span></button></div></div></div>';
   }
-  const NAV = [['direct', 'Direct'], ['programmes', 'Programmes'], ['podcasts', 'Podcasts'], ['priere', 'Prière'], ['communaute', 'Communauté'], ['marseille-maghreb', 'Marseille & Maghreb']];
+  const NAV = [['direct', 'Direct'], ['programmes', 'Programmes'], ['podcasts', 'Podcasts'], ['priere', 'Prière'], ['communaute', 'Communauté']];
   function navCurrent(key) {
     const r = route();
     return r === key || (key === 'direct' && r === 'chaine');
@@ -178,12 +176,12 @@
     const listen = S.playing
       ? '<button class="btn btn-primary header-listen" data-action="open-player">' + eq() + '<span>' + t('En écoute') + ' · ' + esc(chShort(c)) + '</span></button>'
       : '<button class="btn btn-primary header-listen" data-action="listen-last"><span class="live-dot"></span><span>' + t('Écouter le direct') + '</span></button>';
-    const nextLang = S.lang === 'fr' ? 'ar' : S.lang === 'ar' ? 'zgh' : 'fr';
+    const nextLang = S.lang === 'ar' ? 'fr' : 'ar';
     return '<header class="site-header"><div class="container header-row">' + logo() +
       '<nav class="main-nav" aria-label="' + t('Navigation principale') + '"><ul>' +
       NAV.map((n) => '<li><a href="#/' + n[0] + '"' + (navCurrent(n[0]) ? ' aria-current="page"' : '') + '>' + t(n[1]) + '</a></li>').join('') + '</ul></nav>' +
       '<div class="header-actions"><div class="header-compact">' + prayerPill(true) +
-      '<button class="lang-btn-m" data-action="lang" data-l="' + nextLang + '" aria-label="Langue · اللغة">' + (S.lang === 'fr' ? '<span lang="ar" style="font-family:var(--font-ar-display);font-size:17px">ع</span>' : S.lang === 'ar' ? '<span lang="zgh" class="tif">ⵣ</span>' : 'FR') + '</button></div>' +
+      '<button class="lang-btn-m" data-action="lang" data-l="' + nextLang + '" aria-label="Langue · اللغة">' + (S.lang === 'ar' ? 'FR' : '<span lang="ar" style="font-family:var(--font-ar-display);font-size:17px">ع</span>') + '</button></div>' +
       listen + '<button class="icon-btn menu-btn" data-action="menu-open" aria-label="' + t('Menu') + '">' + ic('menu') + '</button></div></div></header>';
   }
   function tickerList() { return (S.tickerExtra || []).concat(TICKER); }
@@ -233,7 +231,7 @@
       '<div class="footer-col"><h3>' + t('Écouter') + '</h3><ul>' + CH.map((c) => '<li><a href="#/chaine/' + c.id + '" style="' + chStyle(c) + '"><span class="dot"></span>' + esc(chName(c)) + '</a></li>').join('') +
       '<li><a href="#/podcasts">' + t('Podcasts') + '</a></li></ul></div>' +
       '<div class="footer-col"><h3>' + t('La radio') + '</h3><ul><li><a href="#/a-propos">' + t('À propos') + '</a></li><li><a href="#/programmes">' + t('Programmes') + '</a></li>' +
-      '<li><a href="#/a-propos" data-anchor="antenne">' + t('Passer à l’antenne') + '</a></li><li><a href="#/annonceurs">' + t('Annonceurs') + '</a></li><li><a href="#/soutenir">' + t('Soutenir') + '</a></li><li><a href="#/design-system">' + t('Design system') + '</a></li></ul></div>' +
+      '<li><a href="#/a-propos" data-anchor="antenne">' + t('Passer à l’antenne') + '</a></li><li><a href="#/annonceurs">' + t('Annonceurs') + '</a></li><li><a href="#/design-system">' + t('Design system') + '</a></li></ul></div>' +
       '<div class="footer-col"><h3>' + t('Contact') + '</h3><ul><li><a href="#/a-propos" data-anchor="contact">' + ic('pin') + (r ? '[عنوان الاستوديو]، مرسيليا' : '[Adresse du studio], Marseille') + '</a></li>' +
       '<li><a href="#/a-propos" data-anchor="contact">' + ic('phone') + '04 XX XX XX XX</a></li><li><a href="#" data-action="toast" data-msg="WhatsApp : lien simulé dans la maquette">' + ic('whatsapp') + t('WhatsApp du studio') + '</a></li></ul>' +
       '<h3 style="margin-top:22px">' + t('Réseaux') + '</h3><div class="socials">' + ['instagram', 'tiktok', 'facebook', 'youtube', 'whatsapp'].map((s) => '<a href="#" data-action="toast" data-msg="Réseau social : lien simulé dans la maquette" aria-label="' + s + '">' + ic(s) + '</a>').join('') + '</div>' +
@@ -242,7 +240,7 @@
       '<div class="footer-bottom"><div class="container"><span>' + (r ? '© 2026 راديو غزالة · 98 إف إم مرسيليا' : '© 2026 Radio Gazelle · 98 FM Marseille') + '</span><nav aria-label="' + t('Informations légales') + '">' +
       ['Mentions légales', 'Données personnelles', 'Cookies'].map((x) => '<a href="#" data-action="toast" data-msg="Page légale : à rédiger avec la radio">' + t(x) + '</a>').join('') +
       '<span>' + t('Maquette — contenus fictifs') + '</span></nav>' +
-      '<p class="footer-credits" lang="fr" dir="ltr">Photos provisoires (Wikimedia Commons, licence CC BY-SA 3.0) : « Marseille Vieux Port Night », Benh LIEU SONG ; « Basilique Notre-Dame de la Garde », José Luiz. À remplacer par les photos de la radio.</p></div></div></footer>';
+      '<p class="footer-credits" lang="fr" dir="ltr">Photo provisoire (Wikimedia Commons, licence CC BY-SA 3.0) : « Basilique Notre-Dame de la Garde », José Luiz. À remplacer par les photos de la radio.</p></div></div></footer>';
   }
 
   Object.assign(G, {

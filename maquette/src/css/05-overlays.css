@@ -324,8 +324,6 @@ body.is-facile { --player-h: 0px; --tabbar-h: 0px; }
 /* ---------- Saisons et temps forts : des bandeaux sobres ---------- */
 .banner-yennayer { background: var(--sun-soft); color: var(--text); border-bottom: 1px solid color-mix(in srgb, var(--sun) 40%, transparent); }
 .yz-title { font: 600 20px/1.25 var(--font-display); font-variation-settings: var(--title-axes); }
-.yz-title .tif { font-weight: 400; color: var(--sun-text); }
-.yaz { font-family: var(--font-tif); font-size: 1.25em; line-height: 1; color: var(--brand); }
 .banner-aid { background: var(--night); color: #C4CDD5; }
 .aid-title { font: 600 22px/1.25 var(--font-display); font-variation-settings: var(--title-axes); color: #fff; }
 .aid-title .ar { margin-inline-start: 12px; font-family: var(--font-ar-display); font-weight: 500; color: var(--sun); }
@@ -338,15 +336,6 @@ body.is-facile { --player-h: 0px; --tabbar-h: 0px; }
 .score .live-dot::after { background: none; }
 .supporters { display: flex; gap: 8px; flex: 1; min-width: 200px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, #000 80%, transparent); mask-image: linear-gradient(90deg, #000 80%, transparent); }
 .supporters span { flex: none; padding: 6px 12px; border-radius: 999px; background: rgba(255, 255, 255, .08); font-size: 13.5px; white-space: nowrap; }
-.banner-traversee { background: #0B5A86; color: #fff; }
-.banner-traversee b .ic { display: inline-block; width: 20px; height: 20px; vertical-align: -4px; }
-.trav-next { display: flex; gap: 8px; flex-wrap: wrap; }
-.trav-next span { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 10px; background: rgba(255, 255, 255, .12); font-size: 14px; font-weight: 500; }
-.trav-next time { font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
-.zgh-hello { background: var(--sun-soft); border-bottom: 1px solid color-mix(in srgb, var(--sun) 35%, transparent); }
-.zgh-hello .container { display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap; padding-block: 12px; }
-.zgh-hello b { font: 600 22px/1 var(--font-display); }
-.zgh-hello .tif { font-size: 22px; color: var(--sun-text); }
 
 /* Ramadan : la barre du haut passe en nuit, avec les heures de l'iftar et de l'imsak ; aucun décor */
 [data-season=ramadan] .utility { background: var(--night); color: #B5BFC8; border-color: transparent; }
@@ -420,7 +409,6 @@ body:dir(rtl) { font-family: var(--font-ar); }
 :is(.tnum, .pt-time):dir(rtl) { font-family: var(--font-text); }
 [dir=rtl] [lang=fr] { font-family: var(--font-text); }
 [dir=rtl] [lang=fr] :is(h1, h2, h3) { font-family: var(--font-display); }
-[lang=zgh] .tif, .tif { font-family: var(--font-tif); }
 
 /* ---------- Mouvement réduit ---------- */
 @media (prefers-reduced-motion: reduce) {

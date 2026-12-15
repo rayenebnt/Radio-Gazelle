@@ -65,8 +65,8 @@
       { s: '07:00', e: '09:00', t: 'La Revue des assos', h: 'Hakim Saïdi', type: 'Info', d: 'L’actualité associative de la semaine.' },
       { s: '09:00', e: '11:00', t: 'Citoyens de Marseille', h: 'Hakim Saïdi', type: 'Débat', d: 'Logement, transports, écoles : les élus face aux habitants.' },
       { s: '11:00', e: '13:00', t: 'La Tribune des assos', h: 'Malika Ferhat', type: 'Débat', d: 'Chaque jour, une association présente son action.' },
-      { s: '13:00', e: '14:30', t: 'L’Agora', h: 'Leïla Mansouri', type: 'Débat', d: 'Transmettre l’arabe et le tamazight à nos enfants.',
-        ar: { t: 'المنتدى', d: 'نقل العربية والأمازيغية إلى أبنائنا', h: 'ليلى منصوري' } },
+      { s: '13:00', e: '14:30', t: 'L’Agora', h: 'Leïla Mansouri', type: 'Débat', d: 'Transmettre la langue des parents à nos enfants.',
+        ar: { t: 'المنتدى', d: 'نقل لغة الآباء إلى أبنائنا', h: 'ليلى منصوري' } },
       { s: '14:30', e: '16:00', t: 'Femmes en mouvement', h: 'Malika Ferhat', type: 'Débat', d: 'Paroles de femmes engagées dans les quartiers.' },
       { s: '16:00', e: '18:00', t: 'Jeunesse & Avenir', h: 'Sami Khelil', type: 'Jeunesse', d: 'Les jeunes débattent de leur avenir.' },
       { s: '18:00', e: '20:00', t: 'Le Grand Débat du soir', h: 'Leïla Mansouri & Hakim Saïdi', type: 'Débat', d: 'Un sujet, des invités, vos questions.' },
@@ -101,7 +101,7 @@
     '98fm': { a: 'Dahmane El Harrachi', t: 'Ya Rayah', ar: 'دحمان الحراشي — يا الرايح',
       prev: [['13:29', 'Boudjemaa El Ankis', 'Rah El Ghali Rah'], ['13:22', 'El Hachemi Guerouabi', 'El Bareh'], ['13:14', 'El Hadj M’Hamed El Anka', 'El H’mam']] },
     'musique': { a: 'Lyna B. feat. Zak 13', t: 'Ya Bahr', ar: 'لينا ب. — يا بحر',
-      prev: [['13:30', 'Nassim & Kenza', 'Marseille-Oran'], ['13:26', 'MC Baraka', 'Vieux-Port'], ['13:21', 'Inès Soul', 'Tamurt']] }
+      prev: [['13:30', 'Nassim & Kenza', 'Marseille-Oran'], ['13:26', 'MC Baraka', 'Vieux-Port'], ['13:21', 'Inès Soul', 'Rivages']] }
   };
 
   var LISTENERS = { '98fm': 2315, solidarite: 642, musique: 1487, debats: 873 };
@@ -129,7 +129,7 @@
     'debats': [
       ['Transmettre la langue, ce n’est pas seulement l’école, c’est d’abord la maison.', 'نقل اللغة ليس فقط مسؤولية المدرسة، بل البيت أولًا.'],
       ['Rania, du 13e, demande s’il faudrait des cours d’arabe dans les écoles publiques.', 'رانيا من الدائرة 13 تسأل إن كان يجب تدريس العربية في المدارس العمومية.'],
-      ['Pour le tamazight, plusieurs associations proposent déjà des ateliers le samedi.', 'بالنسبة للأمازيغية، تقترح عدة جمعيات ورشات يوم السبت.'],
+      ['Plusieurs associations du quartier proposent déjà des ateliers de langue le samedi.', 'تقترح عدة جمعيات في الحي ورشات لغة يوم السبت.'],
       ['Votre avis compte : le sondage est ouvert jusqu’à la fin de l’émission.', 'رأيكم مهم: التصويت مفتوح حتى نهاية البرنامج.']
     ]
   };
@@ -214,7 +214,7 @@
       chap: [['00:00', 'La maison de Djeha'], ['04:10', 'Le clou'], ['08:30', 'La morale']] },
     { id: 'p3', ch: 'debats', show: 'L’Agora', t: 'Transmettre nos langues', dur: 52, date: '11 déc.', lang: 'Français · darija',
       t_ar: 'المنتدى — نقل لغاتنا',
-      sum: 'Parents, enseignants et associations débattent : comment transmettre l’arabe et le tamazight à la nouvelle génération ?',
+      sum: 'Parents, enseignants et associations débattent : comment transmettre l’arabe et la darija à la nouvelle génération ?',
       chap: [['00:00', 'Le constat'], ['12:20', 'À la maison'], ['25:45', 'À l’école'], ['39:10', 'Vos questions']] },
     { id: 'p4', ch: 'solidarite', show: 'Vos droits, vos démarches', t: 'Retraite des chibanis : ce qui change', dur: 41, date: '9 déc.', lang: 'Français · arabe',
       t_ar: 'حقوقكم — تقاعد المهاجرين القدامى: ما الذي يتغير',
@@ -266,49 +266,12 @@
       t_ar: 'يناير 2977: الاحتفال برأس السنة الأمازيغية', wd_ar: 'الثلاثاء', mon_ar: 'جانفي', place_ar: 'قاعة الحفلات' }
   ];
 
-  var MAGHREB = [
-    { c: 'Alger', ar: 'الجزائر', temp: 16, w: 'sun', tz: 1 },
-    { c: 'Oran', ar: 'وهران', temp: 15, w: 'cloud-sun', tz: 1 },
-    { c: 'Constantine', ar: 'قسنطينة', temp: 11, w: 'cloud', tz: 1 },
-    { c: 'Béjaïa', ar: 'بجاية', temp: 15, w: 'sun', tz: 1 },
-    { c: 'Tunis', ar: 'تونس', temp: 15, w: 'sun', tz: 1 },
-    { c: 'Sfax', ar: 'صفاقس', temp: 17, w: 'sun', tz: 1 },
-    { c: 'Casablanca', ar: 'الدار البيضاء', temp: 18, w: 'cloud-sun', tz: 1 },
-    { c: 'Oujda', ar: 'وجدة', temp: 13, w: 'sun', tz: 1 },
-    { c: 'Tanger', ar: 'طنجة', temp: 16, w: 'wind', tz: 1 }
-  ];
-
-  var RATES = [
-    { code: 'DZD', label: 'Dinar algérien', ar: 'دينار جزائري', v: '151,20' },
-    { code: 'MAD', label: 'Dirham marocain', ar: 'درهم مغربي', v: '10,74' },
-    { code: 'TND', label: 'Dinar tunisien', ar: 'دينار تونسي', v: '3,41' }
-  ];
-
-  /* Carte « On vous écoute depuis… » (somme = total des auditeurs des 4 antennes) */
-  var LISTENER_CITIES = [
-    { c: 'Marseille', ar: 'مرسيليا', lon: 5.37, lat: 43.30, n: 3345, main: true },
-    { c: 'Alger', ar: 'الجزائر', lon: 3.06, lat: 36.75, n: 412, main: true, la: 'end' },
-    { c: 'Oran', ar: 'وهران', lon: -0.64, lat: 35.70, n: 356, main: true },
-    { c: 'Tunis', ar: 'تونس', lon: 10.18, lat: 36.81, n: 214, main: true },
-    { c: 'Casablanca', ar: 'الدار البيضاء', lon: -7.59, lat: 33.57, n: 187, main: true },
-    { c: 'Constantine', ar: 'قسنطينة', lon: 6.61, lat: 36.37, n: 128 },
-    { c: 'Oujda', ar: 'وجدة', lon: -1.91, lat: 34.68, n: 96, main: true },
-    { c: 'Béjaïa', ar: 'بجاية', lon: 5.08, lat: 36.75, n: 74 },
-    { c: 'Tanger', ar: 'طنجة', lon: -5.80, lat: 35.77, n: 61 },
-    { c: 'Paris', ar: 'باريس', lon: 2.35, lat: 48.86, n: 221, main: true },
-    { c: 'Lyon', ar: 'ليون', lon: 4.84, lat: 45.76, n: 84 }
-  ];
-  var LISTENER_FAR = [
-    { c: 'Bruxelles', ar: 'بروكسل', lon: 4.35, lat: 50.85, n: 58 }, { c: 'Montréal', ar: 'مونتريال', lon: -73.57, lat: 45.50, n: 43 },
-    { c: 'Londres', ar: 'لندن', lon: -0.13, lat: 51.51, n: 21 }, { c: 'Dubaï', ar: 'دبي', lon: 55.27, lat: 25.20, n: 17 }
-  ];
-
   var ASSOCIATIONS = [
     { n: 'Les Voix du 3e', dom: 'Culture', arr: '3e', d: 'Ateliers de théâtre et d’écriture pour les jeunes.', next: 'Lecture publique · ven. 18 déc.' },
     { n: 'Solidarité Nord', dom: 'Solidarité', arr: '15e', d: 'Maraudes et distribution de repas chauds.', next: 'Maraude · tous les soirs, 20 h' },
     { n: 'Femmes d’ici et d’ailleurs', dom: 'Femmes', arr: '13e', d: 'Alphabétisation, cours de français et sorties culturelles.', next: 'Café-langues · jeu. 17 déc.' },
     { n: 'Réussir Ensemble', dom: 'Éducation', arr: '14e', d: 'Soutien scolaire du CP au lycée.', next: 'Inscriptions ouvertes' },
-    { n: 'Racines & Avenir', dom: 'Culture', arr: '1er', d: 'Cours d’arabe et de tamazight pour les enfants.', next: 'Atelier tamazight · sam. 19 déc.' },
+    { n: 'Racines & Avenir', dom: 'Culture', arr: '1er', d: 'Cours d’arabe pour les enfants, du CP au collège.', next: 'Atelier d’arabe · sam. 19 déc.' },
     { n: 'Massilia Foot Quartiers', dom: 'Sport', arr: '16e', d: 'Football pour les 8-17 ans, valeurs et entraide.', next: 'Tournoi solidaire · dim. 20 déc.' }
   ];
 
@@ -316,11 +279,11 @@
     q: 'Vos enfants parlent-ils la langue de leurs grands-parents ?',
     o: [{ t: 'Oui, couramment', v: 309 }, { t: 'Un peu', v: 656 }, { t: 'Non', v: 321 }],
     questions: [
-      { id: 'q1', n: 'Rania', p: '13e', t: 'Faut-il des cours d’arabe et de tamazight dans les écoles publiques de Marseille ?', v: 128 },
+      { id: 'q1', n: 'Rania', p: '13e', t: 'Faut-il des cours d’arabe dans les écoles publiques de Marseille ?', v: 128 },
       { id: 'q2', n: 'Mounir', p: '14e', t: 'Comment motiver un ado qui refuse de parler arabe à la maison ?', v: 96 },
-      { id: 'q3', n: 'Katia', p: 'Aubagne', t: 'Existe-t-il des cours de tamazight pour adultes à Marseille ?', v: 71 },
+      { id: 'q3', n: 'Katia', p: 'Aubagne', t: 'Existe-t-il des cours d’arabe pour adultes à Marseille ?', v: 71 },
       { id: 'q4', n: 'Sabrina', p: '3e', t: 'Les dessins animés en arabe, une bonne idée pour les petits ?', v: 44 },
-      { id: 'q5', n: 'Yacine', p: '15e', t: 'Mes enfants mélangent français, darija et kabyle : c’est grave ?', v: 37 }
+      { id: 'q5', n: 'Yacine', p: '15e', t: 'Mes enfants mélangent français et darija : c’est grave ?', v: 37 }
     ],
     next: [
       { t: 'Ramadan au travail : comment en parler avec son employeur ?', v: 412 },
@@ -334,12 +297,12 @@
     { a: 'Lyna B. feat. Zak 13', t: 'Ya Bahr', tr: '=', v: 2841 },
     { a: 'Nassim & Kenza', t: 'Marseille-Oran', tr: '+2', v: 2410 },
     { a: 'MC Baraka', t: 'Vieux-Port', tr: '-1', v: 2268 },
-    { a: 'Inès Soul', t: 'Tamurt', tr: '+3', v: 1987 },
+    { a: 'Inès Soul', t: 'Rivages', tr: '+3', v: 1987 },
     { a: 'Cheb Walid 13', t: 'Ghzala', tr: 'new', v: 1764 },
     { a: 'Sarah Andalouse', t: 'Ya Lalla', tr: '-2', v: 1520 },
     { a: 'DJ Nassim', t: 'Raï Night Anthem', tr: '=', v: 1331 },
     { a: 'Amir El Bahdja', t: 'Alger-Marseille', tr: '+1', v: 1206 },
-    { a: 'Kahina', t: 'Azul Massilia', tr: '-3', v: 1104 },
+    { a: 'Kahina', t: 'Lumière de Massilia', tr: '-3', v: 1104 },
     { a: 'Les Frères du 15', t: 'Hasta la Joliette', tr: 'new', v: 987 }
   ];
 
@@ -426,13 +389,6 @@
     ]
   };
 
-  var COMMERCES = [
-    { n: 'Pâtisserie El Bahdja', arr: '1er', k: 'Pâtisseries orientales', o: '−10 % pour les auditeurs' },
-    { n: 'Restaurant Le Tlemcen', arr: '3e', k: 'Couscous & grillades', o: 'Thé offert le vendredi' },
-    { n: 'Épicerie du Maghreb', arr: '14e', k: 'Épices, dattes et produits du Maghreb', o: 'Livraison gratuite dès 30 €' },
-    { n: 'Librairie Ibn Khaldoun', arr: '1er', k: 'Livres en arabe et en français', o: 'Coin lecture pour enfants' }
-  ];
-
   /* Arabe des émissions (titres, descriptions, animateurs) : à faire relire par un arabophone */
   var SCHEDULE_AR = {
     'Douceurs du matin': { t: 'نسمات الصباح', d: 'أندلسي ومالوف وغرناطي لصباح هادئ.' },
@@ -478,15 +434,6 @@
     });
   });
 
-  var FERRIES = [
-    { h: '12:00', d: 'Alger', ar: 'الجزائر', q: 'Terminal A', s: 'Embarquement', s_ar: 'الصعود جارٍ', k: 'board' },
-    { h: '13:30', d: 'Tunis', ar: 'تونس', q: 'Terminal B', s: 'À l’heure', s_ar: 'في الموعد', k: 'ok' },
-    { h: '15:00', d: 'Oran', ar: 'وهران', q: 'Terminal A', s: 'Retard 30 min', s_ar: 'تأخير 30 دقيقة', k: 'late' },
-    { h: '17:00', d: 'Béjaïa', ar: 'بجاية', q: 'Terminal A', s: 'À l’heure', s_ar: 'في الموعد', k: 'ok' },
-    { h: '19:00', d: 'Skikda', ar: 'سكيكدة', q: 'Terminal B', s: 'À l’heure', s_ar: 'في الموعد', k: 'ok' },
-    { h: '20:30', d: 'Tanger Med', ar: 'طنجة المتوسط', q: 'Terminal C', s: 'À l’heure', s_ar: 'في الموعد', k: 'ok' }
-  ];
-
   /* Tuiles des 16 arrondissements : [numéro, quartier repère, colonne, ligne] */
   var ARRONDISSEMENTS = [
     [16, 'L’Estaque', 0, 0], [15, 'Saint-Louis', 1, 0], [14, 'La Busserine', 2, 0], [13, 'Malpassé', 3, 0],
@@ -512,11 +459,11 @@
   root.GZData = {
     CHANNELS: CHANNELS, SCHEDULE: SCHEDULE, TYPES: TYPES, HOSTS: HOSTS, NOW_PLAYING: NOW_PLAYING,
     LISTENERS: LISTENERS, CAPTIONS: CAPTIONS, CHAT: CHAT, NEWS: NEWS, DEDICACES: DEDICACES,
-    DEDICACES_POOL: DEDICACES_POOL, POLL_HOME: POLL_HOME, PODCASTS: PODCASTS, EVENTS: EVENTS, MAGHREB: MAGHREB,
-    RATES: RATES, LISTENER_CITIES: LISTENER_CITIES, LISTENER_FAR: LISTENER_FAR, ASSOCIATIONS: ASSOCIATIONS,
+    DEDICACES_POOL: DEDICACES_POOL, POLL_HOME: POLL_HOME, PODCASTS: PODCASTS, EVENTS: EVENTS,
+    ASSOCIATIONS: ASSOCIATIONS,
     DEBATE: DEBATE, TOP: TOP, TALENTS: TALENTS, MEMOIRE: MEMOIRE, DROITS: DROITS, PERMANENCES: PERMANENCES,
     ENTRAIDE: ENTRAIDE, EMPLOIS: EMPLOIS, CONSULATS: CONSULATS, MOSQUEES: MOSQUEES, CARNET: CARNET,
-    COMMERCES: COMMERCES, FERRIES: FERRIES, ARRONDISSEMENTS: ARRONDISSEMENTS, IFTARS: IFTARS,
+    ARRONDISSEMENTS: ARRONDISSEMENTS, IFTARS: IFTARS,
     GRILLE_RAMADAN: GRILLE_RAMADAN,
     SIM: { y: 2026, m: 12, d: 14, h: 13, min: 34 }
   };

@@ -1,6 +1,6 @@
 /* ==========================================================================
    Pages intérieures : chaînes, grille, prière, communauté, podcasts,
-   Marseille & Maghreb, soutenir, annonceurs, à propos, design system
+   annonceurs, à propos, design system
    Fonds unis, couleur des antennes en repère discret (pastille, liseré, pochette).
    ========================================================================== */
 .ct { color: var(--c-deep, var(--c)); }
@@ -87,7 +87,6 @@
 .word-big { font: 600 32px/1.1 var(--font-display); font-variation-settings: var(--title-axes); letter-spacing: -.02em; }
 .word-native { font-size: 26px; line-height: 1.45; color: var(--brand); }
 .word-native.ar { font-family: var(--font-ar-display); font-weight: 600; }
-.word-native.tif { font-family: var(--font-tif); }
 .proverb-card { padding: 26px; border-radius: var(--radius); background: var(--surface-2); border: 1px solid var(--line); display: grid; gap: 12px; align-content: start; }
 .proverb-ar { font: 600 27px/1.6 var(--font-ar-display); color: var(--brand); }
 .proverb-fr { font-size: 17px; font-weight: 500; }
@@ -279,65 +278,16 @@
 .fete .reserve { font-size: 12.5px; color: var(--muted); font-style: italic; }
 
 /* ---------- Arrondissements ---------- */
-.arr-wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 20px; align-items: start; }
 .arr-map { position: relative; display: grid; grid-template-columns: 70px repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(4, 96px); gap: 6px; padding: 14px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line); }
 .arr-sea { grid-column: 1; grid-row: 1 / span 4; border-radius: 14px; background: linear-gradient(180deg, #DCEAF3, #C9DDEA); display: grid; place-items: center; overflow: hidden; }
 .arr-sea span { writing-mode: vertical-rl; transform: rotate(180deg); font: 600 12px/1 var(--font-text); letter-spacing: .06em; color: var(--brand-deep); }
 .arr-tile { position: relative; display: grid; align-content: space-between; padding: 10px 11px; border-radius: 12px; text-align: start; background: color-mix(in srgb, var(--brand) calc(var(--d, 0) * 5% + 5%), var(--surface)); border: 1px solid transparent; transition: transform .15s, border-color .2s, background-color .2s; }
-.arr-tile:hover { transform: translateY(-2px); border-color: var(--brand); }
 .arr-tile b { font: 600 21px/1 var(--font-display); color: var(--brand-deep); }
 .arr-tile b sup { font-size: 11px; }
 .arr-tile span { font-size: 11.5px; font-weight: 500; color: var(--text); line-height: 1.2; }
-.arr-tile .arr-count { position: absolute; top: 9px; inset-inline-end: 9px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; display: grid; place-items: center; background: var(--surface); font-size: 11px; font-weight: 600; color: var(--brand); }
-.arr-tile[aria-pressed=true] { background: var(--brand); border-color: var(--brand); }
-.arr-tile[aria-pressed=true] b, .arr-tile[aria-pressed=true] span { color: var(--brand-ink); }
-.arr-tile[aria-pressed=true] .arr-count { background: color-mix(in srgb, var(--brand-ink) 20%, transparent); color: var(--brand-ink); }
 .arr-pin { position: absolute; bottom: 8px; inset-inline-end: 8px; color: var(--live); }
 .arr-pin.is-port { color: var(--brand); }
-.arr-tile[aria-pressed=true] .arr-pin { color: #fff; }
 .arr-pin .ic { width: 18px; height: 18px; }
-.arr-panel { padding: 22px; }
-.arr-panel h3 { font-size: 24px; }
-.arr-items { display: grid; gap: 8px; margin-top: 14px; }
-.arr-it { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; align-items: center; padding: 11px 12px; border-radius: 14px; background: var(--surface-2); }
-.arr-it .ic-wrap { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--surface); color: var(--c-deep, var(--brand)); }
-.arr-it b { display: block; font-weight: 600; font-size: 14.5px; }
-.arr-it span { font-size: 12.5px; color: var(--muted); }
-
-/* ---------- Départs du port (tableau sobre) ---------- */
-.departures { padding: 22px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-1); }
-.dep-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
-.dep-title { display: flex; align-items: center; gap: 10px; font: 600 19px/1.2 var(--font-display); font-variation-settings: var(--title-axes); }
-.dep-title .ic { width: 22px; height: 22px; color: var(--brand); }
-.dep-clock { font: 600 16px/1 var(--font-text); color: var(--muted); }
-.dep-scroll { overflow-x: auto; scrollbar-width: thin; }
-.dep-table { width: 100%; border-collapse: collapse; font-size: 15px; }
-.dep-table th { text-align: start; font: 500 13px/1 var(--font-text); color: var(--muted); padding: 10px; border-bottom: 1px solid var(--line); }
-.dep-table td { padding: 12px 10px; border-bottom: 1px solid var(--line); }
-.dep-table tr:last-child td { border-bottom: 0; }
-.dep-h { font-weight: 600; font-variant-numeric: tabular-nums; }
-.dep-dest { display: grid; gap: 3px; }
-.dep-dest b { font-weight: 600; }
-.dep-dest small { font: 500 13px/1.2 var(--font-ar); color: var(--muted); }
-.dep-q { color: var(--muted); }
-.dep-status { display: inline-flex; align-items: center; padding: 5px 10px; border-radius: 999px; font: 600 12.5px/1 var(--font-text); white-space: nowrap; }
-.dep-status.ok { background: var(--ok-soft); color: var(--ok); }
-.dep-status.late { background: var(--sun-soft); color: var(--sun-text); }
-.dep-status.board { background: var(--live-soft); color: var(--live); }
-.tips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.tip { display: grid; gap: 8px; padding: 18px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); }
-.tip .ic { width: 24px; height: 24px; color: var(--brand); }
-.tip b { font: 600 16px/1.25 var(--font-text); }
-.tip span { font-size: 14px; color: var(--muted); }
-.shop { display: grid; gap: 10px; padding: 20px; align-content: start; }
-.shop-offer { display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px; border-radius: 10px; background: var(--sun-soft); color: var(--sun-text); font-size: 13px; font-weight: 600; }
-.shop-offer .ic { width: 15px; height: 15px; }
-.city-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.city-name { font: 600 18px/1.25 var(--font-display); font-variation-settings: var(--title-axes); }
-.city-temp { display: inline-flex; align-items: center; gap: 8px; font: 500 24px/1 var(--font-text); font-variant-numeric: tabular-nums; }
-.city-temp .ic { width: 24px; height: 24px; color: var(--sun-text); }
-.rate-big { font: 500 34px/1.15 var(--font-display); font-variation-settings: var(--title-axes); }
-.rate-big span { font: 600 16px var(--font-text); color: var(--muted); }
 
 /* ---------- Podcasts ---------- */
 .pod-filters { display: grid; gap: 14px; padding: 18px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); margin-bottom: 22px; }
@@ -412,16 +362,7 @@
 .filters-bar { display: flex; gap: 10px 16px; flex-wrap: wrap; align-items: center; margin-bottom: 18px; }
 .filters-bar .select { width: auto; min-height: 42px; padding: 6px 14px; border-radius: 999px; font-weight: 500; font-size: 14px; }
 
-/* ---------- Soutenir, annonceurs, à propos ---------- */
-.tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.tier { display: grid; gap: 10px; padding: 24px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line); align-content: start; }
-.tier.is-featured { position: relative; border-color: var(--brand); box-shadow: 0 0 0 1px var(--brand), var(--shadow-2); }
-.tier.is-featured::before { content: attr(data-flag); position: absolute; top: -12px; inset-inline-start: 22px; padding: 4px 10px; border-radius: 999px; background: var(--brand); color: var(--brand-ink); font-size: 12px; font-weight: 600; }
-.tier .price { font: 500 38px/1 var(--font-display); font-variation-settings: var(--title-axes); letter-spacing: -.02em; }
-.tier .price small { font: 500 15px var(--font-text); color: var(--muted); letter-spacing: 0; }
-.tier ul { display: grid; gap: 8px; margin: 6px 0 8px; }
-.tier li { display: flex; gap: 8px; font-size: 14.5px; }
-.tier li .ic { width: 18px; height: 18px; color: var(--brand); flex: none; margin-top: 2px; }
+/* ---------- Annonceurs, à propos ---------- */
 .formats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .format { display: grid; gap: 10px; padding: 22px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); align-content: start; }
 .stat-big { font: 500 38px/1 var(--font-display); font-variation-settings: var(--title-axes); letter-spacing: -.02em; }
@@ -479,11 +420,11 @@
   .hosts, .studios-tour, .formats, .values, .assos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 899px) {
-  .ch-hero .container, .prayer-hero .container, .episode, .split, .debate-live, .arr-wrap, .mosques, .carnet, .contests, .board-cols { grid-template-columns: 1fr; }
+  .ch-hero .container, .prayer-hero .container, .episode, .split, .debate-live, .mosques, .carnet, .contests, .board-cols { grid-template-columns: 1fr; }
   .ch-hero .container, .prayer-hero .container { gap: 28px; }
   .ch-live { max-width: 560px; }
   .sticky-side { position: static; }
-  .grid-3, .fetes, .tiers, .tips { grid-template-columns: 1fr; }
+  .grid-3, .fetes { grid-template-columns: 1fr; }
   .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pod-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pg { display: none; }
@@ -508,10 +449,6 @@
   .arr-tile { padding: 7px; }
   .arr-tile b { font-size: 18px; }
   .arr-tile span { font-size: 10px; }
-  .arr-tile .arr-count { display: none; }
-  .dep-table { font-size: 13px; }
-  .dep-table th, .dep-table td { padding-inline: 6px; }
-  .dep-table .dep-q { display: none; }
   .ds-grid { grid-template-columns: minmax(0, 1fr); }
   .ds-grid > * { grid-column: auto !important; }
   .per-prayer { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -523,5 +460,4 @@
   .ch-live h2 { font-size: 22px; }
   .prayer-hero .pt-time { font-size: 21px; }
   .wa-cta { padding: 20px; }
-  .city-temp { font-size: 20px; }
 }

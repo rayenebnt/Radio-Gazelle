@@ -1,13 +1,12 @@
 /* Traductions de l'interface. Clé = texte français.
-   Arabe : l'accueil et l'interface commune sont traduits (à faire relire par un arabophone).
-   Tamazight : quelques libellés en tifinagh, le reste en français (traduction à venir). */
+   Arabe : l'accueil et l'interface commune sont traduits (à faire relire par un arabophone). */
 (function (root) {
   'use strict';
 
   var AR = {
     /* Navigation et éléments communs */
     'Accueil': 'الرئيسية', 'Direct': 'مباشر', 'Programmes': 'البرامج', 'Podcasts': 'البودكاست', 'Prière': 'الصلاة',
-    'Communauté': 'مجتمعنا', 'Marseille & Maghreb': 'مرسيليا والمغرب الكبير', 'Soutenir': 'ادعمونا', 'Plus': 'المزيد',
+    'Communauté': 'مجتمعنا', 'Plus': 'المزيد',
     'Écouter le direct': 'استمع للبث المباشر', 'Mode facile': 'الوضع المبسّط', 'Rechercher': 'بحث', 'Menu': 'القائمة',
     'Le fil Gazelle': 'شريط غزالة', 'Mettre le fil en pause': 'إيقاف الشريط', 'Relancer le fil': 'تشغيل الشريط',
     'EN DIRECT': 'مباشر', 'Écouter': 'استمع', 'En écoute': 'قيد الاستماع', 'à l’écoute': 'مستمع الآن',
@@ -29,7 +28,7 @@
     'antennes en direct': 'قنوات على الهواء', 'auditeurs en ce moment': 'مستمع في هذه اللحظة',
     'Choisissez votre antenne': 'اختاروا قناتكم', 'Le son continue pendant que vous naviguez.': 'يستمر البث أثناء تصفحكم للموقع.',
     'Touches 1 à 4 pour changer d’antenne.': 'المفاتيح من 1 إلى 4 لتغيير القناة.', 'Message suivant': 'الخبر التالي',
-    'Globe des auditeurs': 'كرة المستمعين', 'Faites tourner le globe': 'أديروا الكرة الأرضية',
+
     'Raccourcis : 1 à 4 pour changer d’antenne, espace pour lecture/pause': 'اختصارات: من 1 إلى 4 لتغيير القناة، والمسافة للتشغيل أو الإيقاف',
 
     /* Prière */
@@ -49,15 +48,14 @@
     'chapitres': 'فصول', 'min': 'د',
     'Agenda de Marseille': 'أجندة مرسيليا', 'Concerts, débats, permanences et solidarité.': 'حفلات، نقاشات، استشارات وتضامن.',
     'Tous': 'الكل', 'Gratuit': 'مجاني', 'Proposer un événement': 'اقترح فعالية',
-    'De Marseille au Maghreb': 'من مرسيليا إلى المغرب الكبير', 'On vous écoute depuis…': 'يستمعون إلينا من…',
-    'Et aussi': 'وأيضًا', 'Heure et météo au Maghreb': 'الوقت والطقس في المغرب الكبير', 'même heure qu’à Marseille': 'نفس توقيت مرسيليا',
-    'Taux de change officiels': 'أسعار الصرف الرسمية', 'Taux fictifs pour la maquette': 'أسعار تجريبية للنموذج',
+
+    'Et aussi': 'وأيضًا',
+
     'Écoutez-nous partout': 'استمعوا إلينا في كل مكان', 'À Marseille et alentours': 'في مرسيليا وضواحيها',
     'Site web': 'الموقع', 'Sur ordinateur et mobile': 'على الحاسوب والهاتف', 'Application': 'التطبيق',
     'À installer sur votre téléphone': 'ثبّتوه على هاتفكم', 'Enceintes connectées': 'السماعات الذكية',
     'WhatsApp': 'واتساب', 'Rejoignez notre chaîne': 'انضموا إلى قناتنا',
-    'Soutenir la radio': 'ادعموا الإذاعة', 'Votre don fait vivre une radio libre, locale et solidaire.': 'بتبرعكم تستمر إذاعة حرة ومحلية ومتضامنة.',
-    'Ponctuel': 'مرة واحدة', 'Mensuel': 'شهريًا', 'Autre': 'مبلغ آخر', 'Je donne': 'أتبرع', 'Devenir membre': 'كن عضوًا',
+
     'Devenir partenaire / annonceur': 'كن شريكًا / معلنًا', 'Touchez toute la communauté maghrébine de Marseille.': 'تواصلوا مع الجالية المغاربية في مرسيليا.',
     'Kit média': 'الملف الإعلامي', 'Nous contacter': 'اتصلوا بنا', 'auditeurs par semaine': 'مستمع أسبوعيًا',
     'auditeurs en ligne / mois': 'مستمع عبر الإنترنت شهريًا', 'chiffres à fournir': 'أرقام سيقدمها الراديو',
@@ -99,16 +97,16 @@
     'Toute l’équipe de Radio Gazelle vous souhaite une belle fête.': 'فريق راديو غزالة يتمنى لكم عيدًا سعيدًا.',
     'Bonne année amazighe ! Fête de Yennayer le 12 janvier, salle des fêtes du 2e.': 'سنة أمازيغية سعيدة! احتفال يناير يوم 12 يناير في قاعة الحفلات بالدائرة الثانية.',
     'Soir de match': 'ليلة المباراة', 'Spéciale Virage Gazelle sur Gazelle Musique': 'حلقة خاصة «فيراج غزالة» على غزالة موسيقى',
-    'Mur des supporters': 'جدار المشجعين', 'Saison des traversées': 'موسم العبور', 'Départs du port de Marseille': 'المغادرون من ميناء مرسيليا',
-    'Tous les départs': 'كل الرحلات', '4 directs': '4 قنوات مباشرة', 'Reportage': 'تقرير', 'Participez': 'شاركوا',
+    'Mur des supporters': 'جدار المشجعين',
+    '4 directs': '4 قنوات مباشرة', 'Reportage': 'تقرير', 'Participez': 'شاركوا',
     'Dédicaces, messages vocaux, votes : la radio, c’est vous.': 'إهداءات ورسائل صوتية وتصويت: الإذاعة هي أنتم.', 'Relancer le défilement': 'استئناف التمرير',
     'Mettre le défilement en pause': 'إيقاف التمرير مؤقتًا', 'Enregistrer': 'سجّل', 'Réécouter': 'إعادة الاستماع', 'Précédent': 'السابق', 'Suivant': 'التالي',
     'Filtrer par antenne': 'تصفية حسب القناة', 'Tous les podcasts': 'كل البودكاست', 'Sortir': 'أنشطة وخرجات', 'Filtrer par quartier': 'تصفية حسب الحي',
     'Tous les quartiers': 'كل الأحياء', 'Aucun événement dans ce quartier cette semaine.': 'لا توجد فعاليات في هذا الحي هذا الأسبوع.',
-    'Une radio, deux rives': 'إذاعة واحدة وضفتان', 'La Méditerranée nous sépare, la radio nous relie.': 'يفرّقنا البحر الأبيض المتوسط وتجمعنا الإذاعة.',
-    'Auditeurs connectés en ce moment (simulation)': 'المستمعون المتصلون الآن (محاكاة)', 'Carte des auditeurs': 'خريطة المستمعين',
-    'et 23 autres pays': 'و23 بلدًا آخر', 'Sur la FM, en ligne et dans votre poche': 'على FM وعلى الإنترنت وفي جيبكم',
-    'Lien simulé dans la maquette': 'رابط تجريبي في النموذج', 'Fréquence du don': 'وتيرة التبرع', 'Khatma collective': 'ختمة جماعية',
+    'Une radio, deux rives': 'إذاعة واحدة وضفتان',
+    'Carte des auditeurs': 'خريطة المستمعين',
+    'Sur la FM, en ligne et dans votre poche': 'على FM وعلى الإنترنت وفي جيبكم',
+    'Lien simulé dans la maquette': 'رابط تجريبي في النموذج', 'Khatma collective': 'ختمة جماعية',
     'Chacun réserve un hizb : ensemble, on termine la lecture du Coran.': 'كل واحد يحجز حزبًا، ومعًا نختم القرآن الكريم.', 'ahzab réservés': 'أحزاب محجوزة',
     'Votre hizb': 'حزبكم', 'réservé': 'محجوز', 'Le Ramadan avec Radio Gazelle': 'رمضان مع راديو غزالة',
     'Horaires, programmes spéciaux, recettes et solidarité.': 'المواقيت والبرامج الخاصة والوصفات والتضامن.', 'Aujourd’hui à Marseille': 'اليوم في مرسيليا',
@@ -117,7 +115,7 @@
     'la soupe de blé vert concassé, agneau, tomate et coriandre.': 'حساء القمح الأخضر المجروش باللحم والطماطم والكزبرة.',
     'Demain : bourek à la viande. Puis harira et msemen.': 'غدًا: بوراك باللحم، ثم الحريرة والمسمن.',
     'Recette complète : à fournir par la radio': 'الوصفة الكاملة: تقدّمها الإذاعة', 'Voir la recette': 'شاهد الوصفة', 'Iftars solidaires': 'إفطارات تضامنية',
-    'Voir sur la carte': 'على الخريطة', 'Zakat al-Fitr': 'زكاة الفطر',
+    'Zakat al-Fitr': 'زكاة الفطر',
     'Montant 2027 : [annoncé par les instances religieuses]': 'مبلغ 2027: [تعلنه الهيئات الدينية]',
     'Associations partenaires : Solidarité Nord, Réussir Ensemble, Femmes d’ici et d’ailleurs.': 'الجمعيات الشريكة: Solidarité Nord وRéussir Ensemble وFemmes d’ici et d’ailleurs.',
     'Paiement simulé dans la maquette': 'دفع تجريبي في النموذج', 'Verser ma zakat': 'أُخرج زكاتي', 'De la part de': 'من طرف',
@@ -125,14 +123,13 @@
     'Créez votre carte avec votre prénom et partagez-la sur WhatsApp.': 'أنشئوا بطاقتكم باسمكم وشاركوها على واتساب.', 'Votre prénom': 'اسمكم',
     'Formule': 'العبارة', 'Carte prête à partager sur WhatsApp (simulation)': 'البطاقة جاهزة للمشاركة على واتساب (محاكاة)',
     'Partager sur WhatsApp': 'شارك على واتساب', 'Image téléchargée (simulation)': 'تم تنزيل الصورة (محاكاة)', 'Télécharger': 'تنزيل', 'Heure': 'الساعة',
-    'Destination': 'الوجهة', 'Quai': 'الرصيف', 'Statut': 'الحالة', 'Bon voyage à tous !': 'رحلة سعيدة للجميع!',
-    'Les départs du jour, nos conseils et vos dédicaces « Bon voyage ».': 'رحلات اليوم ونصائحنا وإهداءاتكم «رحلة سعيدة».',
-    'Tout sur la traversée': 'كل شيء عن العبور', 'Nos 4 antennes en direct': 'قنواتنا الأربع على الهواء',
+
+    'Nos 4 antennes en direct': 'قنواتنا الأربع على الهواء',
     'Choisissez votre antenne : vous pouvez zapper à tout moment sans couper la navigation.': 'اختاروا قناتكم: يمكنكم التنقل بينها في أي وقت دون أن ينقطع التصفح.',
     'À suivre': 'بعد قليل', 'Prochainement sur nos antennes': 'قريبًا على قنواتنا', 'Voir la chaîne': 'صفحة القناة',
     'Du lundi au vendredi': 'من الاثنين إلى الجمعة', 'Rappel activé': 'تم تفعيل التذكير', 'Me rappeler': 'ذكّرني',
     'Une question, une dédicace, un témoignage ?': 'سؤال، إهداء، شهادة؟', 'Écrivez directement au studio': 'اكتبوا مباشرة إلى الاستوديو',
-    'sur WhatsApp, en français, en arabe ou en tamazight.': 'على واتساب، بالفرنسية أو العربية أو الأمازيغية.', 'Module signature': 'ركن مميّز',
+    'sur WhatsApp, en français ou en arabe.': 'على واتساب، بالفرنسية أو العربية.', 'Module signature': 'ركن مميّز',
     'Les anciens racontent leur Marseille, des années 1950 à aujourd’hui : le port de la Joliette, Belsunce, la Porte d’Aix…': 'كبارنا يحكون مرسيليا التي عاشوها، من الخمسينيات إلى اليوم: ميناء لاجولييت، بلزونس، بورت داكس…',
     'Aujourd’hui': 'اليوم', 'Aujourd’hui sur': 'اليوم على', 'À ne pas manquer': 'لا تفوّتوا', 'Émissions phares': 'أبرز البرامج', 'L’équipe': 'الفريق',
     'Les voix de': 'أصوات', 'Derniers podcasts': 'آخر البودكاست', 'Vous êtes en direct': 'أنتم على البث المباشر', 'Différé de': 'تأخير',
@@ -152,7 +149,7 @@
     'reprend juste après l’adhan.': 'يُستأنف مباشرة بعد الأذان.', 'Adhan en cours…': 'الأذان جارٍ…', 'Voix': 'الصوت',
     'enregistrement fourni par la radio': 'تسجيل تقدّمه الإذاعة', 'réglages dans la page Prière': 'الإعدادات في صفحة الصلاة', 'Page': 'صفحة',
     'Les 4 antennes en direct': 'القنوات الأربع على الهواء', 'La grille des 4 antennes': 'برامج القنوات الأربع', 'Le carnet': 'مناسبات الجالية',
-    'Carte des 16 arrondissements': 'خريطة الدوائر الـ16', 'Dons, adhésion, bénévolat': 'تبرعات، انخراط، تطوع',
+
     'Kit média et contact': 'الملف الإعلامي والتواصل', 'La radio, l’équipe, nous contacter': 'الإذاعة، الفريق، اتصلوا بنا', 'Émission': 'برنامج',
     'Podcast': 'بودكاست', 'Actualité': 'خبر', 'Agenda': 'الأجندة',
     'Aucun résultat. Essayez « chaâbi », « retraite » ou « Belsunce ».': 'لا توجد نتائج. جرّبوا «chaâbi» أو «retraite» أو «Belsunce».',
@@ -200,12 +197,6 @@
     'Culture': 'ثقافة', 'Musique': 'موسيقى', 'Info': 'أخبار', 'Pratique': 'خدمات', 'Rediffusion': 'إعادة'
   };
 
-  /* Tamazight : quelques libellés seulement (tifinagh). */
-  var ZGH = {
-    'Prière': 'ⵜⴰⵥⴰⵍⵍⵉⵜ', 'À la une': 'ⵉⵙⴰⵍⵍⵏ', 'Musique': 'ⴰⵥⴰⵡⴰⵏ', 'Horaires de prière': 'ⵜⴰⵥⴰⵍⵍⵉⵜ',
-    'Merci': 'ⵜⴰⵏⵎⵎⵉⵔⵜ'
-  };
-
   var lang = 'fr';
 
   function setLang(l) { lang = l; }
@@ -213,7 +204,6 @@
 
   function t(key) {
     if (lang === 'ar' && AR[key] != null) return AR[key];
-    if (lang === 'zgh' && ZGH[key] != null) return ZGH[key];
     return key;
   }
 
@@ -228,5 +218,5 @@
     return obj[field];
   }
 
-  root.GZI18n = { t: t, L: L, setLang: setLang, getLang: getLang, AR: AR, ZGH: ZGH };
+  root.GZI18n = { t: t, L: L, setLang: setLang, getLang: getLang, AR: AR };
 })(typeof window !== 'undefined' ? window : globalThis);
