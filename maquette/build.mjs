@@ -12,7 +12,7 @@ const read = (p) => readFileSync(p, 'utf8');
 const css = readdirSync(join(src, 'css')).filter((f) => f.endsWith('.css')).sort()
   .map((f) => '/* ' + f + ' */\n' + read(join(src, 'css', f))).join('\n');
 
-const JS = ['prayer', 'data', 'i18n', 'icons', 'core', 'ui', 'pages-home', 'pages-more', 'overlays', 'app'];
+const JS = ['prayer', 'data', 'i18n', 'icons', 'core', 'ui', 'pages-home', 'pages-more', 'overlays', 'fx', 'app'];
 const js = JS.map((f) => '/* ' + f + '.js */\n' + read(join(src, 'js', f + '.js'))).join('\n')
   .replace(/<\/script/gi, '<\\/script');
 

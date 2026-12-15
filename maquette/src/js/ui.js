@@ -7,7 +7,7 @@
   const IC = window.GZIcons, ic = IC.ic;
 
   const playIcon = (on) => (on ? ic('pause') : ic('play', 'ic-play'));
-  const badgeLive = (onDark) => '<span class="badge-live' + (onDark ? ' on-dark' : '') + '">' + t('En direct') + '</span>';
+  const badgeLive = (onDark) => '<span class="badge-live' + (onDark ? ' on-dark' : '') + '"><span class="bl-txt">' + t('En direct') + '</span></span>';
   /* Petit égaliseur animé (direct en lecture) */
   const eq = () => '<span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';
   const CH_ICON = { '98fm': 'radio', solidarite: 'handHeart', musique: 'music', debats: 'megaphone' };
@@ -46,10 +46,10 @@
   }
   function liveCard(c) {
     const sh = liveShow(c.id), active = c.id === S.ch, on = active && S.playing;
-    return '<article class="live-card' + (active ? ' is-active' : '') + '" style="' + chStyle(c) + '" aria-label="' + esc(chName(c)) + '">' + chLabel(c) +
+    return '<article class="live-card' + (active ? ' is-active' : '') + '" data-tilt style="' + chStyle(c) + '" aria-label="' + esc(chName(c)) + '">' + chLabel(c) +
       '<button class="round-btn' + (on ? ' is-on' : '') + '" data-action="play" data-ch="' + c.id + '" aria-label="' + esc(listenLabel(c)) + '">' + playIcon(on) + '</button>' +
       '<h3>' + esc(showTitle(sh)) + '</h3><p class="live-host">' + esc(hostLine(sh)) + '</p>' + liveNp(c, sh) +
-      '<div class="live-prog"><div class="progress" aria-hidden="true"><i data-progress="' + c.id + '" style="width:' + progress(sh).toFixed(2) + '%"></i></div>' +
+      '<div class="live-prog"><div class="progress" aria-hidden="true"><i data-progress="' + c.id + '" style="transform:scaleX(' + (progress(sh) / 100).toFixed(4) + ')"></i></div>' +
       '<p class="live-times"><span>' + sh.s + '</span><span>' + sh.e + '</span></p></div>' +
       '<div class="live-foot"><span class="listen-count">' + ic('headphones') + '<b data-listeners="' + c.id + '">' + nf(S.listeners[c.id]) + '</b> ' + t('à l’écoute') + '</span>' +
       (on ? '<span class="live-onair">' + eq() + t('En écoute') + '</span>' : badgeLive()) + '</div></article>';
@@ -107,7 +107,7 @@
   function podTitle(p) { return isAr() && p.t_ar ? p.t_ar : p.t; }
   function podCard(p) {
     const c = chById(p.ch);
-    return '<article class="card pod-card card-link stretch" style="' + chStyle(c) + '">' +
+    return '<article class="card pod-card card-link stretch" data-tilt style="' + chStyle(c) + '">' +
       '<div class="cover pod-cover"><span class="pod-dur">' + p.dur + ' ' + t('min') + '</span><span class="pod-cover-title">' + esc(isAr() ? chName(c) : p.show) + '</span>' +
       '<button class="play-btn" data-action="ep-play-card" data-id="' + p.id + '" aria-label="' + esc(t('Écouter') + ' : ' + podTitle(p)) + '">' + ic('play', 'ic-play') + '</button></div>' +
       '<div class="pod-body">' + (isAr() ? '' : '<span class="ch-label pod-show" style="' + chStyle(c) + '"><b>' + esc(chShort(c)) + '</b></span>') +
@@ -115,7 +115,7 @@
       '<p class="pod-meta"><span>' + p.dur + ' ' + t('min') + '</span><span aria-hidden="true">·</span><span>' + p.chap.length + ' ' + t('chapitres') + '</span><span aria-hidden="true">·</span><span>' + esc(G.dateTag(p.date)) + '</span></p></div></article>';
   }
   function eventCard(e) {
-    return '<article class="card event"><div class="event-top"><div class="date-block"><b>' + esc(e.day) + '</b><span>' + esc(L(e, 'mon')) + '</span></div>' +
+    return '<article class="card event" data-tilt><div class="event-top"><div class="date-block"><b>' + esc(e.day) + '</b><span>' + esc(L(e, 'mon')) + '</span></div>' +
       '<div class="row" style="gap:6px;justify-content:flex-end">' + (e.free ? '<span class="badge badge-ok">' + t('Gratuit') + '</span>' : '') + '<span class="badge">' + esc(t(e.type)) + '</span></div></div>' +
       '<h3>' + esc(L(e, 't')) + '</h3><div class="event-info"><span>' + ic('calendar') + esc(L(e, 'wd')) + ' · ' + esc(e.time) + '</span><span>' + ic('pin') + esc(L(e, 'place')) + ' (' + esc(arrLabel(e.arr)) + ')</span></div></article>';
   }
@@ -165,7 +165,8 @@
       '<span class="utility-sep util-hide-md"></span><span class="util-item util-hide-md"><span data-date-short>' + esc(G.dateShort()) + '</span> · ' + esc(hijri()) + '</span>' +
       '<span class="util-item util-hide-md">' + ic('wind') + '12 °C · ' + t('Mistral') + '</span></div>' +
       '<div class="utility-group"><button class="util-btn" data-action="search-open">' + ic('search') + '<span>' + t('Rechercher') + '</span></button>' + langSwitch() +
-      '<button class="util-btn" data-action="facile-on"><span class="aa">Aa+</span><span>' + t('Mode facile') + '</span></button></div></div></div>';
+      '<button class="util-btn" data-action="facile-on"><span class="aa">Aa+</span><span>' + t('Mode facile') + '</span></button>' +
+      '<a class="util-btn util-support" href="#/soutenir"' + (route() === 'soutenir' ? ' aria-current="page"' : '') + '>' + ic('heart') + '<span>' + t('Soutenir') + '</span></a></div></div></div>';
   }
   const NAV = [['direct', 'Direct'], ['programmes', 'Programmes'], ['podcasts', 'Podcasts'], ['priere', 'Prière'], ['communaute', 'Communauté'], ['marseille-maghreb', 'Marseille & Maghreb']];
   function navCurrent(key) {
@@ -183,15 +184,21 @@
       NAV.map((n) => '<li><a href="#/' + n[0] + '"' + (navCurrent(n[0]) ? ' aria-current="page"' : '') + '>' + t(n[1]) + '</a></li>').join('') + '</ul></nav>' +
       '<div class="header-actions"><div class="header-compact">' + prayerPill(true) +
       '<button class="lang-btn-m" data-action="lang" data-l="' + nextLang + '" aria-label="Langue · اللغة">' + (S.lang === 'fr' ? '<span lang="ar" style="font-family:var(--font-ar-display);font-size:17px">ع</span>' : S.lang === 'ar' ? '<span lang="zgh" class="tif">ⵣ</span>' : 'FR') + '</button></div>' +
-      '<a class="btn btn-outline header-support" href="#/soutenir"' + (route() === 'soutenir' ? ' aria-current="page"' : '') + '>' + t('Soutenir') + '</a>' +
       listen + '<button class="icon-btn menu-btn" data-action="menu-open" aria-label="' + t('Menu') + '">' + ic('menu') + '</button></div></div></header>';
   }
+  function tickerList() { return (S.tickerExtra || []).concat(TICKER); }
+  function tickerMsg(x, cls) {
+    return '<p class="ticker-msg' + (cls ? ' ' + cls : '') + '"><span class="ticker-cat' + (x.c === 'Flash' ? ' is-flash' : '') + '">' + esc(isAr() ? x.ar : x.c) + '</span>' +
+      '<span class="ticker-text">' + esc(isAr() ? x.a : x.fr) + '</span></p>';
+  }
   function ticker() {
-    const items = (S.tickerExtra || []).concat(TICKER).map((x) => '<span class="ticker-item"><span class="ticker-cat' + (x.c === 'Flash' ? ' is-flash' : '') + '">' + esc(isAr() ? x.ar : x.c) + '</span>' + esc(isAr() ? x.a : x.fr) + '</span>').join('');
-    return '<div class="ticker' + (S.tickerPaused ? ' is-paused' : '') + '" role="region" aria-label="' + t('Le fil Gazelle') + '">' +
-      '<span class="ticker-label">' + ic('radio') + t('Le fil Gazelle') + '</span><div class="ticker-viewport"><div class="ticker-track">' + items +
-      '<span aria-hidden="true" style="display:contents">' + items + '</span></div></div>' +
-      '<button class="ticker-pause" data-action="ticker-pause" aria-pressed="' + S.tickerPaused + '" aria-label="' + (S.tickerPaused ? t('Relancer le fil') : t('Mettre le fil en pause')) + '">' + ic(S.tickerPaused ? 'play' : 'pause') + '</button></div>';
+    const list = tickerList(), x = list[(S.tickIdx || 0) % list.length];
+    return '<div class="ticker' + (S.tickerPaused ? ' is-paused' : '') + '" role="region" aria-label="' + t('Le fil Gazelle') + '"><div class="container"><div class="ticker-bar">' +
+      '<span class="ticker-label">' + ic('radio') + t('Le fil Gazelle') + '</span>' +
+      '<div class="ticker-stage" data-ticker-stage>' + tickerMsg(x) + '</div>' +
+      '<button class="ticker-btn ticker-next" data-action="ticker-next" aria-label="' + t('Message suivant') + '">' + ic('chevronRight', 'flip-rtl') + '</button>' +
+      '<button class="ticker-btn ticker-pause" data-action="ticker-pause" aria-pressed="' + S.tickerPaused + '" aria-label="' + (S.tickerPaused ? t('Relancer le fil') : t('Mettre le fil en pause')) + '">' + ic(S.tickerPaused ? 'play' : 'pause') + '</button>' +
+      '</div></div></div>';
   }
   function tabbar() {
     const items = [['direct', 'Direct', 'radio'], ['programmes', 'Programmes', 'calendar'], ['priere', 'Prière', 'crescent'], ['communaute', 'Communauté', 'users']];
@@ -241,6 +248,6 @@
   Object.assign(G, {
     ic, IC, playIcon, badgeLive, eq, CH_ICON, route, logo, chLabel, avatar, npParts, liveCard, regie,
     ptItems, methodLine, adhanSwitch, prayerBand, prayerPill, sectionHead, tag, ph, podTitle, podCard, eventCard, agoText, dediCard,
-    poll, switchBtn, langSwitch, ramadanCounters, utility, header, ticker, tabbar, mini, miniLine2, footer, listenLabel
+    poll, switchBtn, langSwitch, ramadanCounters, utility, header, ticker, tickerList, tickerMsg, tabbar, mini, miniLine2, footer, listenLabel
   });
 })(window.GZ);

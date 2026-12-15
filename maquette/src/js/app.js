@@ -77,6 +77,7 @@
     const main = $('#main');
     main.innerHTML = G.typo(mainHtml());
     afterRender(main);
+    syncZone();
     document.title = pageTitle();
     if (opts.keepScroll) { window.scrollTo(0, y); restoreFocus(fs); }
   }
@@ -94,10 +95,52 @@
     renderFacile();
     renderDemo();
     syncInert();
+    syncZone();
     if (opts.keepScroll) window.scrollTo(0, y);
     restoreFocus(fs);
   }
+  /* La zone « horizon » couvre le haut de la page jusqu'au bas de l'en-tête de page */
+  let zoneRO = null, zoneHero = null, pageVT = null;
+  function syncZone() {
+    const z = document.getElementById('zone');
+    if (!z) return;
+    z.classList.toggle('is-home', parseHash().r === '');
+    const top = z.parentElement.getBoundingClientRect().top;
+    const hero = $('#main .hero, #main .page-hero');
+    z.classList.toggle('is-photo', !!(hero && hero.classList.contains('has-photo')));
+    const h = hero ? hero.getBoundingClientRect().bottom - top : $('#main').getBoundingClientRect().top - top + 220;
+    const v = Math.max(200, Math.round(h)) + 'px';
+    if (z.style.height !== v) z.style.height = v;
+    if (zoneRO && hero !== zoneHero) {
+      if (zoneHero) zoneRO.unobserve(zoneHero);
+      if (hero) zoneRO.observe(hero);
+      zoneHero = hero;
+    }
+  }
+  function initZone() {
+    const z = document.getElementById('zone');
+    if (!z) return;
+    if ('ResizeObserver' in window) {
+      zoneRO = new ResizeObserver(() => syncZone());
+      zoneRO.observe($('.app'));
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((es) => es.forEach((e) => z.classList.toggle('is-off', !e.isIntersecting))).observe(z);
+    }
+    let pending = false;
+    const onScroll = () => {
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(() => { pending = false; html.classList.toggle('is-scrolled', window.scrollY > 6); });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', syncZone);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncZone);
+    onScroll();
+    syncZone();
+  }
   function afterRender(scope) {
+    if (G.FX) G.FX.scan(scope);
     const bars = $$('.bar[data-w]', scope);
     if (bars.length) requestAnimationFrame(() => requestAnimationFrame(() => bars.forEach((b) => { b.style.width = b.dataset.w; })));
     $$('[data-scroll-now]', scope).forEach((el) => {
@@ -117,7 +160,7 @@
   const VOTES = { home: () => S.homePoll, debate: () => S.debate, next: () => S.nextTopics };
   const BLOCKS = {
     regie: () => G.regie(), prayerband: () => G.prayerBand(), ramcounters: () => G.ramadanCounters(),
-    herolive: (a) => (a === 'cta' ? G.heroCta() : G.nowCard()),
+    antennas: () => G.antennas(),
     poll: (k) => POLLS[k](), wall: () => G.wall(S.dedicaces),
     chlive: (id) => G.chLive(chById(id)), frise: (id) => G.frise(chById(id)),
     memoire: () => G.memoire(), questions: () => G.debateQuestions(), aidcard: () => G.aidCard(), khatma: () => G.khatmaCard(),
@@ -149,6 +192,7 @@
       const news = [nu].concat($$(SCROLLERS, nu));
       news.forEach((x, i) => { if (olds[i]) { x.scrollTop = olds[i][0]; x.scrollLeft = olds[i][1]; } });
       afterRender(nu);
+      if (nu.closest('.hero, .page-hero')) syncZone();
       if (hadFocus && !restoreFocus(fs, nu)) { nu.setAttribute('tabindex', '-1'); nu.focus({ preventScroll: true }); }
     });
   }
@@ -306,7 +350,7 @@
     set('s-header', G.header());
     refresh('regie');
     refresh('chlive');
-    refresh('herolive');
+    refresh('antennas');
     if (S.fpOpen) {
       const fp = $('.fp');
       if (chChanged && fp) {
@@ -478,6 +522,7 @@
     const ar = d.ar || d;
     S.tickerExtra.unshift({ c: 'Dédicace', ar: 'إهداء', fr: d.n + ' (' + d.p + ')' + (d.to ? ' ' + d.to : '') + ' : « ' + d.m + ' »', a: ar.n + ' (' + ar.p + ')' + (ar.to ? ' ' + ar.to : '') + ' : « ' + ar.m + ' »' });
     if (S.tickerExtra.length > 3) S.tickerExtra.length = 3;
+    S.tickIdx = 0;
     set('s-ticker', G.ticker());
     return { n, p, to, m, ch: chById(chId || S.ch) };
   }
@@ -621,7 +666,7 @@
     'facile-ch': (el) => { const changed = el.dataset.ch !== S.ch; S.ch = el.dataset.ch; S.shift = 0; S.playing = true; pauseEpisode(); syncPlayer(changed); announce(t('Lecture') + ' : ' + chName(chById(S.ch))); },
     'facile-vol': (el) => { S.volume = Math.max(0, Math.min(100, S.volume + +el.dataset.v)); S.muted = false; syncVolume(); announce(t('Volume') + ' ' + S.volume + ' %'); },
     'theme-toggle': () => { S.theme = S.theme === 'dark' ? 'light' : 'dark'; applyRoot(); renderDemo(); },
-    'motion-toggle': () => { S.noMotion = !S.noMotion; applyRoot(); renderDemo(); },
+    'motion-toggle': () => { S.noMotion = !S.noMotion; applyRoot(); renderDemo(); if (G.FX) G.FX.wake(); },
     'demo-toggle': () => { S.demoOpen = !S.demoOpen; renderDemo(); const f = S.demoOpen ? $('.demo-panel button') : $('.demo-fab'); if (f) f.focus(); },
     /* Simulations */
     'sim-adhan': () => {
@@ -639,6 +684,7 @@
     'sim-flash': () => {
       S.tickerExtra.unshift({ c: 'Flash', ar: 'عاجل', fr: 'Mistral à 90 km/h : les navettes pour le Frioul sont suspendues cet après-midi', a: 'رياح الميسترال بسرعة 90 كم/س: تعليق رحلات جزر فريول بعد الظهر' });
       if (S.tickerExtra.length > 3) S.tickerExtra.length = 3;
+      S.tickIdx = 0;
       set('s-ticker', G.ticker());
       window.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' });
       toast(t('Flash info ajouté au fil Gazelle'), 'news');
@@ -702,6 +748,7 @@
         b.setAttribute('aria-label', inCtx(b, () => (S.wallPaused ? t('Relancer le défilement') : t('Mettre le défilement en pause'))));
       });
     },
+    'ticker-next': () => tickerStep(),
     'ticker-pause': (el) => {
       S.tickerPaused = !S.tickerPaused;
       const tk = $('.ticker');
@@ -984,26 +1031,58 @@
     closeModal(true); closeDrawer(true); closeFp(true);
     const { r, a } = parseHash();
     if (S.ep.playing && !(r === 'podcasts' && a === S.ep.id)) S.ep.playing = false;
-    set('s-header', G.header());
-    set('s-tabbar', G.tabbar());
-    renderMain();
-    if (pendingAnchor) {
-      const id = pendingAnchor;
-      pendingAnchor = null;
-      requestAnimationFrame(() => scrollToAnchor(id));
-    } else window.scrollTo(0, 0);
-    if (!firstRoute) {
-      const h = $('#main h1');
-      if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
-      announce(pageTitle());
-    }
+    const first = firstRoute;
     firstRoute = false;
+    const swap = () => {
+      set('s-header', G.header());
+      set('s-tabbar', G.tabbar());
+      renderMain();
+      if (pendingAnchor) {
+        const id = pendingAnchor;
+        pendingAnchor = null;
+        requestAnimationFrame(() => scrollToAnchor(id));
+      } else window.scrollTo(0, 0);
+      if (!first) {
+        const h = $('#main h1');
+        if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+        announce(pageTitle());
+      }
+    };
+    if (!first && document.startViewTransition && !reduced() && !document.hidden) {
+      if (pageVT) pageVT.skipTransition();
+      const vt = pageVT = document.startViewTransition(swap);
+      vt.ready.catch(() => {});
+      vt.finished.catch(() => {}).then(() => { if (pageVT === vt) pageVT = null; });
+    } else swap();
+  }
+
+  /* Le fil Gazelle : message suivant, avec une bascule 3D (sans animation si l'on réduit les animations) */
+  function tickerStep() {
+    const stage = $('[data-ticker-stage]');
+    if (!stage) return;
+    const list = G.tickerList();
+    S.tickIdx = ((S.tickIdx || 0) + 1) % list.length;
+    const quiet = reduced();
+    stage.querySelectorAll('.ticker-msg.is-out').forEach((x) => x.remove());
+    const old = stage.querySelector('.ticker-msg');
+    const tpl = document.createElement('template');
+    tpl.innerHTML = G.typo(G.tickerMsg(list[S.tickIdx], quiet ? '' : 'is-enter'));
+    const nu = tpl.content.firstElementChild;
+    stage.appendChild(nu);
+    if (quiet) { if (old) old.remove(); return; }
+    void nu.offsetWidth;
+    nu.classList.remove('is-enter');
+    if (old) { old.classList.add('is-out'); setTimeout(() => old.remove(), 750); }
   }
 
   /* ======================= Horloge (chaque seconde) ======================= */
   function tick() {
     tickN++;
     const s = secOfDay(), m = minOfDay(), hm = hhmm(m);
+    if (tickN % 6 === 0 && !S.tickerPaused && !document.hidden) {
+      const tk = $('.ticker');
+      if (tk && !tk.matches(':hover, :focus-within')) tickerStep();
+    }
     $$('[data-clock]').forEach((el) => { el.textContent = clock(s); });
     $$('[data-clock-hm]').forEach((el) => { if (el.textContent !== hm) el.textContent = hm; });
     const np = nextPrayer();
@@ -1017,7 +1096,8 @@
       const v = 'avant <b>' + G.PR[np.k].fr + '</b> (' + hhmm(np.at) + ')' + (np.tomorrow ? ' demain' : '');
       if (el.innerHTML !== v) el.innerHTML = v;
     });
-    $$('[data-progress]').forEach((el) => { el.style.width = progress(liveShow(el.dataset.progress), m).toFixed(2) + '%'; });
+    /* Barres de progression : « transform » (carte graphique), jamais « width », pour ne pas recalculer la page chaque seconde */
+    $$('[data-progress]').forEach((el) => { el.style.transform = 'scaleX(' + (progress(liveShow(el.dataset.progress), m) / 100).toFixed(4) + ')'; });
     $$('[data-wave]').forEach((el) => {
       const id = el.dataset.wave, on = Math.round(progress(heardShow(id), m - (id === S.ch ? S.shift / 60 : 0)) / 100 * el.children.length);
       Array.prototype.forEach.call(el.children, (b, i) => { if (b.classList.contains('on') !== i < on) b.classList.toggle('on', i < on); });
@@ -1088,7 +1168,7 @@
     if (k !== lastShowKey) {
       lastShowKey = k;
       const fs = focusSignature();
-      refresh('regie'); refresh('chlive'); refresh('herolive'); refresh('frise'); refresh('pg'); refresh('pgm');
+      refresh('regie'); refresh('chlive'); refresh('antennas'); refresh('frise'); refresh('pg'); refresh('pgm');
       set('s-mini', G.mini());
       if (S.fpOpen) { refresh('fpmain'); refresh('fppanel'); }
       if (S.facile) renderFacile();
@@ -1113,6 +1193,7 @@
     lastSec = secOfDay(); lastMin = Math.floor(minOfDay()); lastDay = simDate().d; lastShowKey = showKey();
     renderAll();
     onRoute();
+    initZone();
     document.addEventListener('click', onClick);
     document.addEventListener('input', onInput);
     document.addEventListener('change', onInput);

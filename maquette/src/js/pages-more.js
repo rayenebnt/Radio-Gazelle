@@ -324,7 +324,8 @@
   /* ---------- Marseille & Maghreb ---------- */
   function maghreb() {
     const weatherIcon = { sun: 'sun', 'cloud-sun': 'cloudSun', cloud: 'cloud', wind: 'wind' };
-    return pageHero('', 'Marseille & Maghreb', 'Des quartiers de Marseille jusqu’au Maghreb', 'L’info des 16 arrondissements, l’heure et la météo de là-bas, les départs du port et les adresses de la communauté.') +
+    const photo = '<figure class="page-figure"><div class="page-photo is-port" role="img" aria-label="Le Vieux-Port de Marseille, de nuit"></div><figcaption class="photo-credit">Photo provisoire : Benh LIEU SONG, CC BY-SA 3.0</figcaption></figure>';
+    return pageHero('', 'Marseille & Maghreb', 'Des quartiers de Marseille jusqu’au Maghreb', 'L’info des 16 arrondissements, l’heure et la météo de là-bas, les départs du port et les adresses de la communauté.', '', photo) +
       '<section class="section-tight" id="carte" style="padding-top:0"><div class="container">' + G.sectionHead('map', 'Carte interactive', 'Les 16 arrondissements', 'Reportages, associations, événements et micro-trottoirs, quartier par quartier.', '') +
       '<div class="arr-wrap">' + arrMap() + arrPanel() + '</div></div></section>' +
       '<section class="section section-alt"><div class="container">' + G.sectionHead('sun', 'Le Maghreb en direct', 'Heure et météo de là-bas', 'Même heure qu’à Marseille en hiver.', '') +
@@ -428,7 +429,7 @@
       ['Noto Sans Tifinagh · tamazight', '<span lang="zgh" class="tif" style="font-size:30px">ⴰⵣⵓⵍ · ⴰⵙⴳⴳⴰⵙ ⴰⵎⴳⴳⴰⵣ</span>']
     ];
     return pageHero('', 'Design system', 'Radio Gazelle · design system', 'Couleurs, typographies, fonds et composants de la maquette, avec leurs états.',
-      '<div class="ds-nav">' + [['couleurs', 'Couleurs'], ['typo', 'Typographies'], ['fonds', 'Fonds'], ['composants', 'Composants'], ['icones', 'Icônes']].map((x) => '<a class="chip" href="#/design-system" data-anchor="ds-' + x[0] + '">' + x[1] + '</a>').join('') + '</div>') +
+      '<div class="ds-nav">' + [['couleurs', 'Couleurs'], ['typo', 'Typographies'], ['fonds', 'Fonds'], ['mouvement', 'Mouvement'], ['composants', 'Composants'], ['icones', 'Icônes']].map((x) => '<a class="chip" href="#/design-system" data-anchor="ds-' + x[0] + '">' + x[1] + '</a>').join('') + '</div>') +
       '<div class="container">' +
       sec('couleurs', 'Couleurs', 'Une couleur de marque, des neutres et un seul accent. Le rouge est réservé au direct. Les couleurs des antennes ne servent que de repères discrets : pastille, étiquette, pochette, jamais de grands aplats.',
         '<h3 class="field-label" style="margin-bottom:10px">Marque et accent</h3><div class="swatches">' + sw('Bleu Gazelle', '#0B5A86', 'Actions, liens, lecteur') + sw('Bleu profond', '#084669', 'Survol, texte sur fond clair') + sw('Bleu brume', '#E6F0F6', 'Fonds d’accent, sélection', true) + sw('Soleil', '#F2B441', 'Prochaine prière, moments forts. Texte encre dessus', true) + sw('Soleil texte', '#8A5A00', 'Texte accent sur fond clair') + sw('Rouge direct', '#C62E22', 'Uniquement « En direct » et l’enregistrement') + '</div>' +
@@ -437,11 +438,18 @@
         '<div class="ds-row mt-16">' + CH.map((c) => G.chLabel(c)).join('') + '</div>') +
       sec('typo', 'Typographies', 'Deux familles : Fraunces pour les titres (graisse modérée), Inter pour le texte, avec leurs équivalents arabes (Noto Naskh Arabic, IBM Plex Sans Arabic) et le tifinagh. Pas d’écriture manuscrite, pas de majuscules en série.',
         '<div class="card card-pad">' + specimen.map((x) => '<div class="type-specimen"><span class="ds-label">' + x[0] + '</span><div>' + x[1] + '</div></div>').join('') + '</div>') +
-      sec('fonds', 'Fonds', 'Des fonds unis. Un seul élément fort par page, dans l’en-tête : la photo sur l’accueil, le dégradé « horizon » sur les pages sans photo. Le motif reste dans le pied de page.',
-        '<div class="ds-grid"><div class="ds-item"><h3>Uni</h3><div class="ds-bg" style="background:var(--surface-2)"></div><span class="ds-label">Blanc et écume, partout</span></div>' +
-        '<div class="ds-item"><h3>Photo</h3><div class="ds-bg" style="background:var(--img-port) 74% 50% / cover"></div><span class="ds-label">En-tête de l’accueil (photo provisoire)</span></div>' +
-        '<div class="ds-item"><h3>Horizon</h3><div class="ds-bg" style="background:var(--horizon)"></div><span class="ds-label">En-tête des pages sans photo</span></div>' +
-        '<div class="ds-item"><h3>Motif</h3><div class="ds-bg ds-motif"></div><span class="ds-label">Pied de page uniquement</span></div></div>') +
+      sec('fonds', 'Fonds', 'Une seule zone de fond, en haut de chaque page : le ciel en dégradé, le motif au trait et la mer, le même motif en perspective 3D qui avance doucement. Ailleurs, des fonds unis ; le motif revient dans le pied de page, les photos vont dans les contenus.',
+        '<div class="ds-grid"><div class="ds-item"><h3>Horizon</h3><div class="ds-bg ds-horizon"><div class="zone-sky"></div><div class="zone-motif"></div><div class="zone-sea"><div class="zone-plane"></div></div></div><span class="ds-label">Haut de chaque page, sous l’en-tête</span></div>' +
+        '<div class="ds-item"><h3>Uni</h3><div class="ds-bg" style="background:var(--surface-2)"></div><span class="ds-label">Blanc et écume, partout ailleurs</span></div>' +
+        '<div class="ds-item"><h3>Motif</h3><div class="ds-bg ds-motif"></div><span class="ds-label">Ciel de l’horizon et pied de page</span></div>' +
+        '<div class="ds-item"><h3>Photo</h3><div class="ds-bg" style="background:var(--img-port) 74% 50% / cover"></div><span class="ds-label">Dans les contenus (photo provisoire)</span></div></div>') +
+      sec('mouvement', 'Mouvement', 'Des animations légères, qui servent l’écoute. Presque tout est en CSS, calculé par la carte graphique ; le globe est le seul canvas (24 images par seconde au plus, il se pose après 15 secondes sans geste). Rien ne tourne hors de l’écran, et tout se fige si l’on demande moins d’animations.',
+        '<ul class="ic-list">' +
+        '<li>' + ic('sun') + 'Mer de motifs en perspective 3D (CSS, calculée par la carte graphique)</li>' +
+        '<li>' + ic('globe') + 'Globe 3D des auditeurs, à faire tourner (canvas, données de 2 Ko)</li>' +
+        '<li>' + ic('headphones') + 'Mer animée du lecteur plein écran, qui suit le son (CSS)</li>' +
+        '<li>' + ic('radio') + 'Fil Gazelle : un message à la fois, qui bascule en 3D</li>' +
+        '<li>' + ic('podcast') + 'Cartes qui s’inclinent sous la souris (ordinateur uniquement)</li></ul>') +
       sec('composants', 'Composants', 'Chaque composant et ses états.',
         '<div class="ds-grid">' +
         '<div class="ds-item"><h3>Boutons</h3><div class="ds-row"><button class="btn btn-primary">Principal</button><button class="btn btn-outline">Secondaire</button></div><div class="ds-row"><button class="btn btn-ghost">Discret</button><button class="btn btn-primary" disabled>Désactivé</button></div><div class="ds-row"><button class="btn btn-wa btn-sm">' + ic('whatsapp') + 'WhatsApp</button><button class="btn btn-ghost btn-sm">Petit</button></div></div>' +

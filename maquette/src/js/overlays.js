@@ -24,7 +24,7 @@
     const inner = S.cam
       ? '<div class="fp-cam"><span class="fp-cam-ic">' + ic('video') + '</span><span class="fp-cam-note">' + t('Caméra studio') + ' · ' + t('Studio') + ' ' + c.studio + '</span>' +
         '<span class="cam-info" dir="ltr"><span class="rec"></span>' + t('Studio') + ' ' + c.studio + ' · CAM 2 · <span data-clock>' + clock(secOfDay()) + '</span></span></div>'
-      : '<div class="cover fp-cover">' + IC.logoMark() + '<span class="fp-cover-ch">' + esc(chName(c)) + '</span><span class="fp-cover-theme">' + esc(chTheme(c)) + '</span></div>';
+      : '<div class="cover fp-cover"><div class="fp-waves" aria-hidden="true"><i></i><i></i><i></i><i></i></div>' + IC.logoMark() + '<span class="fp-cover-ch">' + esc(chName(c)) + '</span><span class="fp-cover-theme">' + esc(chTheme(c)) + '</span></div>';
     return '<div class="fp-visual' + (S.cam ? ' is-cam' : '') + '" data-swipe="zap">' + inner +
       (S.shift ? '<span class="badge-shift">' + t('Différé') + ' −' + esc(dur(S.shift)) + '</span>' : G.badgeLive(true)) +
       '<span class="swipe-hint">' + ic('chevronLeft', 'flip-rtl') + t('Glissez pour changer d’antenne') + ic('chevronRight', 'flip-rtl') + '</span></div>';

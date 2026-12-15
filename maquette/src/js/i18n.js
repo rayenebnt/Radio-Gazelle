@@ -27,6 +27,9 @@
     '4 directs, en ce moment, depuis nos studios de Marseille.': '4 قنوات على الهواء الآن من استوديوهاتنا في مرسيليا.',
     'Régie centrale · Diffusion simultanée': 'غرفة التحكم المركزية · بث متزامن',
     'antennes en direct': 'قنوات على الهواء', 'auditeurs en ce moment': 'مستمع في هذه اللحظة',
+    'Choisissez votre antenne': 'اختاروا قناتكم', 'Le son continue pendant que vous naviguez.': 'يستمر البث أثناء تصفحكم للموقع.',
+    'Touches 1 à 4 pour changer d’antenne.': 'المفاتيح من 1 إلى 4 لتغيير القناة.', 'Message suivant': 'الخبر التالي',
+    'Globe des auditeurs': 'كرة المستمعين', 'Faites tourner le globe': 'أديروا الكرة الأرضية',
     'Raccourcis : 1 à 4 pour changer d’antenne, espace pour lecture/pause': 'اختصارات: من 1 إلى 4 لتغيير القناة، والمسافة للتشغيل أو الإيقاف',
 
     /* Prière */

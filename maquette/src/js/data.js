@@ -299,8 +299,8 @@
     { c: 'Lyon', ar: 'ليون', lon: 4.84, lat: 45.76, n: 84 }
   ];
   var LISTENER_FAR = [
-    { c: 'Bruxelles', ar: 'بروكسل', n: 58 }, { c: 'Montréal', ar: 'مونتريال', n: 43 },
-    { c: 'Londres', ar: 'لندن', n: 21 }, { c: 'Dubaï', ar: 'دبي', n: 17 }
+    { c: 'Bruxelles', ar: 'بروكسل', lon: 4.35, lat: 50.85, n: 58 }, { c: 'Montréal', ar: 'مونتريال', lon: -73.57, lat: 45.50, n: 43 },
+    { c: 'Londres', ar: 'لندن', lon: -0.13, lat: 51.51, n: 21 }, { c: 'Dubaï', ar: 'دبي', lon: 55.27, lat: 25.20, n: 17 }
   ];
 
   var ASSOCIATIONS = [

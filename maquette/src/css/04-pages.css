@@ -463,7 +463,8 @@
 .ds-label { font-size: 12.5px; color: var(--muted); }
 .ds-bg { height: 120px; border-radius: 14px; border: 1px solid var(--line); }
 .ds-motif { position: relative; overflow: hidden; background: var(--surface-2); }
-.ds-motif::before { content: ''; position: absolute; inset: 0; background-image: var(--motif); }
+.ds-motif::before { content: ''; position: absolute; inset: 0; background: var(--motif-sky) 0 0 / 48px 48px; }
+.ds-horizon { position: relative; overflow: hidden; --sea-h: 44%; }
 .ds-eq { display: inline-flex; color: var(--brand); }
 .ds-pt { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 8px; border-radius: 16px; background: var(--surface-2); }
 .icon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }

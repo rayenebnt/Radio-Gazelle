@@ -1,0 +1,131 @@
+/* ==========================================================================
+   Le fond « horizon » : une seule zone, du haut de la page jusqu'au bas de
+   l'en-tête de page. Le ciel en dégradé, le motif au trait, et la mer : le même
+   motif posé en perspective 3D, qui avance doucement vers nous.
+   Coût : tout est en CSS (transformations composées par le GPU, sans calcul
+   à chaque image), en pause hors de l'écran, figé si l'on réduit les animations.
+   ========================================================================== */
+:root {
+  --sky-1: #C2D9EA; --sky-2: #D8E8F3; --sky-3: #EDF4F9; --sea-1: #E2EDF5; --sea-2: var(--bg);
+  --sun-x: 78%; --sun-r: 24px;
+  --sun-core: rgba(247, 196, 104, .92); --sun-rim: rgba(247, 196, 104, .42);
+  --sun-glow: rgba(242, 180, 65, .34); --sun-haze: rgba(242, 180, 65, .13); --sun-sea: rgba(242, 180, 65, .3);
+  --horizon-line: rgba(11, 90, 134, .26);
+  --motif-sky: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%230B5A86' stroke-opacity='.3' stroke-width='.7'%3E%3Crect x='18' y='18' width='20' height='20'/%3E%3Crect x='18' y='18' width='20' height='20' transform='rotate(45 28 28)'/%3E%3Cpath d='M28 0v13.9M28 42.1V56M0 28h13.9M42.1 28H56M0 0l7 7M56 0l-7 7M0 56l7-7M56 56l-7-7'/%3E%3C/g%3E%3C/svg%3E");
+  --motif-sea: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%230B5A86' stroke-opacity='.55' stroke-width='1.1'%3E%3Crect x='18' y='18' width='20' height='20'/%3E%3Crect x='18' y='18' width='20' height='20' transform='rotate(45 28 28)'/%3E%3Cpath d='M28 0v13.9M28 42.1V56M0 28h13.9M42.1 28H56M0 0l7 7M56 0l-7 7M0 56l7-7M56 56l-7-7'/%3E%3C/g%3E%3C/svg%3E");
+  --sea-home: 230px; --sea-page: 104px;
+}
+:root[dir=rtl] { --sun-x: 22%; }
+@media (max-width: 767px) { :root { --sea-home: 150px; --sea-page: 76px; --sun-r: 17px; } }
+[data-theme=dark] {
+  --sky-1: #070F16; --sky-2: #0B1823; --sky-3: #112535; --sea-1: #0E1C27;
+  /* La nuit, c'est la lune qui se lève sur la mer */
+  --sun-core: rgba(222, 234, 246, .5); --sun-rim: rgba(222, 234, 246, .16);
+  --sun-glow: rgba(150, 196, 236, .12); --sun-haze: rgba(150, 196, 236, .05); --sun-sea: rgba(170, 206, 240, .12);
+  --horizon-line: rgba(108, 184, 230, .28);
+  --motif-sky: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%236CB8E6' stroke-opacity='.17' stroke-width='.7'%3E%3Crect x='18' y='18' width='20' height='20'/%3E%3Crect x='18' y='18' width='20' height='20' transform='rotate(45 28 28)'/%3E%3Cpath d='M28 0v13.9M28 42.1V56M0 28h13.9M42.1 28H56M0 0l7 7M56 0l-7 7M0 56l7-7M56 56l-7-7'/%3E%3C/g%3E%3C/svg%3E");
+  --motif-sea: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%236CB8E6' stroke-opacity='.36' stroke-width='1.1'%3E%3Crect x='18' y='18' width='20' height='20'/%3E%3Crect x='18' y='18' width='20' height='20' transform='rotate(45 28 28)'/%3E%3Cpath d='M28 0v13.9M28 42.1V56M0 28h13.9M42.1 28H56M0 0l7 7M56 0l-7 7M0 56l7-7M56 56l-7-7'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Sur le ciel, le gris secondaire fonce un peu : contraste AA garanti */
+:root:not([data-theme=dark]):not([data-season=ramadan]) .utility,
+:root:not([data-theme=dark]) .site-header .logo-word { --muted: #46535F; }
+
+.zone { --sea-h: var(--sea-page); position: absolute; inset-inline: 0; top: 0; height: 520px; z-index: 0; overflow: hidden; pointer-events: none; contain: strict; }
+.zone.is-home { --sea-h: var(--sea-home); --sun-x: 44%; }
+:root[dir=rtl] .zone.is-home { --sun-x: 56%; }
+.zone.is-photo { --sun-x: 40%; }
+:root[dir=rtl] .zone.is-photo { --sun-x: 60%; }
+.zone-sky {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, var(--sky-1) 0%, var(--sky-2) 40%, var(--sky-3) calc(100% - var(--sea-h)), var(--sea-1) calc(100% - var(--sea-h)), var(--sea-2) 100%);
+}
+/* Le soleil posé sur l'horizon : seule sa moitié haute dépasse de la mer */
+.zone-sky::before {
+  content: ''; position: absolute; inset: 0 0 var(--sea-h);
+  background:
+    radial-gradient(circle at var(--sun-x) 100%, var(--sun-core) var(--sun-r), var(--sun-rim) calc(var(--sun-r) + 6px), transparent calc(var(--sun-r) + 20px)),
+    radial-gradient(calc(var(--sun-r) * 10) calc(var(--sun-r) * 5.5) at var(--sun-x) 100%, var(--sun-glow), transparent 72%),
+    radial-gradient(62% 100% at var(--sun-x) 100%, var(--sun-haze), transparent 75%);
+}
+.zone-sky::after { content: ''; position: absolute; inset-inline: 0; bottom: var(--sea-h); height: 1px; background: linear-gradient(90deg, transparent, var(--horizon-line) 15%, var(--horizon-line) 85%, transparent); }
+.zone-motif {
+  position: absolute; inset: 0 0 var(--sea-h); background: var(--motif-sky) 0 0 / 64px 64px;
+  -webkit-mask-image: linear-gradient(180deg, #000, rgba(0, 0, 0, .5) 62%, rgba(0, 0, 0, .12));
+  mask-image: linear-gradient(180deg, #000, rgba(0, 0, 0, .5) 62%, rgba(0, 0, 0, .12));
+}
+.zone-sea {
+  position: absolute; inset-inline: 0; bottom: 0; height: var(--sea-h); overflow: hidden; perspective: 260px; perspective-origin: 50% 0;
+  -webkit-mask-image: linear-gradient(180deg, transparent 4%, rgba(0, 0, 0, .85) 30%, #000 58%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 4%, rgba(0, 0, 0, .85) 30%, #000 58%, transparent 100%);
+}
+.zone-sea::after { content: ''; position: absolute; inset: 0; background: radial-gradient(calc(var(--sun-r) * 3) 90% at var(--sun-x) 0, var(--sun-sea), transparent); }
+.zone-plane {
+  position: absolute; inset-inline: -50%; bottom: 0; height: 1100px; transform-origin: 50% 100%; transform: rotateX(74deg);
+  background: var(--motif-sea) 50% 100% / 76px 76px; animation: zone-sea 20s linear infinite;
+}
+@keyframes zone-sea { from { transform: rotateX(74deg) translateY(0); } to { transform: rotateX(74deg) translateY(76px); } }
+@keyframes zone-sea-m { from { transform: rotateX(74deg) translateY(0); } to { transform: rotateX(74deg) translateY(60px); } }
+.zone.is-off .zone-plane, body.no-motion .zone-plane, body.no-motion .fp-waves i { animation-play-state: paused; }
+
+/* Mois de Ramadan : le soleil se couche, l'heure de l'iftar approche */
+[data-season=ramadan]:not([data-theme=dark]) { --sun-core: rgba(240, 150, 70, .9); --sun-rim: rgba(240, 150, 70, .4); --sun-glow: rgba(240, 150, 70, .4); --sun-haze: rgba(240, 150, 70, .18); --sun-sea: rgba(240, 150, 70, .34); }
+
+/* ---------- Inclinaison 3D discrète des cartes (souris uniquement) ---------- */
+@media (hover: hover) and (pointer: fine) {
+  [data-tilt] { transition: transform .45s cubic-bezier(.2, .7, .2, 1), box-shadow .3s; }
+  [data-tilt].is-tilting { transform: perspective(900px) translateY(-2px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition-duration: .12s, .3s; }
+}
+
+/* ---------- Globe des auditeurs (canvas) ---------- */
+.globe { position: relative; width: 100%; max-width: 440px; aspect-ratio: 1; margin: 4px auto 0; }
+/* Chaque canvas sur son propre calque : le redessiner ne fait pas repeindre la page */
+.globe canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; will-change: transform; }
+.globe canvas:active { cursor: grabbing; }
+.globe-hint { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 4px; font-size: 12px; color: var(--muted); }
+.globe-hint .ic { width: 14px; height: 14px; }
+
+/* ---------- Lecteur plein écran : la mer qui bouge avec le son ----------
+   4 vagues dessinées une fois (SVG), déplacées par la carte graphique : aucun calcul pendant l'écoute.
+   En lecture elles avancent et se gonflent ; en pause elles s'arrêtent et pâlissent. */
+.fp-waves {
+  --fpw: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 34' preserveAspectRatio='none'%3E%3Cpath d='M0 17C22 8 52 6 80 12S128 27 160 23S218 26 240 17' fill='none' stroke='%23fff' stroke-width='1.4' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  position: absolute; inset-inline: 0; bottom: 0; z-index: 0; height: 52%; overflow: hidden; pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, .07)); opacity: .5; transition: opacity .8s;
+}
+body.is-playing:not(.is-muted) .fp-waves { opacity: 1; }
+.fp-waves i {
+  position: absolute; left: 0; top: var(--y); width: 200%; height: 34px; margin-top: -17px; opacity: var(--o);
+  background: var(--fpw) repeat-x 0 50% / var(--t) 100%;
+  animation: fpw-x var(--d) linear infinite, fpw-swell var(--s) ease-in-out infinite alternate; animation-play-state: paused;
+}
+body.is-playing:not(.is-muted) .fp-waves i { animation-play-state: running; }
+.fp-waves i:nth-child(1) { --y: 30%; --o: .16; --t: 12.5%; --d: 24s; --s: 3.1s; }
+.fp-waves i:nth-child(2) { --y: 49%; --o: .24; --t: 16.666%; --d: 18s; --s: 2.6s; animation-direction: reverse, alternate; }
+.fp-waves i:nth-child(3) { --y: 68%; --o: .32; --t: 16.666%; --d: 14s; --s: 3.7s; }
+.fp-waves i:nth-child(4) { --y: 87%; --o: .4; --t: 25%; --d: 11s; --s: 2.2s; animation-direction: reverse, alternate; }
+body.is-ducked .fp-waves i { animation-duration: calc(var(--d) * 2), var(--s); }
+@keyframes fpw-x { to { translate: -50% 0; } }
+@keyframes fpw-swell { from { scale: 1 .5; } to { scale: 1 1; } }
+
+/* ---------- Changement de page : fondu court ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  #main { view-transition-name: main; }
+  ::view-transition-old(main) { animation: vt-out .14s ease-in both; }
+  ::view-transition-new(main) { animation: vt-in .28s cubic-bezier(.2, .7, .2, 1) both; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .2s; }
+}
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(10px); } }
+
+@media (max-width: 767px) {
+  .zone-motif { background-size: 52px 52px; }
+  .zone-sea { perspective: 210px; }
+  .zone-plane { background-size: 60px 60px; animation-name: zone-sea-m; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zone-plane, .fp-waves i { animation: none; }
+  [data-tilt].is-tilting { transform: none; }
+}
+body.no-motion [data-tilt].is-tilting { transform: none; }
+@media print { .zone, .fp-waves, .globe canvas { display: none; } }

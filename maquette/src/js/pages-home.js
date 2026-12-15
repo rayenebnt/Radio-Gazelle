@@ -42,8 +42,8 @@
       '<p class="hero-kicker"><span class="live-dot"></span>' + kicker + '</p>' +
       '<h1 id="hero-title">' + t('Une radio, plusieurs voix, une même passion.') + '</h1>' +
       '<p class="hero-lead">' + t('Culture, solidarité, musique et débats : quatre directs en même temps, depuis nos studios de Marseille.') + '</p>' +
-      heroCta() + '</div>' +
-      '<div class="hero-media">' + nowCard() + '<span class="hero-credit" lang="fr" dir="ltr">Photo : Benh LIEU SONG, CC BY-SA 3.0</span></div></div></section>';
+      '<p class="hero-links"><a class="link-more" href="#/programmes">' + t('Programmes du jour') + ' ' + ic('arrowRight') + '</a></p></div>' +
+      antennas() + '</div></section>';
   }
   function zghHello() {
     if (!isZgh()) return '';
@@ -108,7 +108,8 @@
     return '<section class="section" aria-labelledby="s-maghreb"><div class="container">' +
       G.sectionHead('', t('De Marseille au Maghreb'), '<span id="s-maghreb">' + t('La Méditerranée nous sépare, la radio nous relie.') + '</span>', '', '<a class="link-more" href="#/marseille-maghreb">' + t('Marseille & Maghreb') + ' ' + ic('arrowRight') + '</a>') +
       '<div class="mag-card"><div class="mag-map"><h3>' + t('On vous écoute depuis…') + '</h3><p class="muted small">' + t('Auditeurs connectés en ce moment (simulation)') + '</p>' +
-      IC.medMap(cities, t('Carte des auditeurs')) +
+      '<div class="globe" data-fx="globe"><canvas role="img" aria-label="' + esc(t('Globe des auditeurs') + ' : ' + cities.map((c) => c.label + ' ' + nf(c.n)).join(', ')) + '"></canvas></div>' +
+      '<p class="globe-hint">' + ic('globe') + t('Faites tourner le globe') + '</p>' +
       '<div class="far-list">' + D.LISTENER_FAR.map((f) => '<span>' + ic('pin') + esc(isAr() ? f.ar : f.c) + ' <b>' + f.n + '</b></span>').join('') + '<span>' + t('et 23 autres pays') + '</span></div></div>' +
       '<div class="mag-side"><div><h3>' + ic('clock') + t('Heure et météo au Maghreb') + '</h3><div class="city-list">' +
       shown.map((b) => '<div class="city"><span><b>' + esc(isAr() ? b.ar : b.c) + '</b><small data-clock-hm>' + hhmm(minOfDay()) + '</small></span><span class="temp">' + ic(weatherIcon[b.w]) + b.temp + ' °C</span></div>').join('') +
@@ -201,7 +202,7 @@
     if (S.season === 'match') season = matchHome();
     return zghHello() + hero() +
       '<section class="section-tight prayer-section" aria-label="' + t('Horaires de prière') + '"><div class="container">' + G.prayerBand() + '</div></section>' +
-      livesSection() + season + newsSection() + communitySection() + podcastSection() + agendaSection() + maghrebSection() + listenBand() + supportSection();
+      season + newsSection() + communitySection() + podcastSection() + agendaSection() + maghrebSection() + listenBand() + supportSection();
   }
 
   /* ---------- Direct ---------- */
@@ -221,7 +222,7 @@
     return '<div class="ch-live" data-block="chlive" data-arg="' + c.id + '"><div class="ch-live-top">' + G.badgeLive() + '<span class="tnum">' + sh.s + ' – ' + sh.e + '</span>' +
       '<span class="listen-count">' + ic('headphones') + '<b data-listeners="' + c.id + '">' + nf(S.listeners[c.id]) + '</b> ' + t('à l’écoute') + '</span></div>' +
       '<div><h2>' + esc(showTitle(sh)) + '</h2><p class="ch-live-desc">' + esc(hostLine(sh)) + ' · ' + esc(showDesc(sh)) + '</p></div>' +
-      '<div class="progress" aria-hidden="true"><i data-progress="' + c.id + '" style="width:' + progress(sh).toFixed(2) + '%"></i></div>' +
+      '<div class="progress" aria-hidden="true"><i data-progress="' + c.id + '" style="transform:scaleX(' + (progress(sh) / 100).toFixed(4) + ')"></i></div>' +
       '<div class="ch-live-actions"><button class="btn btn-primary btn-lg" data-action="play" data-ch="' + c.id + '">' + G.playIcon(on) + (on ? t('Pause') : t('Écouter le direct')) + '</button>' +
       '<button class="btn btn-ghost btn-lg" data-action="whatsapp-studio" data-ch="' + c.id + '">' + ic('whatsapp') + t('Écrire au studio') + '</button></div></div>';
   }
@@ -367,26 +368,23 @@
     return '<div class="container"><p class="fr-only-note">' + ic('languages') + '<span class="ar" lang="ar">هذه الصفحة متوفرة حاليًا بالفرنسية فقط.</span><span lang="fr" dir="ltr">Cette page est pour l’instant en français.</span></p></div>';
   }
 
-  function heroCta() {
-    const c = chById(S.ch);
-    return '<div class="hero-cta" data-block="herolive" data-arg="cta">' + (S.playing
-      ? '<button class="btn btn-primary btn-lg" data-action="open-player">' + G.eq() + '<span>' + t('En écoute') + ' · ' + esc(chShort(c)) + '</span></button>'
-      : '<button class="btn btn-primary btn-lg" data-action="listen-last">' + ic('play', 'ic-play') + '<span>' + t('Écouter le direct') + '</span></button>') +
-      '<a class="link-more" href="#/programmes">' + t('Programmes du jour') + ' ' + ic('arrowRight') + '</a></div>';
+  /* Une ligne par antenne : toute la ligne lance (ou met en pause) l'antenne */
+  function antRow(c) {
+    const sh = liveShow(c.id), active = c.id === S.ch, on = active && S.playing, np = G.npParts(G.nowPlaying(c.id));
+    return '<li class="ant' + (active ? ' is-active' : '') + '" style="' + chStyle(c) + '">' +
+      '<button class="round-btn ant-play' + (on ? ' is-on' : '') + '" data-action="play" data-ch="' + c.id + '" aria-label="' + esc(G.listenLabel(c)) + '">' + G.playIcon(on) + '</button>' +
+      '<div class="ant-body">' + G.chLabel(c, chTheme(c)) +
+      '<p class="ant-show"><b>' + esc(showTitle(sh)) + '</b><span>' + esc(hostLine(sh)) + '</span></p>' +
+      '<p class="ant-np">' + (np ? ic('music') + '<span>' + esc(np.a) + ' — ' + esc(np.t) + '</span>' : ic('mic') + '<span>' + esc(showDesc(sh)) + '</span>') + '</p>' +
+      '<div class="ant-prog"><div class="progress" aria-hidden="true"><i data-progress="' + c.id + '" style="transform:scaleX(' + (progress(sh) / 100).toFixed(4) + ')"></i></div><span class="tnum">' + sh.s + ' – ' + sh.e + '</span></div></div>' +
+      '<div class="ant-side">' + (on ? '<span class="live-onair">' + G.eq() + t('En écoute') + '</span>' : G.badgeLive()) +
+      '<span class="listen-count">' + ic('headphones') + '<b data-listeners="' + c.id + '">' + nf(S.listeners[c.id]) + '</b></span></div></li>';
   }
-
-  function nowCard() {
-    const c = chById(S.ch), sh = liveShow(c.id), on = S.playing;
-    return '<div class="now-card" data-block="herolive" data-arg="card" style="' + chStyle(c) + '">' +
-      '<p class="now-ch">' + G.badgeLive() + '<span>' + esc(chName(c)) + '</span></p>' +
-      '<b>' + esc(showTitle(sh)) + '</b><span class="now-sub">' + esc(hostLine(sh)) + ' · ' + sh.s + ' – ' + sh.e + '</span>' +
-      '<button class="play-btn" data-action="play" data-ch="' + c.id + '" aria-label="' + esc(G.listenLabel(c)) + '">' + G.playIcon(on) + '</button></div>';
-  }
-
-  function livesSection() {
-    return '<section class="section-tight lives-section" aria-labelledby="s-lives"><div class="container">' +
-      G.sectionHead('', t('En ce moment'), '<span id="s-lives">' + t('Les 4 directs') + '</span>', '', '<a class="link-more" href="#/programmes">' + t('Toute la grille') + ' ' + ic('arrowRight') + '</a>') +
-      G.regie() + '</div></section>';
+  function antennas() {
+    return '<div class="antennas" data-block="antennas"><div class="antennas-head"><h2 class="antennas-title" id="s-lives">' + t('Choisissez votre antenne') + '</h2>' +
+      '<span class="antennas-total">' + ic('headphones') + '<b data-total>' + nf(G.totalListeners()) + '</b> ' + t('à l’écoute') + '</span></div>' +
+      '<ul class="ant-list">' + CH.map(antRow).join('') + '</ul>' +
+      '<p class="antennas-foot">' + ic('info') + '<span>' + t('Le son continue pendant que vous naviguez.') + '<span class="keys-hint"> ' + t('Touches 1 à 4 pour changer d’antenne.') + '</span></span></p></div>';
   }
 
   function listenBand() {
@@ -402,5 +400,5 @@
   }
 
   Object.assign(G, { seasonBanner, home, direct, channel, frise, chLive, wall, debateQuestions, departuresBoard, aidCard, AID_F, frOnly, ramadanHome, memoire, khatmaCard,
-    podcastSection, agendaSection, donHome, assosBlock, heroCta, nowCard });
+    podcastSection, agendaSection, donHome, assosBlock, antennas });
 })(window.GZ);

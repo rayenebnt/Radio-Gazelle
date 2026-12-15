@@ -24,7 +24,7 @@ Site de **Radio Gazelle** (98 FM, Marseille), radio de la communauté maghrébin
 1. Télécharger `maquette/index.html` (sur GitHub : bouton « Download raw file ») et l'ouvrir dans Chrome, Edge, Firefox ou Safari. Il fonctionne hors ligne et sans installation : polices, icônes et illustrations sont incluses dans le fichier.
 2. La languette **Démo**, sur le bord gauche de l'écran, ouvre le panneau de démonstration : langue (français, arabe, tamazight), saisons (Ramadan, Aïd, Yennayer, soir de match, traversée), Mode Facile, thème sombre, adhan, animations réduites, simulations (heure de la prière, dédicace entrante, flash info) et heure simulée.
 3. Déroulé conseillé en rendez-vous client :
-   - **Accueil** : écouter, la prochaine prière, les 4 directs, puis le reste. Cliquer sur « Écouter le direct », puis zapper avec les touches 1 à 4 (Espace : lecture / pause).
+   - **Accueil** : les 4 antennes dès le premier écran, sur ordinateur comme sur mobile ; un clic sur ▶ et la radio démarre. Zapper ensuite avec les touches 1 à 4 (Espace : lecture / pause). Plus bas : la prochaine prière, l'actualité, la communauté et le globe des auditeurs, à faire tourner.
    - **Lecteur plein écran** (flèche du mini-lecteur) : l'écoute immersive, en sombre. Dédicaces et chat, sous-titres en direct (bêta), retour en arrière dans le direct, minuteur, caméra du studio.
    - **Démo → « Simuler l'heure de la prière »** : 4 secondes plus tard, le direct baisse en fondu et la fenêtre de l'adhan s'ouvre.
    - **Démo → Ramadan, puis العربية** : la barre du haut affiche l'iftar et l'imsak, un bloc Ramadan apparaît sur l'accueil ; puis le site passe en arabe, de droite à gauche.
@@ -56,7 +56,7 @@ Les paramètres se combinent (`index.html?season=ramadan&lang=ar&time=17:02`). P
 
 - **Arabe** : l'interface commune, l'accueil, la page Direct et la plupart des fenêtres sont traduits ; les autres pages restent en français, avec une mention. Relecture par un arabophone indispensable.
 - **Textes religieux** : aucun verset ni douaa n'a été inventé. Les emplacements portent « [Texte fourni par la radio] ».
-- **Visuels** : logo provisoire (gazelle vectorielle). Deux photos de Marseille provisoires (Vieux-Port, Notre-Dame-de-la-Garde), sous licence CC BY-SA 3.0 : le crédit est affiché sous chaque photo et dans le pied de page (détail dans `maquette/photos/CREDITS.txt`). Les studios et les animateurs ont des visuels d'attente (initiales, pictogrammes) en attendant les vraies photos.
+- **Visuels** : logo provisoire (gazelle vectorielle). Deux photos de Marseille provisoires, sur les pages Marseille & Maghreb (le Vieux-Port) et À propos (Notre-Dame-de-la-Garde), sous licence CC BY-SA 3.0 : le crédit est affiché sous chaque photo et dans le pied de page (détail dans `maquette/photos/CREDITS.txt`). Les studios et les animateurs ont des visuels d'attente (initiales, pictogrammes) en attendant les vraies photos. Le fond de carte du globe vient de Natural Earth (domaine public), via le paquet world-atlas (licence ISC).
 - **Le proverbe du jour** est marqué « à valider », le montant de la Zakat al-Fitr est à annoncer.
 
 ### Modifier la maquette
@@ -75,9 +75,36 @@ Retenue sur la planche de propositions, appliquée à toute la maquette (la page
 
 - **Couleurs** : une couleur de marque, le bleu Méditerranée (`#0B5A86`), des neutres (blanc, écume, encre) et une touche de soleil (`#F2B441`) pour la prochaine prière et les temps forts. Le rouge est réservé au voyant « En direct ». Les couleurs des 4 antennes ne servent que de repères discrets : pastille, étiquette, pochette, jamais de grands aplats.
 - **Typographies** : deux familles, Fraunces pour les titres (graisse modérée) et Inter pour le texte, avec leurs équivalents arabes (Noto Naskh Arabic, IBM Plex Sans Arabic) et le tifinagh. Pas d'écriture manuscrite.
-- **Fonds** : unis, avec un seul élément fort par page, dans l'en-tête : une grande photo sur l'accueil, un dégradé « horizon » sur les autres pages. Le motif au trait est réservé au pied de page.
+- **Fonds** : une seule zone, en haut de chaque page, qui mêle le ciel en dégradé « horizon », le motif au trait et la mer (le même motif en perspective 3D, qui avance doucement), avec un soleil posé sur l'horizon : plus orangé pendant le Ramadan, une lune en thème sombre. La barre du haut, le menu et le fil Gazelle sont posés dessus. Ailleurs, des fonds unis ; le motif revient dans le pied de page ; les photos vont dans les contenus.
+- **Prise en main** : les 4 antennes et leurs boutons ▶ dès le premier écran ; un en-tête allégé (un seul bouton, « Écouter le direct » ; « Soutenir » passe dans la barre du haut) ; le fil Gazelle affiche un message à la fois, qui bascule toutes les 6 secondes (boutons « message suivant » et pause).
 - **Écoute** : le lecteur plein écran passe en sombre, pour une écoute immersive. Un thème sombre complet est proposé en option.
 - **Ton** : phrases en minuscules, badges seulement quand ils informent (« En direct », « Nouveau »), « Maghreb » partout. Les vœux restent (Ramadan Moubarak, Saha Aïdkoum…).
+
+## Animations et performances
+
+Des touches de 3D et de canvas, sans alourdir le site :
+
+| Animation | Technique |
+|---|---|
+| Mer de motifs en perspective, en haut de chaque page | CSS, calculée par la carte graphique |
+| Fil Gazelle : bascule 3D d'un message à l'autre | CSS, toutes les 6 secondes |
+| Globe 3D des auditeurs, à faire tourner à la souris ou au doigt | Canvas 2D, 24 images par seconde au plus, carte de 2 Ko |
+| Mer du lecteur plein écran, qui avance quand le son joue | CSS (4 vagues SVG) |
+| Cartes qui s'inclinent légèrement sous la souris | CSS, ordinateur uniquement |
+| Fondu entre les pages | View Transitions, si le navigateur les connaît |
+
+Garde-fous : animations en `transform` et `opacity` uniquement (les barres de progression aussi) ; rien ne tourne hors de l'écran ni dans un onglet caché ; le globe se pose après 15 secondes sans geste et repart au survol ou au toucher ; résolution des canvas plafonnée, mode économe automatique sur appareil lent (12 images par seconde) ; « Réduire les animations » (réglage de l'appareil ou panneau de démo) fige tout ; aucune bibliothèque externe, environ 7 Ko compressés pour le code des animations.
+
+Mesures (Chrome sans accélération graphique, le cas le plus défavorable), part du fil principal occupée, processeur normal puis ralenti 4 fois comme sur un téléphone d'entrée de gamme :
+
+| Situation | Normal | Ralenti ×4 |
+|---|---|---|
+| Accueil, haut de page (mer de motifs, fil Gazelle) | 0,9 % | 3 % |
+| Page Programmes | 0,4 % | 0,5 % |
+| Lecteur plein écran, en lecture | 1,7 % | 5 % |
+| Globe en train de tourner (15 secondes, puis à l'arrêt) | 16 % | 68 % |
+
+Aucune tâche longue (plus de 50 ms) dans ces situations. Pour le site final, le globe pourra être dessiné dans un worker (`OffscreenCanvas`) pour libérer tout à fait le fil principal.
 
 ## Utiliser le prompt de maquette dans un autre outil
 
@@ -93,7 +120,7 @@ La maquette montre la vision complète, pour faire rêver le client. Le phasage 
 Phase proposée : **MVP** = lancement · **V2** = dans les mois qui suivent · **V3** = vitrine innovation.
 
 ### Le multi-direct, rendu spectaculaire
-- **Les 4 directs** (accueil) : un tableau sobre des 4 antennes, avec l'émission en cours, sa progression et le zapping en un clic. **MVP**
+- **Les 4 directs** dès le premier écran de l'accueil : un panneau sobre des 4 antennes, avec l'émission en cours, sa progression et l'écoute en un clic. **MVP**
 - **Mini-lecteur persistant** et **lecteur plein écran** immersif. **MVP**
 - **Économie de données** : flux bas débit pour les auditeurs au Maghreb ou en 4G limitée. **MVP**
 - **Retour dans le direct** (jusqu'à 2 h) et « reprendre l'émission depuis le début ». **V2**
@@ -117,7 +144,7 @@ Phase proposée : **MVP** = lancement · **V2** = dans les mois qui suivent · *
 
 ### Marseille ↔ Maghreb
 - **Le Maghreb en direct** : heure, météo, taux de change officiels. **V2**
-- **Carte « On vous écoute depuis… »** : Marseille, Oran, Tunis, Casablanca, Montréal… **V2**
+- **Globe « On vous écoute depuis… »** : Marseille, Oran, Tunis, Casablanca, Montréal… **V2**
 - **Vos droits, vos démarches** et infos des consulats. **V2**
 - **Carte des quartiers** de Marseille : reportages, associations, événements. **V2**
 - **Mode Traversée** (l'été) : départs des ferries du port de Marseille vers le Maghreb, conseils, dédicaces « Bon voyage ». **V3**

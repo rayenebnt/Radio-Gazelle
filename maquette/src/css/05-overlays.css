@@ -46,6 +46,7 @@
 .fp-visual.is-cam { aspect-ratio: 16 / 8; }
 .fp-cover { position: absolute; inset: 0; align-content: center; gap: 4px; padding: 20px; text-align: center; }
 .fp-cover .logo-mark { width: 36%; max-width: 96px; margin-bottom: 14px; }
+.fp-cover > :not(.fp-waves) { position: relative; z-index: 1; }
 .fp-cover-ch { font: 600 20px/1.15 var(--font-display); font-variation-settings: var(--title-axes); letter-spacing: -.01em; color: #fff; }
 .fp-cover-theme { font-size: 13.5px; color: rgba(255, 255, 255, .84); }
 .fp-cam { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 12px; padding: 20px; text-align: center; color: #C4CDD5; background: radial-gradient(80% 80% at 50% 38%, color-mix(in srgb, var(--c) 20%, #1B2027), #0F1215 82%); }
@@ -394,7 +395,6 @@ body.is-facile { --player-h: 0px; --tabbar-h: 0px; }
   --ok: #5CCB98; --ok-soft: rgba(92, 203, 152, .14);
   --shadow-1: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 22px -8px rgba(0, 0, 0, .5);
   --shadow-2: 0 2px 6px rgba(0, 0, 0, .3), 0 24px 50px -16px rgba(0, 0, 0, .7);
-  --horizon: radial-gradient(70% 55% at 82% 0%, rgba(242, 180, 65, .07), transparent 70%), linear-gradient(180deg, #13202B 0%, #10171E 50%, #0D1013 100%);
   color-scheme: dark;
 }
 [data-theme=dark] .chip[aria-pressed=true], [data-theme=dark] .zap button[aria-pressed=true], [data-theme=dark] .day[aria-pressed=true] { background: #EEF1F3; border-color: #EEF1F3; color: #0D1013; }
@@ -407,10 +407,6 @@ body.is-facile { --player-h: 0px; --tabbar-h: 0px; }
 [data-theme=dark] .partner-card { background: var(--surface-2); border: 1px solid var(--line); }
 [data-theme=dark] .toast { background: var(--night-3); border: 1px solid var(--line); }
 [data-theme=dark] .mic-btn.is-rec { background: #C62E22; color: #fff; }
-[data-theme=dark] .map-label { fill: var(--text); stroke: var(--surface); }
-[data-theme=dark] .map-land { stroke: rgba(255, 255, 255, .22); }
-[data-theme=dark] .map-sea { stroke: rgba(108, 184, 230, .14); }
-[data-theme=dark] .map-dot { stroke: var(--surface); }
 [data-theme=dark] input[type=range].range { --track-fill: #EEF1F3; --thumb: #EEF1F3; }
 [data-theme=dark] .hero-media, [data-theme=dark] .page-photo { filter: brightness(.9); }
 
